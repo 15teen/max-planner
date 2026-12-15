@@ -1,0 +1,1886 @@
+package com.maxplanner.engine;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.maxplanner.engine.Model.Action;
+import com.maxplanner.engine.Model.Also;
+import com.maxplanner.engine.Model.Boost;
+import com.maxplanner.engine.Model.Flow;
+import com.maxplanner.engine.Model.Item;
+import com.maxplanner.engine.Model.Method;
+import com.maxplanner.engine.Model.Settings;
+import com.maxplanner.engine.Model.Step;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
+import java.util.function.BooleanSupplier;
+
+import static com.maxplanner.engine.PlannerData.bool;
+import static com.maxplanner.engine.PlannerData.has;
+import static com.maxplanner.engine.PlannerData.num;
+import static com.maxplanner.engine.PlannerData.numMap;
+import static com.maxplanner.engine.PlannerData.str;
+import static com.maxplanner.engine.PlannerData.strings;
+
+/**
+ * Java port of the website's js/planner.js: a greedy simulation with hill-climbing over
+ * quests/unlocks/gear. Keep the two in step: the parity test compares hours with the website.
+ *
+ * Every skill gets a PRICE = average hours per XP over its remaining journey with the best method.
+ * A method's VALUE = sum(rate * price) / cost multiplier, so side XP counts. The simulator keeps
+ * picking the highest-value method, runs it to the next breakpoint level, and repeats.
+ */
+public final class Planner
+{
+	static final double GATE_BOOST = 1.5;
+	static final double FALLBACK_RATE = 4000;
+	static final double MIN_IMPROVEMENT = 0.05;
+	static final double GE_TAX = 0.98;
+	static final String[] BOX = {"rate", "xp", "yield", "cost"};
+
+	private Planner()
+	{
+	}
+
+	/** Everything planRoute needs. Same names as the website's planRoute options. */
+	public static final class Options
+	{
+		public PlannerData data;
+		public String mode = "normal";
+		/** XP per skill in Xp.SKILLS order */
+		public double[] xp;
+		public Collection<String> doneIds = new ArrayList<>();
+		public Settings settings = new Settings();
+		public List<JsonObject> customMethods = new ArrayList<>();
+		public Collection<String> disabledIds = new ArrayList<>();
+		public List<String> forceIds = new ArrayList<>();
+		public List<String> banIds = new ArrayList<>();
+		public List<String> goals = new ArrayList<>(Collections.singletonList("max"));
+		public int maxPasses = 3;
+		/** Optional: return true to stop early (the plan so far is returned). */
+		public BooleanSupplier cancelled;
+
+		public Options copy()
+		{
+			Options o = new Options();
+			o.data = data;
+			o.mode = mode;
+			o.xp = xp == null ? null : xp.clone();
+			o.doneIds = new ArrayList<>(doneIds);
+			o.settings = settings;
+			o.customMethods = customMethods;
+			o.disabledIds = disabledIds;
+			o.forceIds = new ArrayList<>(forceIds);
+			o.banIds = new ArrayList<>(banIds);
+			o.goals = goals;
+			o.maxPasses = maxPasses;
+			o.cancelled = cancelled;
+			return o;
+		}
+	}
+
+	// ---------------------------------------------------------------- context
+
+	static final class Consumer
+	{
+		Method m;
+		@SuppressWarnings("unchecked")
+		Map<String, Double>[] cum = new Map[Xp.MAX_LEVEL + 1];
+	}
+
+	/** Planner state for one mode + settings (the website's buildContext result). */
+	public static final class Ctx
+	{
+		String mode;
+		Settings s;
+		final List<Method> methods = new ArrayList<>();
+		final List<Action> actions = new ArrayList<>();
+		final Map<String, Action> actionById = new HashMap<>();
+		final List<Action> gear = new ArrayList<>();
+		final Map<String, Item> items = new HashMap<>();
+		int[][] breakpoints = new int[Xp.N][];
+		final int[] target = new int[Xp.N];
+		double rate;
+		@SuppressWarnings("unchecked")
+		final List<Method>[] bySkill = new List[Xp.N];
+		final double[] alsoMax = new double[Xp.N];
+		List<Consumer> consumers;
+
+		boolean iron()
+		{
+			return "iron".equals(mode);
+		}
+
+		double price(String item)
+		{
+			Item it = items.get(item);
+			return it == null ? 0 : it.price;
+		}
+
+		public Action action(String id)
+		{
+			return actionById.get(id);
+		}
+
+		public List<Method> methods()
+		{
+			return methods;
+		}
+
+		public List<Action> actions()
+		{
+			return actions;
+		}
+	}
+
+	static boolean allowed(JsonObject m, String mode, Settings s)
+	{
+		if (has(m, "modes") && !strings(m, "modes").contains(mode))
+		{
+			return false;
+		}
+		if ("iron".equals(mode) && has(m, "ironOk") && !m.get("ironOk").getAsBoolean())
+		{
+			return false;
+		}
+		List<String> tags = strings(m, "tags");
+		if (!s.allowTick && tags.contains("tick"))
+		{
+			return false;
+		}
+		return s.allowWildy || !tags.contains("wildy");
+	}
+
+	/** A player-made method made safe (bad input never crashes the planner). Null if unusable. */
+	public static JsonObject sanitizeCustom(JsonObject c, int i)
+	{
+		if (c == null || !has(c, "skill") || Xp.idx(str(c, "skill")) < 0)
+		{
+			return null;
+		}
+		String skill = str(c, "skill");
+		int lo = Math.min(98, lvl(c, "lo", 1));
+		int hi = Math.max(lo + 1, lvl(c, "hi", 99));
+		double xph = Math.max(0, safeNum(c, "xph", 0));
+		if (!(xph > 0))
+		{
+			return null;
+		}
+		JsonObject out = new JsonObject();
+		String id = str(c, "id");
+		out.addProperty("id", id != null && id.matches("^custom_[\\w-]{1,40}$") ? id : "custom_" + i);
+		out.addProperty("skill", skill);
+		String name = has(c, "name") ? str(c, "name") : "Custom method";
+		out.addProperty("name", name.length() > 80 ? name.substring(0, 80) : name);
+		out.addProperty("lo", lo);
+		out.addProperty("hi", hi);
+		out.addProperty("xph", xph);
+		JsonObject also = new JsonObject();
+		for (Map.Entry<String, Double> e : numMap(c, "also").entrySet())
+		{
+			if (Xp.idx(e.getKey()) >= 0 && !e.getKey().equals(skill) && e.getValue() > 0)
+			{
+				also.addProperty(e.getKey(), e.getValue());
+			}
+		}
+		out.add("also", also);
+		JsonObject req = new JsonObject();
+		JsonObject skills = new JsonObject();
+		if (has(c, "req") && c.get("req").isJsonObject())
+		{
+			for (Map.Entry<String, Double> e : numMap(c.getAsJsonObject("req"), "skills").entrySet())
+			{
+				if (Xp.idx(e.getKey()) >= 0 && e.getValue() > 1)
+				{
+					skills.addProperty(e.getKey(), (int) Math.max(1, Math.min(99, Math.round(e.getValue()))));
+				}
+			}
+		}
+		req.add("skills", skills);
+		out.add("req", req);
+		out.addProperty("gph", safeNum(c, "gph", 0));
+		out.addProperty("ironOk", !has(c, "ironOk") || c.get("ironOk").getAsBoolean());
+		out.addProperty("custom", true);
+		out.addProperty("conf", "custom");
+		out.addProperty("note", "Your own method.");
+		return out;
+	}
+
+	private static double safeNum(JsonObject o, String k, double d)
+	{
+		try
+		{
+			double v = has(o, k) ? o.get(k).getAsDouble() : d;
+			return Double.isFinite(v) ? v : d;
+		}
+		catch (RuntimeException e)
+		{
+			return d;
+		}
+	}
+
+	private static int lvl(JsonObject o, String k, int d)
+	{
+		return (int) Math.max(1, Math.min(99, Math.round(safeNum(o, k, d))));
+	}
+
+	static Method prepMethod(JsonObject m, String mode, Settings s)
+	{
+		boolean iron = "iron".equals(mode);
+		Method x = new Method();
+		x.id = str(m, "id");
+		x.skill = str(m, "skill");
+		x.sk = Xp.idx(x.skill);
+		x.name = str(m, "name");
+		x.note = str(m, "note");
+		x.conf = str(m, "conf");
+		x.src = str(m, "src");
+		x.gear = str(m, "gear");
+		x.lo = has(m, "lo") ? m.get("lo").getAsInt() : 1;
+		x.hi = has(m, "hi") ? m.get("hi").getAsInt() : Xp.MAX_LEVEL;
+		x.xph = Curve.of(m.get("xph"));
+		Curve gph = Curve.of(m.get("gph"));
+		if (iron)
+		{
+			gph = m.has("ironGph") ? Curve.of(m.get("ironGph")) : gph.capAtZero();
+		}
+		x.gph = gph;
+		if (has(m, "also"))
+		{
+			for (Map.Entry<String, JsonElement> e : m.getAsJsonObject("also").entrySet())
+			{
+				Also a = new Also();
+				a.skill = e.getKey();
+				a.sk = Xp.idx(a.skill);
+				if (a.sk < 0)
+				{
+					continue;
+				}
+				JsonElement v = e.getValue();
+				if (v.isJsonObject())
+				{
+					a.xph = Curve.of(v.getAsJsonObject().get("xph"));
+					a.bySelf = "self".equals(str(v.getAsJsonObject(), "by"));
+				}
+				else
+				{
+					a.xph = Curve.of(v);
+				}
+				x.also.add(a);
+			}
+		}
+		if (has(m, "req"))
+		{
+			JsonObject r = m.getAsJsonObject("req");
+			for (Map.Entry<String, Double> e : numMap(r, "skills").entrySet())
+			{
+				x.req.skills.put(e.getKey(), (int) Math.round(e.getValue()));
+			}
+			x.req.quests.addAll(strings(r, "quests"));
+			x.req.unlocks.addAll(strings(r, "unlocks"));
+		}
+		x.req.freeze();
+		x.gpRate = iron ? s.ironGpRate : s.gpRate;
+		x.yields.addAll(flows(m, "yields"));
+		x.consumes.addAll(flows(m, "consumes"));
+		x.tags.addAll(strings(m, "tags"));
+		x.slayer = bool(m, "slayer");
+		x.yieldsInGph = bool(m, "yieldsInGph");
+		x.custom = bool(m, "custom");
+		return x;
+	}
+
+	private static List<Flow> flows(JsonObject m, String k)
+	{
+		List<Flow> out = new ArrayList<>();
+		if (has(m, k))
+		{
+			for (Map.Entry<String, JsonElement> e : m.getAsJsonObject(k).entrySet())
+			{
+				Flow f = new Flow();
+				f.item = e.getKey();
+				f.v = Curve.of(e.getValue());
+				out.add(f);
+			}
+		}
+		return out;
+	}
+
+	static Action prepAction(JsonObject a, String kind, String mode, Settings s)
+	{
+		boolean iron = "iron".equals(mode);
+		double rate = iron ? s.ironGpRate : s.gpRate;
+		Action x = new Action();
+		x.id = str(a, "id");
+		x.kind = kind;
+		x.name = str(a, "name");
+		x.note = str(a, "note");
+		x.conf = str(a, "conf");
+		x.src = str(a, "src");
+		x.tier = str(a, "tier");
+		x.slot = str(a, "slot");
+		x.linkId = str(a, "linkId");
+		x.boss = str(a, "boss");
+		x.bossName = str(a, "bossName");
+		double hours = num(a, "hours", 0);
+		double gp = 0;
+		if ("gear".equals(kind))
+		{
+			hours = iron ? num(a, "ironHours", 1) : num(a, "hours", 0.1);
+		}
+		if (iron)
+		{
+			hours = has(a, "ironHours") ? a.get("ironHours").getAsDouble() : hours + num(a, "gp", 0) / rate;
+		}
+		else
+		{
+			gp = num(a, "gp", 0);
+		}
+		x.hours = hours;
+		x.gp = gp;
+		for (Map.Entry<String, Double> e : numMap(a, "reqSkills").entrySet())
+		{
+			x.req.skills.put(e.getKey(), (int) Math.round(e.getValue()));
+		}
+		if (iron)
+		{
+			for (Map.Entry<String, Double> e : numMap(a, "ironReqSkills").entrySet())
+			{
+				x.req.skills.merge(e.getKey(), (int) Math.round(e.getValue()), Math::max);
+			}
+		}
+		x.req.quests.addAll(strings(a, "reqQuests"));
+		x.req.unlocks.addAll(strings(a, "reqUnlocks"));
+		x.req.freeze();
+		x.xp.putAll(iron && has(a, "ironXp") ? numMap(a, "ironXp") : numMap(a, "xp"));
+		x.styles.addAll(strings(a, "styles"));
+		x.mult = has(a, "mult") && a.get("mult").getAsDouble() != 0 ? a.get("mult").getAsDouble() : 1;
+		x.slayerOnly = bool(a, "slayerOnly");
+		x.trophy = bool(a, "trophy");
+		if (has(a, "boosts"))
+		{
+			for (JsonElement e : a.getAsJsonArray("boosts"))
+			{
+				JsonObject o = e.getAsJsonObject();
+				Boost b = new Boost();
+				b.skills.addAll(strings(o, "skills"));
+				b.methods.addAll(strings(o, "methods"));
+				b.kind = has(o, "kind") ? str(o, "kind") : "rate";
+				b.mult = num(o, "mult", 1);
+				x.boosts.add(b);
+			}
+		}
+		return x;
+	}
+
+	public static Ctx buildContext(PlannerData data, String mode, Settings s, List<JsonObject> customMethods,
+		Collection<String> disabledIds, int[] targets, Collection<String> uniqueIds)
+	{
+		Ctx ctx = new Ctx();
+		ctx.mode = mode;
+		ctx.s = s;
+		boolean iron = "iron".equals(mode);
+		Set<String> off = new HashSet<>(disabledIds == null ? Collections.emptyList() : disabledIds);
+		Set<String> wantU = new HashSet<>(uniqueIds == null ? Collections.emptyList() : uniqueIds);
+		List<JsonObject> all = new ArrayList<>(data.methods);
+		if (customMethods != null)
+		{
+			for (int i = 0; i < customMethods.size(); i++)
+			{
+				JsonObject c = sanitizeCustom(customMethods.get(i), i);
+				if (c != null)
+				{
+					all.add(c);
+				}
+			}
+		}
+		for (JsonObject m : all)
+		{
+			if (!off.contains(str(m, "id")) && allowed(m, mode, s))
+			{
+				ctx.methods.add(prepMethod(m, mode, s));
+			}
+		}
+		for (JsonObject q : data.quests)
+		{
+			ctx.actions.add(prepAction(q, "quest", mode, s));
+		}
+		for (JsonObject u : data.unlocks)
+		{
+			if (!(iron && has(u, "ironOk") && !u.get("ironOk").getAsBoolean()))
+			{
+				ctx.actions.add(prepAction(u, "unlock", mode, s));
+			}
+		}
+		for (JsonObject g : data.gear)
+		{
+			ctx.actions.add(prepAction(g, "gear", mode, s));
+		}
+		for (JsonObject u : data.uniques)
+		{
+			if (wantU.contains(str(u, "id")))
+			{
+				ctx.actions.add(prepAction(u, "gear", mode, s));
+			}
+		}
+		for (Item it : data.items)
+		{
+			ctx.items.put(it.id, it);
+		}
+		for (Action a : ctx.actions)
+		{
+			if ("gear".equals(a.kind))
+			{
+				ctx.gear.add(a);
+			}
+			ctx.actionById.put(a.id, a);
+		}
+
+		List<TreeSet<Integer>> bp = new ArrayList<>();
+		for (int i = 0; i < Xp.N; i++)
+		{
+			TreeSet<Integer> t = new TreeSet<>();
+			t.add(99);
+			for (int l = 5; l < 99; l += 5)
+			{
+				t.add(l);
+			}
+			bp.add(t);
+		}
+		for (Method m : ctx.methods)
+		{
+			if (m.sk >= 0)
+			{
+				if (m.lo > 1)
+				{
+					bp.get(m.sk).add(m.lo);
+				}
+				if (m.hi < 99)
+				{
+					bp.get(m.sk).add(m.hi);
+				}
+			}
+			addReqBp(bp, m.req);
+		}
+		for (Action a : ctx.actions)
+		{
+			addReqBp(bp, a.req);
+		}
+		for (int i = 0; i < Xp.N; i++)
+		{
+			int t = targets == null ? Xp.MAX_LEVEL : targets[i];
+			ctx.target[i] = Math.max(1, Math.min(Xp.MAX_LEVEL, t));
+			if (ctx.target[i] > 1)
+			{
+				bp.get(i).add(ctx.target[i]);
+			}
+			ctx.breakpoints[i] = bp.get(i).stream().filter(l -> l >= 2).mapToInt(Integer::intValue).toArray();
+		}
+		ctx.rate = iron ? s.ironGpRate : s.gpRate;
+
+		for (Method m : ctx.methods)
+		{
+			if (m.sk < 0)
+			{
+				continue;
+			}
+			if (ctx.bySkill[m.sk] == null)
+			{
+				ctx.bySkill[m.sk] = new ArrayList<>();
+			}
+			ctx.bySkill[m.sk].add(m);
+		}
+		for (Method m : ctx.methods)
+		{
+			for (Also a : m.also)
+			{
+				ctx.alsoMax[a.sk] = Math.max(ctx.alsoMax[a.sk], a.xph.peak());
+			}
+		}
+		return ctx;
+	}
+
+	private static void addReqBp(List<TreeSet<Integer>> bp, Model.Req req)
+	{
+		for (int i = 0; i < req.sk.length; i++)
+		{
+			if (req.sk[i] >= 0)
+			{
+				bp.get(req.sk[i]).add(req.lvl[i]);
+			}
+		}
+	}
+
+	static int nextBreakpoint(int[] list, int level)
+	{
+		for (int l : list)
+		{
+			if (l > level)
+			{
+				return l;
+			}
+		}
+		return 99;
+	}
+
+	// ---------------------------------------------------------------- prices
+
+	static double multFor(double gph, double rate)
+	{
+		if (gph < 0)
+		{
+			return 1 + -gph / rate;
+		}
+		if (gph > 0)
+		{
+			return 1 - Math.min(0.3, gph / rate);
+		}
+		return 1;
+	}
+
+	static double[] computePrices(Ctx ctx, double[] xp)
+	{
+		double[] price = new double[Xp.N];
+		for (int sk = 0; sk < Xp.N; sk++)
+		{
+			int l0 = Xp.levelForXp(xp[sk]);
+			int T = ctx.target[sk];
+			if (l0 >= T)
+			{
+				price[sk] = 0;
+				continue;
+			}
+			List<Method> prim = ctx.bySkill[sk];
+			double hours = 0;
+			for (int L = l0; L < T; L++)
+			{
+				double span = Xp.xpForLevel(L + 1) - Math.max(xp[sk], Xp.xpForLevel(L));
+				double best = 0;
+				if (prim != null)
+				{
+					for (Method m : prim)
+					{
+						if (L < m.lo || L >= m.hi)
+						{
+							continue;
+						}
+						best = Math.max(best, m.xph.at(L) / multFor(m.gph.at(L), m.gpRate));
+					}
+					if (best == 0)
+					{
+						best = FALLBACK_RATE;
+					}
+				}
+				else
+				{
+					best = ctx.alsoMax[sk] != 0 ? ctx.alsoMax[sk] : FALLBACK_RATE;
+				}
+				hours += span / best;
+			}
+			price[sk] = hours / (Xp.xpForLevel(T) - xp[sk]);
+		}
+		return price;
+	}
+
+	static List<Consumer> consumerTables(Ctx ctx)
+	{
+		if (ctx.consumers != null)
+		{
+			return ctx.consumers;
+		}
+		List<Consumer> out = new ArrayList<>();
+		for (Method m : ctx.methods)
+		{
+			if (m.consumes.isEmpty())
+			{
+				continue;
+			}
+			Consumer c = new Consumer();
+			c.m = m;
+			Map<String, Double> acc = new HashMap<>();
+			c.cum[Math.min(m.hi, Xp.MAX_LEVEL)] = new HashMap<>();
+			for (int L = m.hi - 1; L >= m.lo; L--)
+			{
+				double r = m.xph.at(L);
+				double hrs = r > 0 ? (Xp.xpForLevel(L + 1) - Xp.xpForLevel(L)) / r : 0;
+				acc = new HashMap<>(acc);
+				for (Flow f : m.consumes)
+				{
+					acc.merge(f.item, hrs * Math.max(0, f.v.at(L)), Double::sum);
+				}
+				c.cum[L] = acc;
+			}
+			out.add(c);
+		}
+		ctx.consumers = out;
+		return out;
+	}
+
+	static Map<String, Double> computeDemand(Ctx ctx, double[] xp)
+	{
+		Map<String, Double> demand = new HashMap<>();
+		for (Consumer c : consumerTables(ctx))
+		{
+			int l0 = Math.max(c.m.lo, Xp.levelForXp(xp[c.m.sk]));
+			Map<String, Double> need = l0 < c.m.hi ? c.cum[l0] : null;
+			if (need == null)
+			{
+				continue;
+			}
+			for (Map.Entry<String, Double> e : need.entrySet())
+			{
+				demand.merge(e.getKey(), e.getValue(), Math::max);
+			}
+		}
+		return demand;
+	}
+
+	// ---------------------------------------------------------------- gear
+
+	/** Gear effects: combat style multipliers on/off task, and skilling boxes per skill / method. */
+	static final class GearMults
+	{
+		final Map<String, Double> task = new HashMap<>();
+		final Map<String, Double> off = new HashMap<>();
+		final Map<String, double[]> sk = new HashMap<>();
+		final Map<String, double[]> me = new HashMap<>();
+
+		GearMults()
+		{
+			for (String st : new String[]{"melee", "ranged", "magic"})
+			{
+				task.put(st, 1.0);
+				off.put(st, 1.0);
+			}
+		}
+	}
+
+	static final class Bst
+	{
+		final double g, rate, xp, yield, cost;
+
+		Bst(double g, double rate, double xp, double yield, double cost)
+		{
+			this.g = g;
+			this.rate = rate;
+			this.xp = xp;
+			this.yield = yield;
+			this.cost = cost;
+		}
+	}
+
+	static final Bst NO_BOOST = new Bst(1, 1, 1, 1, 1);
+
+	static GearMults gearMults(Ctx ctx, Set<String> have)
+	{
+		Map<String, Double> best = new LinkedHashMap<>();
+		for (Action g : ctx.gear)
+		{
+			if (!have.contains(g.id))
+			{
+				continue;
+			}
+			for (String st : g.styles)
+			{
+				String k = st + "|" + g.slot;
+				best.put(k, Math.max(best.getOrDefault(k, 1.0), g.mult));
+			}
+		}
+		GearMults out = new GearMults();
+		Map<String, Double> sb = new LinkedHashMap<>();
+		for (Action g : ctx.gear)
+		{
+			if (!have.contains(g.id))
+			{
+				continue;
+			}
+			for (Boost b : g.boosts)
+			{
+				List<String> targets = new ArrayList<>();
+				for (String x : b.skills)
+				{
+					targets.add("sk:" + x);
+				}
+				for (String x : b.methods)
+				{
+					targets.add("me:" + x);
+				}
+				for (String t : targets)
+				{
+					String k = t + "|" + b.kind + "|" + (g.slot != null ? g.slot : g.id);
+					double cur = sb.getOrDefault(k, 1.0);
+					sb.put(k, "cost".equals(b.kind) ? Math.min(cur, b.mult) : Math.max(cur, b.mult));
+				}
+			}
+		}
+		for (Map.Entry<String, Double> e : sb.entrySet())
+		{
+			String[] parts = e.getKey().split("\\|");
+			String t = parts[0];
+			String kind = parts[1];
+			String type = t.substring(0, 2);
+			String id = t.substring(3);
+			Map<String, double[]> m = "sk".equals(type) ? out.sk : out.me;
+			double[] box = m.computeIfAbsent(id, z -> new double[]{1, 1, 1, 1});
+			for (int i = 0; i < BOX.length; i++)
+			{
+				if (BOX[i].equals(kind))
+				{
+					box[i] *= e.getValue();
+				}
+			}
+		}
+		for (Map.Entry<String, Double> e : best.entrySet())
+		{
+			String[] parts = e.getKey().split("\\|", 2);
+			String st = parts[0];
+			String slot = parts[1];
+			out.task.merge(st, e.getValue(), (a, b) -> a * b);
+			if (!slotTaskOnly(ctx, st, slot, have))
+			{
+				out.off.merge(st, e.getValue(), (a, b) -> a * b);
+			}
+		}
+		return out;
+	}
+
+	static boolean slotTaskOnly(Ctx ctx, String st, String slot, Set<String> have)
+	{
+		for (Action g : ctx.gear)
+		{
+			if (have.contains(g.id) && String.valueOf(g.slot).equals(slot) && g.styles.contains(st) && !g.slayerOnly)
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
+	static Bst boostFor(Method m, GearMults gm)
+	{
+		if (gm == null)
+		{
+			return NO_BOOST;
+		}
+		double g = 1;
+		if (m.gear != null)
+		{
+			Double v0 = (m.slayer ? gm.task : gm.off).get(m.gear);
+			double v = v0 == null || v0 == 0 ? 1 : v0;
+			g = m.slayer ? v : 1 + (v - 1) * 0.5;
+		}
+		double[] a = gm.sk.get(m.skill);
+		double[] b = gm.me.get(m.id);
+		if (a == null && b == null && g == 1)
+		{
+			return NO_BOOST;
+		}
+		double[] k = new double[4];
+		for (int i = 0; i < 4; i++)
+		{
+			k[i] = (a != null ? a[i] : 1) * (b != null ? b[i] : 1);
+		}
+		return new Bst(g, k[0], k[1], k[2], k[3]);
+	}
+
+	static double gphAt(Method m, double L, Bst b)
+	{
+		double v = m.gph.at(L);
+		return v < 0 ? v * b.cost : v * b.yield;
+	}
+
+	static double flowGph(Ctx ctx, Method m, int L, Map<String, Double> stock, Map<String, Double> demand, Bst b)
+	{
+		double gph = gphAt(m, L, b);
+		double refund = 0;
+		for (Flow c : m.consumes)
+		{
+			double r = c.v.at(L);
+			if (!(r > 0))
+			{
+				continue;
+			}
+			refund += Math.min(1, stock.getOrDefault(c.item, 0.0) / r) * r * ctx.price(c.item);
+		}
+		if (gph < 0)
+		{
+			gph = Math.min(0, gph + refund);
+		}
+		for (Flow y : m.yields)
+		{
+			double r = y.v.at(L) * b.yield;
+			if (!(r > 0))
+			{
+				continue;
+			}
+			if (m.yieldsInGph && !ctx.iron())
+			{
+				continue;
+			}
+			double room = demand.getOrDefault(y.item, 0.0) - stock.getOrDefault(y.item, 0.0);
+			double keep = Math.max(0, Math.min(r, room));
+			double price = ctx.price(y.item);
+			gph += keep * price;
+			if (!ctx.iron())
+			{
+				gph += (r - keep) * price * GE_TAX;
+			}
+		}
+		return gph;
+	}
+
+	// ---------------------------------------------------------------- simulation
+
+	static boolean meetsReqs(Model.Req req, int[] lv, Set<String> have)
+	{
+		for (int i = 0; i < req.sk.length; i++)
+		{
+			if (req.sk[i] >= 0 && lv[req.sk[i]] < req.lvl[i])
+			{
+				return false;
+			}
+		}
+		for (String q : req.quests)
+		{
+			if (!have.contains(q))
+			{
+				return false;
+			}
+		}
+		for (String u : req.unlocks)
+		{
+			if (!have.contains(u))
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
+	static final class Eval
+	{
+		Method m;
+		int n;
+		final int[] sk;
+		final double[] r;
+		double value;
+
+		Eval(int cap)
+		{
+			sk = new int[cap];
+			r = new double[cap];
+		}
+	}
+
+	static Eval evalMethod(Ctx ctx, Method m, int[] lv, Set<String> have, double[] price, int[] want,
+		Map<String, Double> stock, Map<String, Double> demand, GearMults gm)
+	{
+		if (m.sk < 0)
+		{
+			return null;
+		}
+		int L = lv[m.sk];
+		if (L < m.lo || L >= m.hi)
+		{
+			return null;
+		}
+		if (!meetsReqs(m.req, lv, have))
+		{
+			return null;
+		}
+		Bst b = boostFor(m, gm);
+		double g = b.g * b.rate;
+		double p = m.xph.at(L) * g * b.xp;
+		if (p <= 0)
+		{
+			return null;
+		}
+		Eval e = new Eval(m.also.size() + 1);
+		e.m = m;
+		e.sk[0] = m.sk;
+		e.r[0] = p;
+		e.n = 1;
+		for (Also a : m.also)
+		{
+			double r = a.xph.at(a.bySelf ? lv[a.sk] : L) * g;
+			if (r > 0)
+			{
+				int j = 0;
+				while (j < e.n && e.sk[j] != a.sk)
+				{
+					j++;
+				}
+				if (j == e.n)
+				{
+					e.sk[j] = a.sk;
+					e.r[j] = 0;
+					e.n++;
+				}
+				e.r[j] += r;
+			}
+		}
+		double mult = multFor(flowGph(ctx, m, L, stock, demand, b), m.gpRate);
+		double value = 0;
+		for (int j = 0; j < e.n; j++)
+		{
+			int sk = e.sk[j];
+			if (lv[sk] >= ctx.target[sk])
+			{
+				continue;
+			}
+			value += e.r[j] * price[sk] * (want[sk] > 0 && lv[sk] < want[sk] ? GATE_BOOST : 1);
+		}
+		if (value <= 0)
+		{
+			return null;
+		}
+		e.value = value / mult;
+		return e;
+	}
+
+	static final class LogEntry
+	{
+		String type, id;
+		double hours, goldHours, gph;
+		final Map<String, Double> gains = new LinkedHashMap<>();
+		final Map<String, Integer> from = new LinkedHashMap<>();
+		final Map<String, Integer> to = new LinkedHashMap<>();
+		final Map<String, Double> used = new LinkedHashMap<>();
+		final Map<String, Double> made = new LinkedHashMap<>();
+	}
+
+	static final class Sim
+	{
+		double time, trainH, actionH, goldH;
+		List<LogEntry> log;
+		double[] xp;
+		Set<String> have;
+		List<String> stuck;
+		double[] price;
+		Map<String, Double> stock, made, sold;
+	}
+
+	static Sim simulate(Ctx ctx, double[] initXp, Set<String> initHave, Set<String> plan, boolean collect)
+	{
+		final double[] xp = initXp.clone();
+		final int[] lv = new int[Xp.N];
+		for (int i = 0; i < Xp.N; i++)
+		{
+			lv[i] = Xp.levelForXp(xp[i]);
+		}
+		Set<String> have = new HashSet<>(initHave);
+		double[] price = computePrices(ctx, xp);
+		double rate = ctx.rate;
+		double[] bank = {0};
+		double trainH = 0, actionH = 0, goldH = 0;
+		Map<String, Double> stock = new LinkedHashMap<>(), made = new LinkedHashMap<>(), soldTotal = new LinkedHashMap<>();
+		Map<String, Double> demand;
+		GearMults gm = gearMults(ctx, have);
+		List<LogEntry> log = new ArrayList<>();
+		int guard = 0;
+		Set<String> stuck = new LinkedHashSet<>();
+		int[] want = new int[Xp.N];
+
+		while (guard++ < 4000)
+		{
+			// 1. perform planned actions whose requirements are met
+			boolean acted = true;
+			while (acted)
+			{
+				acted = false;
+				for (String id : plan)
+				{
+					if (have.contains(id))
+					{
+						continue;
+					}
+					Action a = ctx.actionById.get(id);
+					if (a == null || !meetsReqs(a.req, lv, have))
+					{
+						continue;
+					}
+					have.add(id);
+					if ("gear".equals(a.kind))
+					{
+						gm = gearMults(ctx, have);
+					}
+					actionH += a.hours;
+					double gh = a.gp != 0 ? spend(bank, a.gp, rate) : 0;
+					goldH += gh;
+					LogEntry le = collect ? new LogEntry() : null;
+					for (Map.Entry<String, Double> e : a.xp.entrySet())
+					{
+						int sk = Xp.idx(e.getKey());
+						if (sk < 0)
+						{
+							continue;
+						}
+						if (le != null)
+						{
+							le.from.put(e.getKey(), lv[sk]);
+							le.gains.put(e.getKey(), e.getValue());
+						}
+						xp[sk] += e.getValue();
+						lv[sk] = Xp.levelForXp(xp[sk]);
+					}
+					if (le != null)
+					{
+						le.type = a.kind;
+						le.id = id;
+						le.hours = a.hours;
+						le.goldHours = gh;
+						for (String k : le.gains.keySet())
+						{
+							le.to.put(k, lv[Xp.idx(k)]);
+						}
+						log.add(le);
+					}
+					acted = true;
+				}
+			}
+			boolean done = true;
+			for (int i = 0; i < Xp.N; i++)
+			{
+				if (lv[i] < ctx.target[i])
+				{
+					done = false;
+					break;
+				}
+			}
+			if (done)
+			{
+				break;
+			}
+
+			// 2. skills that gate planned actions get a priority boost
+			java.util.Arrays.fill(want, 0);
+			for (String id : plan)
+			{
+				if (have.contains(id))
+				{
+					continue;
+				}
+				Action a = ctx.actionById.get(id);
+				if (a == null)
+				{
+					continue;
+				}
+				for (int i = 0; i < a.req.sk.length; i++)
+				{
+					int sk = a.req.sk[i];
+					if (sk >= 0 && lv[sk] < a.req.lvl[i])
+					{
+						want[sk] = Math.max(want[sk], a.req.lvl[i]);
+					}
+				}
+			}
+
+			// 3. choose the best available method
+			demand = computeDemand(ctx, xp);
+			Eval best = null;
+			for (Method m : ctx.methods)
+			{
+				Eval e = evalMethod(ctx, m, lv, have, price, want, stock, demand, gm);
+				if (e != null && (best == null || e.value > best.value))
+				{
+					best = e;
+				}
+			}
+			if (best == null)
+			{
+				for (int i = 0; i < Xp.N; i++)
+				{
+					if (lv[i] < ctx.target[i])
+					{
+						stuck.add(Xp.SKILLS[i]);
+					}
+				}
+				break;
+			}
+
+			// 4. run it until the first skill hits a breakpoint
+			Method m = best.m;
+			double h = Double.POSITIVE_INFINITY;
+			for (int j = 0; j < best.n; j++)
+			{
+				int sk = best.sk[j];
+				if (lv[sk] >= ctx.target[sk])
+				{
+					continue;
+				}
+				double tgt = Xp.xpForLevel(Math.min(ctx.target[sk], nextBreakpoint(ctx.breakpoints[sk], lv[sk])));
+				h = Math.min(h, (tgt - xp[sk]) / best.r[j]);
+			}
+			if (!(h > 0) || Double.isInfinite(h))
+			{
+				h = 0.01;
+			}
+			int L = lv[m.sk];
+			Bst bst = boostFor(m, gm);
+			double gph = gphAt(m, L, bst);
+			double refund = 0;
+			Map<String, Double> used = new LinkedHashMap<>(), got = new LinkedHashMap<>();
+			for (Flow c : m.consumes)
+			{
+				double need = Math.max(0, c.v.at(L)) * h;
+				if (need == 0)
+				{
+					continue;
+				}
+				double take = Math.min(stock.getOrDefault(c.item, 0.0), need);
+				if (take > 0)
+				{
+					stock.put(c.item, stock.get(c.item) - take);
+					used.put(c.item, take);
+					refund += take * ctx.price(c.item);
+				}
+			}
+			refund = Math.min(refund, Math.max(0, -gph * h));
+			double sold = 0;
+			for (Flow y : m.yields)
+			{
+				double n = Math.max(0, y.v.at(L)) * bst.yield * h;
+				if (!(n > 0))
+				{
+					continue;
+				}
+				got.put(y.item, n);
+				made.merge(y.item, n, Double::sum);
+				double room = demand.getOrDefault(y.item, 0.0) - stock.getOrDefault(y.item, 0.0);
+				double keep = ctx.iron() ? n : m.yieldsInGph ? 0 : Math.max(0, Math.min(n, room));
+				stock.merge(y.item, keep, Double::sum);
+				if (n > keep)
+				{
+					soldTotal.merge(y.item, n - keep, Double::sum);
+					if (!m.yieldsInGph)
+					{
+						sold += (n - keep) * ctx.price(y.item) * GE_TAX;
+					}
+				}
+			}
+			double gh = spend(bank, -gph * h - refund - sold, rate);
+			trainH += h;
+			goldH += gh;
+			LogEntry le = collect ? new LogEntry() : null;
+			double[] gains = new double[best.n];
+			boolean[] gain = new boolean[best.n];
+			for (int j = 0; j < best.n; j++)
+			{
+				int sk = best.sk[j];
+				if (lv[sk] >= ctx.target[sk])
+				{
+					continue;
+				}
+				gain[j] = true;
+				gains[j] = best.r[j] * h;
+				if (le != null)
+				{
+					le.from.put(Xp.SKILLS[sk], lv[sk]);
+					le.gains.put(Xp.SKILLS[sk], gains[j]);
+				}
+			}
+			for (int j = 0; j < best.n; j++)
+			{
+				if (gain[j])
+				{
+					int sk = best.sk[j];
+					xp[sk] += gains[j];
+					lv[sk] = Xp.levelForXp(xp[sk]);
+				}
+			}
+			if (le != null)
+			{
+				le.type = "train";
+				le.id = m.id;
+				le.hours = h;
+				le.goldHours = gh;
+				le.gph = gph;
+				le.used.putAll(used);
+				le.made.putAll(got);
+				for (String k : le.gains.keySet())
+				{
+					le.to.put(k, lv[Xp.idx(k)]);
+				}
+				log.add(le);
+			}
+		}
+		// Normal mode: leftovers are sold at the end, which replaces money-making hours.
+		if (!ctx.iron())
+		{
+			double value = 0;
+			for (Map.Entry<String, Double> e : stock.entrySet())
+			{
+				double n = e.getValue();
+				if (!(n > 0))
+				{
+					continue;
+				}
+				value += n * ctx.price(e.getKey()) * GE_TAX;
+				soldTotal.merge(e.getKey(), n, Double::sum);
+				e.setValue(0.0);
+			}
+			goldH = Math.max(0, goldH - value / rate);
+		}
+		Sim r = new Sim();
+		r.time = trainH + actionH + goldH;
+		r.trainH = trainH;
+		r.actionH = actionH;
+		r.goldH = goldH;
+		r.log = log;
+		r.xp = xp;
+		r.have = have;
+		r.stuck = new ArrayList<>(stuck);
+		r.price = price;
+		r.stock = stock;
+		r.made = made;
+		r.sold = soldTotal;
+		return r;
+	}
+
+	/** Pay gp from the bank; returns the hours needed to earn any deficit. Negative gp = profit. */
+	private static double spend(double[] bank, double gp, double rate)
+	{
+		bank[0] -= gp;
+		if (bank[0] < 0)
+		{
+			double h = -bank[0] / rate;
+			bank[0] = 0;
+			return h;
+		}
+		return 0;
+	}
+
+	// ---------------------------------------------------------------- plan search
+
+	static Set<String> closure(Ctx ctx, String id, Set<String> have, Set<String> out)
+	{
+		if (have.contains(id) || out.contains(id))
+		{
+			return out;
+		}
+		Action a = ctx.actionById.get(id);
+		if (a == null)
+		{
+			return out;
+		}
+		out.add(id);
+		for (String q : a.req.quests)
+		{
+			closure(ctx, q, have, out);
+		}
+		for (String u : a.req.unlocks)
+		{
+			closure(ctx, u, have, out);
+		}
+		return out;
+	}
+
+	static Set<String> closure(Ctx ctx, String id, Set<String> have)
+	{
+		return closure(ctx, id, have, new LinkedHashSet<>());
+	}
+
+	static Set<String> mandatoryActions(Ctx ctx, double[] xp, Set<String> have)
+	{
+		Set<String> mand = new LinkedHashSet<>();
+		for (int sk = 0; sk < Xp.N; sk++)
+		{
+			List<Method> ms = ctx.bySkill[sk] == null ? Collections.emptyList() : ctx.bySkill[sk];
+			for (int L = Xp.levelForXp(xp[sk]); L < ctx.target[sk]; L++)
+			{
+				List<Method> cover = new ArrayList<>();
+				for (Method m : ms)
+				{
+					if (L >= m.lo && L < m.hi)
+					{
+						cover.add(m);
+					}
+				}
+				boolean free = false;
+				for (Method m : cover)
+				{
+					if (have.containsAll(m.req.quests) && have.containsAll(m.req.unlocks))
+					{
+						free = true;
+						break;
+					}
+				}
+				if (free || cover.isEmpty())
+				{
+					continue;
+				}
+				Set<String> bestSet = null;
+				double bestH = Double.POSITIVE_INFINITY;
+				for (Method m : cover)
+				{
+					Set<String> set = new LinkedHashSet<>();
+					for (String id : m.req.quests)
+					{
+						closure(ctx, id, have, set);
+					}
+					for (String id : m.req.unlocks)
+					{
+						closure(ctx, id, have, set);
+					}
+					double h = 0;
+					for (String id : set)
+					{
+						h += ctx.actionById.get(id).hours;
+					}
+					if (h < bestH)
+					{
+						bestH = h;
+						bestSet = set;
+					}
+				}
+				if (bestSet != null)
+				{
+					mand.addAll(bestSet);
+				}
+			}
+		}
+		return mand;
+	}
+
+	static Set<String> dependents(Ctx ctx, String id, Set<String> plan)
+	{
+		Set<String> out = new LinkedHashSet<>();
+		out.add(id);
+		boolean grew = true;
+		while (grew)
+		{
+			grew = false;
+			for (String p : plan)
+			{
+				if (out.contains(p))
+				{
+					continue;
+				}
+				Action a = ctx.actionById.get(p);
+				if (a == null)
+				{
+					continue;
+				}
+				boolean dep = false;
+				for (String r : a.req.quests)
+				{
+					dep |= out.contains(r);
+				}
+				for (String r : a.req.unlocks)
+				{
+					dep |= out.contains(r);
+				}
+				if (dep)
+				{
+					out.add(p);
+					grew = true;
+				}
+			}
+		}
+		return out;
+	}
+
+	static void raiseTargets(Ctx ctx, String id)
+	{
+		Action a = ctx.actionById.get(id);
+		if (a == null)
+		{
+			return;
+		}
+		for (int i = 0; i < a.req.sk.length; i++)
+		{
+			int sk = a.req.sk[i];
+			int l = a.req.lvl[i];
+			if (sk < 0 || l <= ctx.target[sk])
+			{
+				continue;
+			}
+			ctx.target[sk] = Math.min(Xp.MAX_LEVEL, l);
+			boolean has = false;
+			for (int b : ctx.breakpoints[sk])
+			{
+				has |= b == l;
+			}
+			if (!has)
+			{
+				int[] nb = java.util.Arrays.copyOf(ctx.breakpoints[sk], ctx.breakpoints[sk].length + 1);
+				nb[nb.length - 1] = l;
+				java.util.Arrays.sort(nb);
+				ctx.breakpoints[sk] = nb;
+			}
+		}
+	}
+
+	/** Level targets and must-do actions for a mix of goals (max, quest cape, diary cape). */
+	public static final class GoalSetup
+	{
+		public final int[] targets = new int[Xp.N];
+		public final List<String> force = new ArrayList<>();
+	}
+
+	public static GoalSetup goalSetup(PlannerData data, List<String> goals)
+	{
+		List<Model.Goal> list = new ArrayList<>();
+		if (goals != null)
+		{
+			for (String g : goals)
+			{
+				if (data.goals.containsKey(g))
+				{
+					list.add(data.goals.get(g));
+				}
+			}
+		}
+		if (list.isEmpty())
+		{
+			Model.Goal max = data.goals.get("max");
+			if (max == null)
+			{
+				max = new Model.Goal();
+				max.all99 = true;
+			}
+			list.add(max);
+		}
+		GoalSetup out = new GoalSetup();
+		Set<String> force = new LinkedHashSet<>();
+		java.util.Arrays.fill(out.targets, 1);
+		for (Model.Goal g : list)
+		{
+			for (int sk = 0; sk < Xp.N; sk++)
+			{
+				Integer l = g.levels.get(Xp.SKILLS[sk]);
+				out.targets[sk] = Math.max(out.targets[sk], l != null ? l : (g.all99 ? 99 : 1));
+			}
+			force.addAll(g.force);
+			if (g.allQuests)
+			{
+				for (JsonObject q : data.quests)
+				{
+					force.add(str(q, "id"));
+				}
+			}
+		}
+		out.force.addAll(force);
+		return out;
+	}
+
+	private static final class Climb
+	{
+		Set<String> plan;
+		Sim best;
+	}
+
+	public static Model.Plan planRoute(Options o)
+	{
+		GoalSetup goal = goalSetup(o.data, o.goals);
+		LinkedHashSet<String> fs = new LinkedHashSet<>(goal.force);
+		fs.addAll(o.forceIds);
+		fs.removeAll(o.banIds);
+		List<String> forceIds = new ArrayList<>(fs);
+		List<String> uniq = new ArrayList<>(forceIds);
+		uniq.addAll(o.doneIds);
+		Ctx ctx = buildContext(o.data, o.mode, o.settings, o.customMethods, o.disabledIds, goal.targets, uniq);
+		double[] initXp = o.xp != null ? o.xp.clone() : Xp.freshXp();
+		Set<String> have = new HashSet<>(o.doneIds);
+		for (String id : forceIds)
+		{
+			for (String c : closure(ctx, id, have))
+			{
+				raiseTargets(ctx, c);
+			}
+		}
+		Set<String> mandatory = mandatoryActions(ctx, initXp, have);
+		for (String id : forceIds)
+		{
+			mandatory.addAll(closure(ctx, id, have));
+		}
+		Set<String> ban = new HashSet<>(o.banIds);
+		List<Action> candidates = new ArrayList<>();
+		for (Action a : ctx.actions)
+		{
+			if (a.trophy || have.contains(a.id))
+			{
+				continue;
+			}
+			boolean banned = false;
+			for (String c : closure(ctx, a.id, have))
+			{
+				banned |= ban.contains(c);
+			}
+			if (!banned)
+			{
+				candidates.add(a);
+			}
+		}
+		candidates.sort(Comparator.comparingDouble(a -> a.hours));
+
+		Climb winner;
+		if (o.settings.autoQuests)
+		{
+			winner = climb(ctx, initXp, have, mandatory, candidates, mandatory, o);
+			Set<String> everything = new LinkedHashSet<>(mandatory);
+			for (Action c : candidates)
+			{
+				everything.add(c.id);
+			}
+			Climb alt = climb(ctx, initXp, have, everything, candidates, mandatory, o);
+			if (alt.best.stuck.size() <= winner.best.stuck.size() && alt.best.time < winner.best.time)
+			{
+				winner = alt;
+			}
+		}
+		else
+		{
+			winner = new Climb();
+			winner.plan = new LinkedHashSet<>(mandatory);
+			winner.best = simulate(ctx, initXp, have, winner.plan, false);
+		}
+		return finalizePlan(ctx, initXp, have, winner.plan, mandatory);
+	}
+
+	private static Climb climb(Ctx ctx, double[] xp, Set<String> have, Set<String> start, List<Action> candidates,
+		Set<String> mandatory, Options o)
+	{
+		Set<String> plan = new LinkedHashSet<>(start);
+		Sim best = simulate(ctx, xp, have, plan, false);
+		for (int pass = 0; pass < o.maxPasses; pass++)
+		{
+			boolean improved = false;
+			for (Action c : candidates)
+			{
+				if (plan.contains(c.id))
+				{
+					continue;
+				}
+				if (o.cancelled != null && o.cancelled.getAsBoolean())
+				{
+					break;
+				}
+				Set<String> next = new LinkedHashSet<>(plan);
+				next.addAll(closure(ctx, c.id, have));
+				Sim r = simulate(ctx, xp, have, next, false);
+				if (r.stuck.size() <= best.stuck.size() && r.time < best.time - MIN_IMPROVEMENT)
+				{
+					plan = next;
+					best = r;
+					improved = true;
+				}
+			}
+			for (String id : new ArrayList<>(plan))
+			{
+				if (mandatory.contains(id) || !plan.contains(id))
+				{
+					continue;
+				}
+				if (o.cancelled != null && o.cancelled.getAsBoolean())
+				{
+					break;
+				}
+				Set<String> next = new LinkedHashSet<>(plan);
+				for (String d : dependents(ctx, id, plan))
+				{
+					if (!mandatory.contains(d))
+					{
+						next.remove(d);
+					}
+				}
+				Sim r = simulate(ctx, xp, have, next, false);
+				if (r.stuck.size() <= best.stuck.size() && r.time <= best.time - MIN_IMPROVEMENT)
+				{
+					plan = next;
+					best = r;
+					improved = true;
+				}
+			}
+			if (!improved)
+			{
+				break;
+			}
+		}
+		Climb c = new Climb();
+		c.plan = plan;
+		c.best = best;
+		return c;
+	}
+
+	/** "Is X worth it?": plan once with X forced in and once with X ruled out. */
+	public static Model.Compare compareAction(Options o, String actionId)
+	{
+		Model.Compare out = new Model.Compare();
+		out.actionId = actionId;
+		if (o.doneIds.contains(actionId))
+		{
+			out.owned = true;
+			return out;
+		}
+		List<String> others = new ArrayList<>(o.forceIds);
+		others.remove(actionId);
+		Options w = o.copy();
+		w.forceIds = new ArrayList<>(others);
+		w.forceIds.add(actionId);
+		Model.Plan withIt = planRoute(w);
+		Options wo = o.copy();
+		wo.forceIds = new ArrayList<>(others);
+		wo.banIds = new ArrayList<>(Collections.singletonList(actionId));
+		Model.Plan without = planRoute(wo);
+		Ctx ctx = buildContext(o.data, o.mode, o.settings, o.customMethods, o.disabledIds, null, Collections.singletonList(actionId));
+		Action a = ctx.actionById.get(actionId);
+		out.name = a != null ? a.name : actionId;
+		out.kind = a != null ? a.kind : null;
+		out.required = without.chosen.contains(actionId);
+		out.withHours = withIt.totalHours;
+		out.withoutHours = without.totalHours;
+		out.saves = round2(without.totalHours - withIt.totalHours);
+		for (Step s : withIt.steps)
+		{
+			if (actionId.equals(s.id))
+			{
+				out.costHours = round2(s.hours + s.goldHours);
+				break;
+			}
+		}
+		out.gp = a != null ? a.gp : 0;
+		return out;
+	}
+
+	// ---------------------------------------------------------------- output
+
+	static Model.Plan finalizePlan(Ctx ctx, double[] initXp, Set<String> have, Set<String> plan, Set<String> mandatory)
+	{
+		Sim run = simulate(ctx, initXp, have, plan, true);
+		Map<String, Method> methodById = new HashMap<>();
+		for (Method m : ctx.methods)
+		{
+			methodById.put(m.id, m);
+		}
+		double[] price = run.price;
+		Model.Plan out = new Model.Plan();
+		List<Step> steps = out.steps;
+		for (LogEntry e : run.log)
+		{
+			Step last = steps.isEmpty() ? null : steps.get(steps.size() - 1);
+			if ("train".equals(e.type) && last != null && "train".equals(last.kind) && last.id.equals(e.id))
+			{
+				last.hours += e.hours;
+				last.goldHours += e.goldHours;
+				e.used.forEach((k, v) -> last.used.merge(k, v, Double::sum));
+				e.made.forEach((k, v) -> last.made.merge(k, v, Double::sum));
+				for (Map.Entry<String, Double> g : e.gains.entrySet())
+				{
+					last.gains.merge(g.getKey(), g.getValue(), Double::sum);
+					last.from.putIfAbsent(g.getKey(), e.from.get(g.getKey()));
+				}
+				last.to.putAll(e.to);
+				continue;
+			}
+			Step s = new Step();
+			s.kind = e.type;
+			s.id = e.id;
+			s.hours = e.hours;
+			s.goldHours = e.goldHours;
+			s.gains.putAll(e.gains);
+			s.from.putAll(e.from);
+			s.to.putAll(e.to);
+			if ("train".equals(e.type))
+			{
+				Method m = methodById.get(e.id);
+				s.name = m.name;
+				s.skill = m.skill;
+				s.gph = e.gph;
+				s.note = m.note;
+				s.conf = m.conf;
+				s.src = m.src;
+				s.tags = new ArrayList<>(m.tags);
+				s.used.putAll(e.used);
+				s.made.putAll(e.made);
+				s.custom = m.custom;
+			}
+			else
+			{
+				Action a = ctx.actionById.get(e.id);
+				s.name = a.name;
+				s.note = a.note;
+				s.conf = a.conf;
+				s.src = a.src;
+				s.required = mandatory.contains(e.id);
+			}
+			steps.add(s);
+		}
+		for (Step s : steps)
+		{
+			s.hours = round2(s.hours);
+			s.goldHours = round2(s.goldHours);
+			if ("train".equals(s.kind))
+			{
+				double b = 0;
+				for (Map.Entry<String, Double> g : s.gains.entrySet())
+				{
+					if (!g.getKey().equals(s.skill))
+					{
+						b += g.getValue() * price[Xp.idx(g.getKey())];
+					}
+				}
+				s.bonusHours = round2(b);
+			}
+		}
+		double questH = 0, unlockH = 0, gearH = 0, gold = 0;
+		for (Step s : steps)
+		{
+			gold += s.goldHours;
+			if ("train".equals(s.kind))
+			{
+				out.bySkill.merge(s.skill, s.hours, Double::sum);
+			}
+			else if ("quest".equals(s.kind))
+			{
+				questH += s.hours;
+			}
+			else if ("gear".equals(s.kind))
+			{
+				gearH += s.hours;
+				out.gearIds.add(s.id);
+			}
+			else
+			{
+				unlockH += s.hours;
+			}
+		}
+		out.bySkill.replaceAll((k, v) -> round2(v));
+		for (Map.Entry<String, Double> e : run.made.entrySet())
+		{
+			double left = run.stock.getOrDefault(e.getKey(), 0.0);
+			double sold = run.sold.getOrDefault(e.getKey(), 0.0);
+			Model.ItemTotal t = new Model.ItemTotal();
+			Item it = ctx.items.get(e.getKey());
+			t.name = it != null ? it.name : e.getKey();
+			t.made = Math.round(e.getValue());
+			t.used = Math.round(e.getValue() - left - sold);
+			t.sold = Math.round(sold);
+			t.left = Math.round(left);
+			out.items.put(e.getKey(), t);
+		}
+		for (int i = 0; i < Xp.N; i++)
+		{
+			out.finalLevels.put(Xp.SKILLS[i], Xp.levelForXp(run.xp[i]));
+			out.targets.put(Xp.SKILLS[i], ctx.target[i]);
+		}
+		out.mode = ctx.mode;
+		out.totalHours = round2(run.time);
+		out.training = round2(run.trainH);
+		out.quests = round2(questH);
+		out.unlocks = round2(unlockH);
+		out.gear = round2(gearH);
+		out.gold = round2(gold);
+		out.stuck = run.stuck;
+		out.chosen.addAll(plan);
+		out.price = price;
+		return out;
+	}
+
+	public static double round2(double n)
+	{
+		return Math.round(n * 100) / 100.0;
+	}
+
+	/**
+	 * Quick "is this gear worth it" ranking from a finished plan: hours each piece would save on
+	 * that plan's training steps (all else equal), minus the hours it takes to get.
+	 */
+	public static List<Model.GearRank> rankGear(PlannerData data, String mode, Settings s, List<JsonObject> custom,
+		List<Step> steps, Collection<String> owned, Collection<String> chosen)
+	{
+		Ctx ctx = buildContext(data, mode, s, custom, null, null, null);
+		Map<String, Method> byId = new HashMap<>();
+		for (Method m : ctx.methods)
+		{
+			byId.put(m.id, m);
+		}
+		List<Model.GearRank> out = new ArrayList<>();
+		for (Action g : ctx.gear)
+		{
+			Set<String> base = new HashSet<>(owned);
+			base.addAll(chosen);
+			base.remove(g.id);
+			Set<String> withIt = new HashSet<>(base);
+			withIt.add(g.id);
+			GearMults gb = gearMults(ctx, base), gw = gearMults(ctx, withIt);
+			double saves = 0;
+			Set<String> helped = new LinkedHashSet<>();
+			for (Step st : steps)
+			{
+				if (!"train".equals(st.kind))
+				{
+					continue;
+				}
+				Method m = byId.get(st.id);
+				if (m == null)
+				{
+					continue;
+				}
+				Bst bb = boostFor(m, gb), bw = boostFor(m, gw);
+				double f = 1 - (bb.g * bb.rate * bb.xp) / (bw.g * bw.rate * bw.xp);
+				double sv = st.hours * f;
+				double gph = m.gph.at(m.lo);
+				if (bw.yield != bb.yield && gph > 0)
+				{
+					sv += st.hours * gph * (bw.yield - bb.yield) / ctx.rate;
+				}
+				if (bw.yield != bb.yield && !m.yieldsInGph)
+				{
+					double v = 0;
+					for (Flow y : m.yields)
+					{
+						v += y.v.at(m.lo) * ctx.price(y.item);
+					}
+					sv += st.hours * v * (bw.yield - bb.yield) / ctx.rate;
+				}
+				if (bw.cost != bb.cost && st.goldHours > 0)
+				{
+					sv += st.goldHours * (1 - bw.cost / bb.cost);
+				}
+				if (sv > 0.01)
+				{
+					saves += sv;
+					helped.add(m.skill);
+				}
+			}
+			double cost = g.hours + g.gp / ctx.rate;
+			Model.GearRank r = new Model.GearRank();
+			r.id = g.id;
+			r.name = g.name;
+			r.tier = g.tier != null ? g.tier : "mid";
+			r.conf = g.conf;
+			r.note = g.note;
+			r.src = g.src;
+			r.cost = round2(cost);
+			r.gp = g.gp;
+			r.saves = round2(saves);
+			r.net = round2(saves - cost);
+			r.helps = new ArrayList<>(helped);
+			r.owned = owned.contains(g.id);
+			r.inPlan = chosen.contains(g.id);
+			out.add(r);
+		}
+		return out;
+	}
+
+	/** Every action (quest, unlock, gear, boss unique) prepared for a mode, for pickers in the UI. */
+	public static Ctx contextForLists(PlannerData data, String mode, Settings s)
+	{
+		List<String> all = new ArrayList<>();
+		for (JsonObject u : data.uniques)
+		{
+			all.add(str(u, "id"));
+		}
+		return buildContext(data, mode, s, null, null, null, all);
+	}
+}

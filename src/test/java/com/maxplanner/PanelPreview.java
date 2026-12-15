@@ -1,0 +1,135 @@
+package com.maxplanner;
+
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import com.maxplanner.engine.Model;
+import com.maxplanner.engine.Planner;
+import com.maxplanner.engine.PlannerData;
+import com.maxplanner.engine.Xp;
+import java.awt.Component;
+import java.awt.Container;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+import javax.imageio.ImageIO;
+import javax.swing.JTabbedPane;
+import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
+
+/** Renders the side panel with a sample account to PNG files (no game client needed). */
+public class PanelPreview
+{
+	static class FakePrefs extends Prefs
+	{
+		Set<String> wish = new LinkedHashSet<>(Arrays.asList("g_bowfa"));
+		Set<String> done = new LinkedHashSet<>();
+		Set<String> off = new LinkedHashSet<>();
+		List<JsonObject> custom = new ArrayList<>();
+
+		FakePrefs()
+		{
+			super(null, new Gson());
+		}
+
+		String mode() { return "auto"; }
+		void mode(String v) { }
+		List<String> goals() { return new ArrayList<>(Arrays.asList("max")); }
+		void goals(List<String> v) { }
+		Model.Settings settings() { return new Model.Settings(); }
+		void settings(Model.Settings s) { }
+		boolean replanOnLevelUp() { return true; }
+		void replanOnLevelUp(boolean v) { }
+		Set<String> wishlist() { return new LinkedHashSet<>(wish); }
+		void wishlist(Set<String> v) { wish = v; }
+		Set<String> disabled() { return new LinkedHashSet<>(off); }
+		void disabled(Set<String> v) { off = v; }
+		List<JsonObject> customMethods() { return new ArrayList<>(custom); }
+		void customMethods(List<JsonObject> v) { custom = v; }
+		Set<String> manualDone() { return new LinkedHashSet<>(done); }
+		void manualDone(Set<String> v) { done = v; }
+	}
+
+	public static void main(String[] args) throws Exception
+	{
+		UIManager.setLookAndFeel("javax.swing.plaf.metal.MetalLookAndFeel");
+		PlannerData data = PlannerData.load(new Gson(), PanelPreview.class.getResourceAsStream("/com/maxplanner/planner-data.json"));
+		FakePrefs prefs = new FakePrefs();
+		AccountReader.Snapshot snap = new AccountReader.Snapshot();
+		int[] lv = {60, 55, 62, 61, 58, 43, 64, 65, 60, 55, 62, 50, 52, 40, 50, 38, 48, 53, 55, 45, 35, 40, 50, 20};
+		for (int i = 0; i < Xp.N; i++)
+		{
+			snap.xp[i] = Xp.xpForLevel(lv[i]);
+			snap.totalLevel += lv[i];
+		}
+		snap.accountType = 1;
+		snap.autoDone.addAll(Arrays.asList("druidic_ritual", "waterfall", "g_abyssal_whip", "pandemonium"));
+		Planner.Options o = new Planner.Options();
+		o.data = data;
+		o.mode = "iron";
+		o.xp = snap.xp;
+		o.doneIds = new ArrayList<>(snap.autoDone);
+		o.forceIds = new ArrayList<>(prefs.wish);
+		Model.Plan plan = Planner.planRoute(o);
+		List<Model.GearRank> gear = Planner.rankGear(data, o.mode, o.settings, null, plan.steps, o.doneIds, plan.gearIds);
+		SwingUtilities.invokeAndWait(() ->
+		{
+			MaxPlannerPanel p = new MaxPlannerPanel(null, data, prefs);
+			p.setAccount(snap, false);
+			p.showPlan(plan, gear, o, 1234);
+			JTabbedPane tabs = find(p, JTabbedPane.class);
+			for (int t = 0; t < tabs.getTabCount(); t++)
+			{
+				tabs.setSelectedIndex(t);
+				p.setSize(242, 900);
+				layout(p);
+				BufferedImage img = new BufferedImage(242, 900, BufferedImage.TYPE_INT_RGB);
+				p.paint(img.getGraphics());
+				try
+				{
+					ImageIO.write(img, "png", new File(args[0] + "/tab-" + t + ".png"));
+				}
+				catch (Exception e)
+				{
+					throw new RuntimeException(e);
+				}
+			}
+		});
+		System.out.println("Plan " + plan.totalHours + " h, " + plan.steps.size() + " steps");
+	}
+
+	static void layout(Component c)
+	{
+		c.doLayout();
+		if (c instanceof Container)
+		{
+			for (Component k : ((Container) c).getComponents())
+			{
+				layout(k);
+			}
+		}
+	}
+
+	static <T> T find(Container c, Class<T> type)
+	{
+		for (Component k : c.getComponents())
+		{
+			if (type.isInstance(k))
+			{
+				return type.cast(k);
+			}
+			if (k instanceof Container)
+			{
+				T t = find((Container) k, type);
+				if (t != null)
+				{
+					return t;
+				}
+			}
+		}
+		return null;
+	}
+}

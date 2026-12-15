@@ -1,0 +1,167 @@
+package com.maxplanner.engine;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/** Plain data classes shared by the planner and the panel. */
+public final class Model
+{
+	private Model()
+	{
+	}
+
+	/** Requirements: skill levels plus quests/unlocks that must be owned. */
+	public static final class Req
+	{
+		public final Map<String, Integer> skills = new LinkedHashMap<>();
+		public final List<String> quests = new ArrayList<>();
+		public final List<String> unlocks = new ArrayList<>();
+		/** skills as parallel index arrays, filled by freeze() */
+		int[] sk = new int[0];
+		int[] lvl = new int[0];
+
+		void freeze()
+		{
+			sk = new int[skills.size()];
+			lvl = new int[skills.size()];
+			int i = 0;
+			for (Map.Entry<String, Integer> e : skills.entrySet())
+			{
+				sk[i] = Xp.idx(e.getKey());
+				lvl[i] = e.getValue();
+				i++;
+			}
+		}
+	}
+
+	/** Side XP of a method. */
+	public static final class Also
+	{
+		public String skill;
+		int sk;
+		public Curve xph;
+		public boolean bySelf;
+	}
+
+	/** An item flowing in or out of a method, per hour. */
+	public static final class Flow
+	{
+		public String item;
+		public Curve v;
+	}
+
+	/** A training method (data/methods.js row, prepared for one mode). */
+	public static final class Method
+	{
+		public String id, skill, name, note, conf, src, gear;
+		int sk;
+		public int lo = 1, hi = Xp.MAX_LEVEL;
+		public Curve xph = Curve.ZERO, gph = Curve.ZERO;
+		public final List<Also> also = new ArrayList<>();
+		public final Req req = new Req();
+		public double gpRate;
+		public final List<Flow> yields = new ArrayList<>();
+		public final List<Flow> consumes = new ArrayList<>();
+		public final List<String> tags = new ArrayList<>();
+		public boolean slayer, yieldsInGph, custom;
+	}
+
+	/** A skilling/combat gear boost. */
+	public static final class Boost
+	{
+		public final List<String> skills = new ArrayList<>();
+		public final List<String> methods = new ArrayList<>();
+		public String kind = "rate";
+		public double mult = 1;
+	}
+
+	/** A quest, unlock, gear piece or boss unique, prepared for one mode. */
+	public static final class Action
+	{
+		public String id, kind, name, note, conf, src, tier, slot, linkId, boss, bossName;
+		public double hours, gp, mult = 1;
+		public final Map<String, Double> xp = new LinkedHashMap<>();
+		public final Req req = new Req();
+		public final List<String> styles = new ArrayList<>();
+		public final List<Boost> boosts = new ArrayList<>();
+		public boolean slayerOnly, trophy;
+	}
+
+	public static final class Item
+	{
+		public String id, name;
+		public double price;
+	}
+
+	public static final class Goal
+	{
+		public String id, name;
+		public boolean all99, allQuests;
+		public final Map<String, Integer> levels = new LinkedHashMap<>();
+		public final List<String> force = new ArrayList<>();
+	}
+
+	/** Planner settings (same defaults as the website). */
+	public static final class Settings
+	{
+		public double gpRate = 1_500_000;
+		public double ironGpRate = 500_000;
+		public boolean allowTick = false;
+		public boolean allowWildy = false;
+		public boolean autoQuests = true;
+	}
+
+	/** One line of the finished plan. */
+	public static final class Step
+	{
+		public String kind, id, name, skill, note, conf, src;
+		public double hours, goldHours, gph, bonusHours;
+		public final Map<String, Double> gains = new LinkedHashMap<>();
+		public final Map<String, Integer> from = new LinkedHashMap<>();
+		public final Map<String, Integer> to = new LinkedHashMap<>();
+		public final Map<String, Double> used = new LinkedHashMap<>();
+		public final Map<String, Double> made = new LinkedHashMap<>();
+		public List<String> tags = new ArrayList<>();
+		public boolean custom, required;
+	}
+
+	public static final class ItemTotal
+	{
+		public String name;
+		public long made, used, sold, left;
+	}
+
+	public static final class Plan
+	{
+		public String mode;
+		public double totalHours, training, quests, unlocks, gear, gold;
+		public final Map<String, ItemTotal> items = new LinkedHashMap<>();
+		public final List<String> gearIds = new ArrayList<>();
+		public final Map<String, Double> bySkill = new LinkedHashMap<>();
+		public final List<Step> steps = new ArrayList<>();
+		public List<String> stuck = new ArrayList<>();
+		public final Map<String, Integer> finalLevels = new LinkedHashMap<>();
+		public final Map<String, Integer> targets = new LinkedHashMap<>();
+		public final List<String> chosen = new ArrayList<>();
+		public double[] price;
+	}
+
+	/** One row of the gear progression ranking. */
+	public static final class GearRank
+	{
+		public String id, name, tier, conf, note, src;
+		public double cost, gp, saves, net;
+		public List<String> helps = new ArrayList<>();
+		public boolean owned, inPlan;
+	}
+
+	/** "Is X worth it?" result. */
+	public static final class Compare
+	{
+		public String actionId, name, kind;
+		public boolean owned, required;
+		public double withHours, withoutHours, saves, costHours, gp;
+	}
+}
