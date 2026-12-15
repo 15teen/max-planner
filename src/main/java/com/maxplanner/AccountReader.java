@@ -157,6 +157,7 @@ final class AccountReader
 		q("fallen_from_grace", Quest.FALLEN_FROM_GRACE);
 		q("the_graveyard", Quest.THE_GRAVEYARD);
 		q("bone_voyage", Quest.BONE_VOYAGE);
+		q("the_dig_site", Quest.THE_DIG_SITE);
 		// thieving/farming/magic/woodcutting/hunter bundles have no fixed quest list: tick them by hand.
 
 		VARBITS.put("varrock_armour_2", new int[]{VarbitID.VARROCK_DIARY_MEDIUM_COMPLETE});
@@ -290,6 +291,11 @@ final class AccountReader
 		if (allQuests)
 		{
 			s.autoDone.add("all_remaining_quests");
+		}
+		// Bone Voyage needs 100 Kudos; once it is started the Kudos are spent on it anyway
+		if (client.getVarbitValue(VarbitID.VM_KUDOS) >= 100 || s.autoDone.contains("bone_voyage"))
+		{
+			s.autoDone.add("museum_kudos");
 		}
 		for (Map.Entry<String, int[]> e : VARBITS.entrySet())
 		{

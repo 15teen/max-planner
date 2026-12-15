@@ -65,7 +65,7 @@ public final class Planner
 		public List<String> forceIds = new ArrayList<>();
 		public List<String> banIds = new ArrayList<>();
 		public List<String> goals = new ArrayList<>(Collections.singletonList("max"));
-		public int maxPasses = 3;
+		public int maxPasses = 8;
 		/**
 		 * Plugin only: after the normal search, also try forcing each of the most promising quests
 		 * or unlocks and re-optimising around it. Finds better routes the hill-climb misses; slower.

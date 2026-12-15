@@ -6510,15 +6510,48 @@
    "note": "Every quest not listed on its own here. Hours are a rough estimate; their XP rewards are not counted."
   },
   {
+   "id": "the_dig_site",
+   "name": "The Dig Site",
+   "hours": 1,
+   "xp": {
+    "Mining": 15300,
+    "Herblore": 2000
+   },
+   "reqSkills": {
+    "Agility": 10,
+    "Herblore": 10,
+    "Thieving": 25
+   },
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/The_Dig_Site",
+   "note": "Hours estimated (official length: Medium)."
+  },
+  {
    "id": "bone_voyage",
    "name": "Bone Voyage",
    "hours": 0.4,
    "xp": {},
-   "conf": "est",
-   "note": "Fossil Island. Requires 100 quest points (NOT modelled, check before relying on this)."
+   "reqQuests": [
+    "the_dig_site"
+   ],
+   "reqUnlocks": [
+    "museum_kudos"
+   ],
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/Bone_Voyage",
+   "note": "Fossil Island. Needs The Dig Site and 100 Kudos. Hours estimated (official length: Short)."
   }
  ],
  "unlocks": [
+  {
+   "id": "museum_kudos",
+   "name": "100 Kudos (Varrock Museum)",
+   "hours": 1,
+   "xp": {},
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Kudos",
+   "note": "Natural history quiz (28), cleaning finds for the display cases (50), and 5 per quest told to Historian Minas. Hours are an estimate."
+  },
   {
    "id": "dragon_harpoon",
    "name": "Dragon harpoon",
@@ -18792,5 +18825,5 @@
    "Varies by task: some tasks are very AFK, others are not."
   ]
  },
- "exportedAt": "2026-12-15T02:51:26.413Z"
+ "exportedAt": "2026-12-15T03:01:54.115Z"
 }
