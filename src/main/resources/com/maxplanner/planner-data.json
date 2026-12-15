@@ -986,21 +986,34 @@
    "id": "mi_blast",
    "skill": "Mining",
    "name": "Blast Mine",
-   "lo": 75,
+   "lo": 70,
    "hi": 99,
    "xph": [
     [
-     75,
-     70000
+     70,
+     55000
     ],
     [
      99,
-     94000
+     88000
     ]
    ],
-   "conf": "derived",
-   "note": "Mid of the wiki ranges. Needs dynamite.",
-   "src": "https://oldschool.runescape.wiki/w/Pay-to-play_Mining_training"
+   "also": {
+    "Firemaking": 16500
+   },
+   "gph": [
+    [
+     70,
+     310000
+    ],
+    [
+     99,
+     800000
+    ]
+   ],
+   "conf": "wiki",
+   "note": "Wiki Blast Mine page: ~55k XP and 310k coins/hr at 70, 88k and 800k at 99 (330 dynamite/hr), plus 16.5k Firemaking XP/hr. Opens at 43 Mining; rates below 70 not given.",
+   "src": "https://oldschool.runescape.wiki/w/Blast_Mine"
   },
   {
    "id": "ag_gnome",
@@ -6238,38 +6251,217 @@
   {
    "id": "children_of_the_sun",
    "name": "Children of the Sun",
-   "hours": 1.2,
+   "hours": 0.4,
    "xp": {},
-   "conf": "est",
-   "note": "Varlamore. Unlocks gemstone crabs, libation bowl, Civitas valuables."
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/Children_of_the_Sun",
+   "note": "Varlamore. Unlocks gemstone crabs, libation bowl, Civitas valuables. Official length: Very Short (hours estimated)."
+  },
+  {
+   "id": "twilights_promise",
+   "name": "Twilight's Promise",
+   "hours": 0.6,
+   "xp": {
+    "Thieving": 3000
+   },
+   "reqQuests": [
+    "children_of_the_sun"
+   ],
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/Twilight's_Promise",
+   "note": "Official length: Short (hours estimated)."
   },
   {
    "id": "perilous_moons",
    "name": "Perilous Moons",
-   "hours": 4,
-   "xp": {},
+   "hours": 1.5,
+   "xp": {
+    "Slayer": 40000,
+    "Runecraft": 5000,
+    "Hunter": 5000,
+    "Fishing": 5000
+   },
+   "reqSkills": {
+    "Slayer": 48,
+    "Hunter": 20,
+    "Fishing": 20,
+    "Runecraft": 20,
+    "Construction": 10
+   },
    "reqQuests": [
-    "children_of_the_sun"
+    "children_of_the_sun",
+    "twilights_promise"
    ],
-   "conf": "est",
-   "note": "Unlocks Sulphur Naguas, calcified rocks."
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/Perilous_Moons",
+   "note": "Unlocks Sulphur Naguas, calcified rocks. Official length: Medium (hours estimated)."
   },
   {
    "id": "blood_moon_rises",
    "name": "The Blood Moon Rises",
-   "hours": 2,
-   "xp": {},
+   "hours": 4,
+   "xp": {
+    "Slayer": 180000
+   },
+   "reqSkills": {
+    "Slayer": 74,
+    "Woodcutting": 74,
+    "Smithing": 72,
+    "Cooking": 72,
+    "Fletching": 70,
+    "Mining": 66,
+    "Hunter": 65,
+    "Crafting": 64,
+    "Herblore": 64,
+    "Magic": 57
+   },
    "reqQuests": [
-    "perilous_moons"
+    "sins_of_the_father",
+    "a_night_at_the_theatre"
    ],
-   "conf": "est",
-   "note": "Unlocks Bloodwood and Leechfin."
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/The_Blood_Moon_Rises",
+   "note": "Opens Vampyrium: bloodwood, leechfin. Tome: 6 x 30,000 XP in any skill of 70+ (planned as Slayer). Official length: Very Long (hours estimated)."
+  },
+  {
+   "id": "vampyre_slayer",
+   "name": "Vampyre Slayer",
+   "hours": 0.3,
+   "xp": {
+    "Attack": 4825
+   },
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/Vampyre_Slayer"
+  },
+  {
+   "id": "nature_spirit",
+   "name": "Nature Spirit",
+   "hours": 0.7,
+   "xp": {
+    "Crafting": 3000,
+    "Defence": 2000,
+    "Hitpoints": 2000
+   },
+   "reqQuests": [
+    "priest_in_peril",
+    "restless_ghost"
+   ],
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/Nature_Spirit"
+  },
+  {
+   "id": "in_search_of_the_myreque",
+   "name": "In Search of the Myreque",
+   "hours": 0.6,
+   "xp": {
+    "Attack": 600,
+    "Defence": 600,
+    "Strength": 600,
+    "Hitpoints": 600,
+    "Crafting": 600
+   },
+   "reqSkills": {
+    "Agility": 25
+   },
+   "reqQuests": [
+    "nature_spirit"
+   ],
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/In_Search_of_the_Myreque"
+  },
+  {
+   "id": "in_aid_of_the_myreque",
+   "name": "In Aid of the Myreque",
+   "hours": 1,
+   "xp": {
+    "Attack": 2000,
+    "Strength": 2000,
+    "Crafting": 2000,
+    "Defence": 2000
+   },
+   "reqSkills": {
+    "Agility": 25,
+    "Crafting": 25,
+    "Mining": 15,
+    "Magic": 7
+   },
+   "reqQuests": [
+    "in_search_of_the_myreque"
+   ],
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/In_Aid_of_the_Myreque"
+  },
+  {
+   "id": "darkness_of_hallowvale",
+   "name": "Darkness of Hallowvale",
+   "hours": 2,
+   "xp": {
+    "Agility": 7000,
+    "Thieving": 6000,
+    "Construction": 2000,
+    "Crafting": 6000
+   },
+   "reqSkills": {
+    "Construction": 5,
+    "Mining": 20,
+    "Thieving": 22,
+    "Agility": 26,
+    "Crafting": 32,
+    "Magic": 33,
+    "Strength": 40
+   },
+   "reqQuests": [
+    "in_aid_of_the_myreque"
+   ],
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/Darkness_of_Hallowvale",
+   "note": "Tome: 3 x 2,000 XP in any skill of 30+ (planned as Crafting)."
+  },
+  {
+   "id": "a_taste_of_hope",
+   "name": "A Taste of Hope",
+   "hours": 1,
+   "xp": {
+    "Herblore": 7500
+   },
+   "reqSkills": {
+    "Crafting": 48,
+    "Agility": 45,
+    "Attack": 40,
+    "Herblore": 40,
+    "Slayer": 38
+   },
+   "reqQuests": [
+    "darkness_of_hallowvale"
+   ],
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/A_Taste_of_Hope",
+   "note": "Tome: 3 x 2,500 XP in any skill of 35+ (planned as Herblore)."
+  },
+  {
+   "id": "a_night_at_the_theatre",
+   "name": "A Night at the Theatre",
+   "hours": 1.5,
+   "xp": {
+    "Defence": 80000
+   },
+   "reqSkills": {
+    "Defence": 50
+   },
+   "reqQuests": [
+    "a_taste_of_hope"
+   ],
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/A_Night_at_the_Theatre",
+   "note": "Four lamps of 20,000 XP in a combat skill of 50+ (planned as Defence). Recommended combat 95."
   },
   {
    "id": "sins_of_the_father",
    "name": "Sins of the Father",
-   "hours": 5,
-   "xp": {},
+   "hours": 3,
+   "xp": {
+    "Woodcutting": 90000
+   },
    "reqSkills": {
     "Woodcutting": 62,
     "Fletching": 60,
@@ -6279,8 +6471,13 @@
     "Slayer": 50,
     "Magic": 49
    },
-   "conf": "est",
-   "note": "Unlocks Hallowed Sepulchre. Prereq quests omitted."
+   "reqQuests": [
+    "vampyre_slayer",
+    "a_taste_of_hope"
+   ],
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/Sins_of_the_Father",
+   "note": "Unlocks Hallowed Sepulchre. Tome: 6 x 15,000 XP in any skill of 60+ (planned as Woodcutting). Official length: Long (hours estimated)."
   },
   {
    "id": "song_of_the_elves",
@@ -18825,5 +19022,5 @@
    "Varies by task: some tasks are very AFK, others are not."
   ]
  },
- "exportedAt": "2026-12-15T03:01:54.115Z"
+ "exportedAt": "2026-12-15T03:39:31.517Z"
 }

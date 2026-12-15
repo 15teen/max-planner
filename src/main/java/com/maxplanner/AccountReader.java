@@ -145,6 +145,14 @@ final class AccountReader
 		q("perilous_moons", Quest.PERILOUS_MOONS);
 		q("blood_moon_rises", Quest.THE_BLOOD_MOON_RISES);
 		q("sins_of_the_father", Quest.SINS_OF_THE_FATHER);
+		q("twilights_promise", Quest.TWILIGHTS_PROMISE);
+		q("vampyre_slayer", Quest.VAMPYRE_SLAYER);
+		q("nature_spirit", Quest.NATURE_SPIRIT);
+		q("in_search_of_the_myreque", Quest.IN_SEARCH_OF_THE_MYREQUE);
+		q("in_aid_of_the_myreque", Quest.IN_AID_OF_THE_MYREQUE);
+		q("darkness_of_hallowvale", Quest.DARKNESS_OF_HALLOWVALE);
+		q("a_taste_of_hope", Quest.A_TASTE_OF_HOPE);
+		q("a_night_at_the_theatre", Quest.A_NIGHT_AT_THE_THEATRE);
 		q("song_of_the_elves", Quest.SONG_OF_THE_ELVES);
 		q("while_guthix_sleeps", Quest.WHILE_GUTHIX_SLEEPS);
 		q("vale_totems_mq", Quest.VALE_TOTEMS);
