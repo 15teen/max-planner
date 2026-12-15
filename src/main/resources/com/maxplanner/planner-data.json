@@ -35,12 +35,32 @@
      34000
     ],
     [
-     65,
-     93000
+     41,
+     42000
+    ],
+    [
+     50,
+     46000
+    ],
+    [
+     61,
+     65000
+    ],
+    [
+     71,
+     74000
+    ],
+    [
+     80,
+     80000
+    ],
+    [
+     90,
+     87000
     ],
     [
      99,
-     95000
+     93000
     ]
    ],
    "yields": {
@@ -50,17 +70,37 @@
       400
      ],
      [
-      65,
-      1094
+      41,
+      494
+     ],
+     [
+      50,
+      541
+     ],
+     [
+      61,
+      765
+     ],
+     [
+      71,
+      871
+     ],
+     [
+      80,
+      941
+     ],
+     [
+      90,
+      1024
      ],
      [
       99,
-      1118
+      1094
      ]
     ]
    },
    "conf": "wiki",
-   "note": "Wiki: 34k-93k for 35-65. Rate above 65 is an estimate (the wiki switches methods there). Logs banked (85 XP each).",
+   "note": "Wiki table: 34k at 35 to 93k at 99 (it recommends this only to 65). Logs banked (85 XP each).",
    "src": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training"
   },
   {
@@ -125,8 +165,20 @@
      82700
     ],
     [
+     71,
+     86300
+    ],
+    [
+     80,
+     91600
+    ],
+    [
+     90,
+     97400
+    ],
+    [
      99,
-     105000
+     101900
     ]
    ],
    "req": {
@@ -135,6 +187,7 @@
     ]
    },
    "conf": "wiki",
+   "note": "Wiki, dragon axe and lumberjack outfit (a crystal axe adds ~3k).",
    "src": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training"
   },
   {
@@ -19326,5 +19379,5 @@
    "Varies by task: some tasks are very AFK, others are not."
   ]
  },
- "exportedAt": "2026-12-15T04:33:29.147Z"
+ "exportedAt": "2026-12-15T04:43:12.768Z"
 }
