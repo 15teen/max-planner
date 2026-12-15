@@ -1157,11 +1157,11 @@
     ],
     [
      40,
-     32000
+     28000
     ],
     [
      47,
-     47000
+     30000
     ]
    ],
    "conf": "wiki",
@@ -2143,6 +2143,26 @@
      85000
     ],
     [
+     40,
+     120000
+    ],
+    [
+     67.9,
+     165000
+    ],
+    [
+     79.9,
+     200000
+    ],
+    [
+     80,
+     275000
+    ],
+    [
+     84,
+     305000
+    ],
+    [
      99,
      330000
     ]
@@ -2163,6 +2183,49 @@
    ],
    "conf": "wiki",
    "note": "XP range from the wiki; gold cost estimated.",
+   "src": "https://oldschool.runescape.wiki/w/Pay-to-play_Cooking_training"
+  },
+  {
+   "id": "co_wine",
+   "skill": "Cooking",
+   "name": "Jugs of wine",
+   "lo": 35,
+   "hi": 99,
+   "xph": [
+    [
+     35,
+     250000
+    ],
+    [
+     50,
+     360000
+    ],
+    [
+     68,
+     470000
+    ],
+    [
+     99,
+     490000
+    ]
+   ],
+   "gph": [
+    [
+     35,
+     -900000
+    ],
+    [
+     68,
+     -1100000
+    ],
+    [
+     99,
+     -1100000
+    ]
+   ],
+   "ironOk": false,
+   "conf": "derived",
+   "note": "Wiki: 470-490k/hr from 68. Lower levels and cost estimated (failed wines give no XP).",
    "src": "https://oldschool.runescape.wiki/w/Pay-to-play_Cooking_training"
   },
   {
@@ -19246,6 +19309,11 @@
    "Low",
    1
   ],
+  "co_wine": [
+   "Low",
+   17,
+   "An inventory of 14 takes ~17 s."
+  ],
   "cr_leather": [
    "Medium",
    15
@@ -19496,5 +19564,5 @@
    "Varies by task: some tasks are very AFK, others are not."
   ]
  },
- "exportedAt": "2026-12-15T05:02:24.792Z"
+ "exportedAt": "2026-12-15T05:09:47.835Z"
 }
