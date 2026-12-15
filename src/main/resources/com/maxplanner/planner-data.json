@@ -5706,15 +5706,16 @@
    "name": "The Grand Tree",
    "hours": 0.7,
    "xp": {
-    "Agility": 18400,
-    "Attack": 7900,
+    "Agility": 7900,
+    "Attack": 18400,
     "Magic": 2150
    },
    "reqSkills": {
     "Agility": 25
    },
-   "conf": "derived",
-   "src": "https://oldschool.runescape.wiki/w/Pay_to_play_agility"
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/Quest_experience_rewards",
+   "note": "Agility/Attack corrected from the wiki (were swapped)."
   },
   {
    "id": "dragon_slayer_1",
@@ -5769,9 +5770,12 @@
    "hours": 1.5,
    "xp": {
     "Cooking": 5000,
-    "Fishing": 5000
+    "Fishing": 5000,
+    "Attack": 2500,
+    "Strength": 2500
    },
-   "conf": "est",
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/Tai_Bwo_Wannai_Trio",
    "note": "Unlocks karambwan cooking."
   },
   {
@@ -5842,7 +5846,8 @@
    "name": "My Arm's Big Adventure",
    "hours": 1.3,
    "xp": {
-    "Herblore": 10000
+    "Herblore": 10000,
+    "Farming": 5315
    },
    "reqSkills": {
     "Herblore": 31,
@@ -5853,14 +5858,17 @@
     "eadgars_ruse"
    ],
    "conf": "wiki",
-   "src": "https://oldschool.runescape.wiki/w/Herblore_training"
+   "src": "https://oldschool.runescape.wiki/w/My_Arm's_Big_Adventure"
   },
   {
    "id": "land_of_the_goblins",
    "name": "Land of the Goblins",
    "hours": 2,
    "xp": {
-    "Herblore": 8000
+    "Herblore": 8000,
+    "Agility": 8000,
+    "Fishing": 8000,
+    "Thieving": 8000
    },
    "reqSkills": {
     "Herblore": 48,
@@ -5869,14 +5877,19 @@
     "Fishing": 40
    },
    "conf": "wiki",
-   "src": "https://oldschool.runescape.wiki/w/Herblore_training"
+   "src": "https://oldschool.runescape.wiki/w/Land_of_the_Goblins"
   },
   {
    "id": "grim_tales",
    "name": "Grim Tales",
    "hours": 2,
    "xp": {
-    "Herblore": 15000
+    "Woodcutting": 60000,
+    "Agility": 25000,
+    "Thieving": 25000,
+    "Herblore": 15000,
+    "Farming": 10000,
+    "Hitpoints": 5000
    },
    "reqSkills": {
     "Herblore": 52,
@@ -5886,7 +5899,7 @@
     "Woodcutting": 71
    },
    "conf": "wiki",
-   "src": "https://oldschool.runescape.wiki/w/Herblore_training"
+   "src": "https://oldschool.runescape.wiki/w/Grim_Tales"
   },
   {
    "id": "mining_quests",
@@ -6100,7 +6113,10 @@
    "name": "Monkey Madness II",
    "hours": 6,
    "xp": {
-    "Slayer": 35000
+    "Slayer": 80000,
+    "Agility": 60000,
+    "Thieving": 50000,
+    "Hunter": 50000
    },
    "reqSkills": {
     "Slayer": 69,
@@ -6113,8 +6129,9 @@
    "reqQuests": [
     "monkey_madness_1"
    ],
-   "conf": "est",
-   "note": "Unlocks Maniacal monkeys. XP and prereqs partial."
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/Monkey_Madness_II",
+   "note": "Unlocks Maniacal monkeys. Also two 50,000 XP combat rewards of your choice (not counted). Prereqs partial."
   },
   {
    "id": "lunar_diplomacy",
@@ -18741,5 +18758,5 @@
    "Varies by task: some tasks are very AFK, others are not."
   ]
  },
- "exportedAt": "2026-12-15T00:31:43.675Z"
+ "exportedAt": "2026-12-15T01:29:04.227Z"
 }
