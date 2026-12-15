@@ -108,6 +108,7 @@ public class PanelPreview
 			tr.paceXph = 51000;
 			tr.paceMs = 22 * 60_000;
 			p.showTracker(tr);
+			clickButton(p, "Work it out");
 			JTabbedPane tabs = find(p, JTabbedPane.class);
 			for (int t = 0; t < tabs.getTabCount(); t++)
 			{
@@ -137,6 +138,22 @@ public class PanelPreview
 			for (Component k : ((Container) c).getComponents())
 			{
 				layout(k);
+			}
+		}
+	}
+
+	static void clickButton(Container c, String label)
+	{
+		for (Component k : c.getComponents())
+		{
+			if (k instanceof javax.swing.JButton && label.equals(((javax.swing.JButton) k).getText()))
+			{
+				((javax.swing.JButton) k).doClick();
+				return;
+			}
+			if (k instanceof Container)
+			{
+				clickButton((Container) k, label);
 			}
 		}
 	}

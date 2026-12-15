@@ -2132,4 +2132,103 @@ public final class Planner
 		}
 		return buildContext(data, mode, s, null, null, null, all);
 	}
+
+	/** Methods usable in a mode (built-in and the player's own), for the What if picker. */
+	public static List<Model.MethodInfo> methodChoices(Options o)
+	{
+		Ctx ctx = buildContext(o.data, o.mode, o.settings, o.customMethods, null, null, null);
+		List<Model.MethodInfo> out = new ArrayList<>();
+		for (Method m : ctx.methods)
+		{
+			Model.MethodInfo i = new Model.MethodInfo();
+			i.id = m.id;
+			i.name = m.name;
+			i.skill = m.skill;
+			i.lo = m.lo;
+			i.hi = m.hi;
+			out.add(i);
+		}
+		return out;
+	}
+
+	/**
+	 * Port of the website's estimateMethod: hours, XP (main and side), items made and used, and
+	 * coins for training one method from a level to another, with the gear in gearIds.
+	 */
+	public static Model.Estimate estimateMethod(Options o, String methodId, int from, int to, Collection<String> gearIds)
+	{
+		Ctx ctx = buildContext(o.data, o.mode, o.settings, o.customMethods, null, null, null);
+		Method m = null;
+		for (Method x : ctx.methods)
+		{
+			if (x.id.equals(methodId))
+			{
+				m = x;
+			}
+		}
+		if (m == null)
+		{
+			return null;
+		}
+		int a = Math.max(m.lo, Math.min(98, from));
+		int b = Math.min(m.hi, Math.max(a + 1, to));
+		Bst bst = boostFor(m, gearMults(ctx, new HashSet<>(gearIds == null ? Collections.emptyList() : gearIds)));
+		double g = bst.g * bst.rate;
+		Model.Estimate e = new Model.Estimate();
+		e.id = m.id;
+		e.name = m.name;
+		e.skill = m.skill;
+		e.from = a;
+		e.to = b;
+		e.gearMult = g * bst.xp;
+		Map<String, Double> xp = new LinkedHashMap<>(), made = new LinkedHashMap<>(), used = new LinkedHashMap<>();
+		double hours = 0, gp = 0;
+		for (int L = a; L < b; L++)
+		{
+			double rate = m.xph.at(L) * g * bst.xp;
+			if (!(rate > 0))
+			{
+				continue;
+			}
+			double span = Xp.xpForLevel(L + 1) - Xp.xpForLevel(L);
+			double h = span / rate;
+			hours += h;
+			xp.merge(m.skill, span, Double::sum);
+			for (Also al : m.also)
+			{
+				xp.merge(al.skill, al.xph.at(L) * g * h, Double::sum);
+			}
+			for (Flow y : m.yields)
+			{
+				made.merge(y.item, Math.max(0, y.v.at(L)) * bst.yield * h, Double::sum);
+			}
+			for (Flow c : m.consumes)
+			{
+				used.merge(c.item, Math.max(0, c.v.at(L)) * h, Double::sum);
+			}
+			gp += gphAt(m, L, bst) * h;
+		}
+		e.hours = round2(hours);
+		e.gp = Math.round(gp);
+		for (Map.Entry<String, Double> x : xp.entrySet())
+		{
+			e.xp.put(x.getKey(), Math.round(x.getValue()));
+		}
+		fillItems(ctx, made, e.made, e.madeValue);
+		fillItems(ctx, used, e.used, e.usedValue);
+		return e;
+	}
+
+	private static void fillItems(Ctx ctx, Map<String, Double> in, Map<String, Model.ItemTotal> out, Map<String, Long> value)
+	{
+		for (Map.Entry<String, Double> x : in.entrySet())
+		{
+			Item it = ctx.items.get(x.getKey());
+			Model.ItemTotal t = new Model.ItemTotal();
+			t.name = it != null ? it.name : x.getKey();
+			t.made = Math.round(x.getValue());
+			out.put(x.getKey(), t);
+			value.put(x.getKey(), Math.round(x.getValue() * (it != null ? it.price : 0)));
+		}
+	}
 }

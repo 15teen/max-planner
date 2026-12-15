@@ -64,6 +64,10 @@ class MaxPlannerPanel extends PluginPanel
 	private final JPanel wishBox = column();
 	private final JPanel doneBox = column();
 	private final JPanel optionsBox = column();
+	private final JPanel whatIfBox = column();
+	private final JLabel whatIfResult = new JLabel();
+	private String whatIfSkill = "Runecraft";
+	private String whatIfMethod;
 	private final JLabel compareLabel = new JLabel();
 	private final JPanel trackerBox = column();
 	private Planner.Options lastOptions;
@@ -110,13 +114,16 @@ class MaxPlannerPanel extends PluginPanel
 		tabs.addTab("Gear", scroll(gearBox));
 		tabs.addTab("Wish", scroll(wishBox));
 		tabs.addTab("Done", scroll(doneBox));
+		tabs.addTab("What if", scroll(whatIfBox));
 		tabs.addTab("Options", scroll(optionsBox));
 		tabs.setToolTipTextAt(2, "Wishlist: things the plan must include");
+		tabs.setToolTipTextAt(4, "What does training one method from level A to B take and give?");
 		tabs.setToolTipTextAt(3, "Quests, diaries and items you already have");
 		add(tabs, BorderLayout.CENTER);
 
 		showLoggedOut();
 		buildOptions();
+		buildWhatIf();
 	}
 
 	// ------------------------------------------------------------ small Swing helpers
@@ -306,6 +313,7 @@ class MaxPlannerPanel extends PluginPanel
 		buildGear();
 		buildWish();
 		buildDone();
+		buildWhatIf();
 		revalidate();
 		repaint();
 	}
@@ -897,6 +905,184 @@ class MaxPlannerPanel extends PluginPanel
 		}
 		doneResults.revalidate();
 		doneResults.repaint();
+	}
+
+	// ------------------------------------------------------------ What if tab
+
+	private void buildWhatIf()
+	{
+		whatIfBox.removeAll();
+		whatIfBox.add(heading("What if I train…"));
+		whatIfBox.add(text("Pick a method and levels to see the hours, all the XP it gives, what it makes and uses, and the coins.", MUTED));
+		gap(whatIfBox);
+		Planner.Options o = opts();
+		List<Model.MethodInfo> all = Planner.methodChoices(o);
+		JComboBox<String> skill = new JComboBox<>(Xp.SKILLS);
+		skill.setSelectedItem(whatIfSkill);
+		skill.setMaximumSize(new Dimension(Integer.MAX_VALUE, 26));
+		skill.setPreferredSize(new Dimension(50, 26));
+		skill.setAlignmentX(Component.LEFT_ALIGNMENT);
+		JComboBox<String> method = new JComboBox<>();
+		method.setPreferredSize(new Dimension(50, 26));
+		method.setMaximumSize(new Dimension(Integer.MAX_VALUE, 26));
+		method.setAlignmentX(Component.LEFT_ALIGNMENT);
+		List<Model.MethodInfo> shown = new ArrayList<>();
+		JTextField from = new JTextField();
+		JTextField to = new JTextField("99");
+		Runnable fill = () ->
+		{
+			shown.clear();
+			method.removeAllItems();
+			for (Model.MethodInfo m : all)
+			{
+				if (m.skill.equals(whatIfSkill))
+				{
+					shown.add(m);
+					method.addItem(m.name + " (" + m.lo + "–" + m.hi + ")");
+				}
+			}
+			for (int i = 0; i < shown.size(); i++)
+			{
+				if (shown.get(i).id.equals(whatIfMethod))
+				{
+					method.setSelectedIndex(i);
+				}
+			}
+			int sk = Xp.idx(whatIfSkill);
+			int now = o.xp != null && sk >= 0 ? Xp.levelForXp(o.xp[sk]) : 1;
+			from.setText(String.valueOf(now));
+		};
+		skill.addActionListener(e ->
+		{
+			whatIfSkill = (String) skill.getSelectedItem();
+			whatIfMethod = null;
+			fill.run();
+		});
+		method.addActionListener(e ->
+		{
+			int i = method.getSelectedIndex();
+			if (i >= 0 && i < shown.size())
+			{
+				whatIfMethod = shown.get(i).id;
+			}
+		});
+		fill.run();
+		whatIfBox.add(skill);
+		gap(whatIfBox);
+		whatIfBox.add(method);
+		gap(whatIfBox);
+		JPanel levels = new JPanel(new java.awt.GridLayout(2, 2, 4, 2));
+		levels.setBackground(ColorScheme.DARK_GRAY_COLOR);
+		levels.setAlignmentX(Component.LEFT_ALIGNMENT);
+		levels.setMaximumSize(new Dimension(Integer.MAX_VALUE, 52));
+		levels.setPreferredSize(new Dimension(50, 52));
+		from.setColumns(3);
+		to.setColumns(3);
+		JLabel fl = new JLabel("From level"), tl = new JLabel("To level");
+		fl.setForeground(MUTED);
+		tl.setForeground(MUTED);
+		levels.add(fl);
+		levels.add(tl);
+		levels.add(from);
+		levels.add(to);
+		whatIfBox.add(levels);
+		JCheckBox myGear = new JCheckBox("With the gear I have", true);
+		myGear.setForeground(Color.WHITE);
+		myGear.setBackground(ColorScheme.DARK_GRAY_COLOR);
+		myGear.setAlignmentX(Component.LEFT_ALIGNMENT);
+		whatIfBox.add(myGear);
+		JButton go = new JButton("Work it out");
+		go.setAlignmentX(Component.LEFT_ALIGNMENT);
+		go.addActionListener(e ->
+		{
+			int i = method.getSelectedIndex();
+			if (i < 0 || i >= shown.size())
+			{
+				return;
+			}
+			int a, b;
+			try
+			{
+				a = Integer.parseInt(from.getText().trim());
+				b = Integer.parseInt(to.getText().trim());
+			}
+			catch (NumberFormatException ex)
+			{
+				whatIfResult.setText("<html><div style='width:" + TEXT_W + "px'>Type levels as numbers, like 50 and 99.</div></html>");
+				return;
+			}
+			Planner.Options now = opts();
+			Model.Estimate est = Planner.estimateMethod(now, shown.get(i).id, a, b, myGear.isSelected() ? now.doneIds : null);
+			whatIfResult.setText("<html><div style='width:" + TEXT_W + "px'>" + whatIfHtml(est) + "</div></html>");
+			whatIfBox.revalidate();
+		});
+		whatIfBox.add(go);
+		gap(whatIfBox);
+		whatIfResult.setForeground(Color.WHITE);
+		whatIfResult.setAlignmentX(Component.LEFT_ALIGNMENT);
+		whatIfBox.add(whatIfResult);
+		whatIfBox.revalidate();
+		whatIfBox.repaint();
+	}
+
+	/** The plugin's current options (in the headless preview there is no plugin). */
+	private Planner.Options opts()
+	{
+		if (plugin != null)
+		{
+			return plugin.options();
+		}
+		if (lastOptions != null)
+		{
+			return lastOptions;
+		}
+		Planner.Options o = new Planner.Options();
+		o.data = data;
+		o.settings = prefs.settings();
+		return o;
+	}
+
+	static String whatIfHtml(Model.Estimate e)
+	{
+		if (e == null)
+		{
+			return "That method is not available for this account type.";
+		}
+		StringBuilder sb = new StringBuilder();
+		sb.append("<b>").append(esc(e.name)).append("</b><br>").append(esc(e.skill)).append(' ').append(e.from).append(" → ").append(e.to)
+			.append(": <b>").append(h(e.hours)).append("</b>");
+		if (e.gearMult > 1.001)
+		{
+			sb.append(String.format(Locale.US, " (gear +%.0f%%)", (e.gearMult - 1) * 100));
+		}
+		sb.append("<br><br><font color='#a5a5a5'>XP</font>");
+		for (Map.Entry<String, Long> x : e.xp.entrySet())
+		{
+			sb.append("<br>").append(esc(x.getKey())).append(": ").append(n(x.getValue()));
+		}
+		if (!e.made.isEmpty())
+		{
+			sb.append("<br><br><font color='#a5a5a5'>Makes</font>");
+			for (Map.Entry<String, Model.ItemTotal> x : e.made.entrySet())
+			{
+				sb.append("<br>").append(n(x.getValue().made)).append(' ').append(esc(x.getValue().name));
+				long v = e.madeValue.getOrDefault(x.getKey(), 0L);
+				if (v > 0)
+				{
+					sb.append(" (").append(n(v)).append(" gp)");
+				}
+			}
+		}
+		if (!e.used.isEmpty())
+		{
+			sb.append("<br><br><font color='#a5a5a5'>Uses</font>");
+			for (Map.Entry<String, Model.ItemTotal> x : e.used.entrySet())
+			{
+				sb.append("<br>").append(n(x.getValue().made)).append(' ').append(esc(x.getValue().name));
+			}
+		}
+		sb.append("<br><br>Coins: ").append(e.gp >= 0 ? "<font color='#6ec86e'>+" : "<font color='#e66e64'>").append(n(e.gp)).append("</font>");
+		return sb.toString();
 	}
 
 	// ------------------------------------------------------------ Options tab

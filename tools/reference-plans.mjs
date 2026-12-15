@@ -31,3 +31,14 @@ for (const s of scenarios) {
   console.log(s.name, r.totalHours, `${Date.now() - t} ms`);
 }
 writeFileSync(resolve('src/test/resources/com/maxplanner/reference-plans.json'), JSON.stringify(out));
+
+// What if tab: a few method estimates, checked by EstimateParityTest.
+const { estimateMethod } = await imp('js/planner.js');
+const est = [
+  { mode: 'normal', methodId: 'rc_gotr', from: 27, to: 99, gearIds: [] },
+  { mode: 'iron', methodId: 'sl_magic', from: 50, to: 99, gearIds: ['g_black_mask_i', 'g_occult'] },
+  { mode: 'normal', methodId: 'sm_giants', from: 15, to: 85, gearIds: [] },
+  { mode: 'iron', methodId: 'fi_leech', from: 1, to: 99, gearIds: [] },
+].filter((e) => DATA.methods.some((m) => m.id === e.methodId)).map((e) => ({ ...e, result: estimateMethod({ data: DATA, ...e }) }));
+writeFileSync(resolve('src/test/resources/com/maxplanner/reference-estimates.json'), JSON.stringify(est));
+console.log('estimates', est.map((e) => `${e.methodId} ${e.result.hours} h`).join(', '));

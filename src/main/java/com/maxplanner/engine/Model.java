@@ -171,4 +171,25 @@ public final class Model
 		public boolean owned, required;
 		public double withHours, withoutHours, saves, costHours, gp;
 	}
+
+	/** "What if I train X from level A to B?" result (the website's What if tab). */
+	public static final class Estimate
+	{
+		public String id, name, skill;
+		public int from, to;
+		public double hours, gp, gearMult;
+		public final Map<String, Long> xp = new LinkedHashMap<>();
+		public final Map<String, ItemTotal> made = new LinkedHashMap<>();
+		public final Map<String, ItemTotal> used = new LinkedHashMap<>();
+		/** value in coins of the made / used items, by item id */
+		public final Map<String, Long> madeValue = new LinkedHashMap<>();
+		public final Map<String, Long> usedValue = new LinkedHashMap<>();
+	}
+
+	/** A method as shown in pickers. */
+	public static final class MethodInfo
+	{
+		public String id, name, skill;
+		public int lo, hi;
+	}
 }
