@@ -108,6 +108,7 @@ public class MaxPlannerPlugin extends Plugin
 		{
 			Thread t = new Thread(r, "max-planner");
 			t.setDaemon(true);
+			t.setPriority(Thread.MIN_PRIORITY);
 			return t;
 		});
 		panel = new MaxPlannerPanel(this, data, prefs);

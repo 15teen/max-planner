@@ -1702,9 +1702,22 @@ public final class Planner
 
 	static final int SKIP_TOP = 6;
 
-	/** Threads for the deep search: all cores but one, so the game keeps running smoothly. */
-	private static final java.util.concurrent.ForkJoinPool POOL =
-		new java.util.concurrent.ForkJoinPool(Math.max(1, Runtime.getRuntime().availableProcessors() - 1));
+	/**
+	 * Threads for the deep search: at most half the cores (and never more than 4), low priority and
+	 * daemon, so the game keeps running smoothly and nothing is left behind when the client closes.
+	 */
+	private static final java.util.concurrent.ForkJoinPool POOL = new java.util.concurrent.ForkJoinPool(
+		Math.max(1, Math.min(4, Runtime.getRuntime().availableProcessors() / 2)),
+		pool ->
+		{
+			java.util.concurrent.ForkJoinWorkerThread t =
+				java.util.concurrent.ForkJoinPool.defaultForkJoinWorkerThreadFactory.newThread(pool);
+			t.setName("max-planner-search-" + t.getPoolIndex());
+			t.setDaemon(true);
+			t.setPriority(Thread.MIN_PRIORITY);
+			return t;
+		},
+		null, false);
 
 	/** Runs f on every item in parallel; results come back in the same order as the items. */
 	static <T, R> List<R> parallelMap(List<T> items, java.util.function.Function<T, R> f)
