@@ -2,6 +2,8 @@ package com.maxplanner.engine;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -22,7 +24,7 @@ public class DraftFeaturesTest
 	}
 
 	@Test
-	public void slowerPaceOnAPlannedMethodMakesThePlanLonger()
+	public void paceScalesTheMethodAndAFasterPaceShortensThePlan()
 	{
 		Planner.Options o = base("normal");
 		Model.Plan p = Planner.planRoute(o);
@@ -36,10 +38,14 @@ public class DraftFeaturesTest
 				usedH = s.hours;
 			}
 		}
+		// a slower pace halves that method's rate. (The whole plan need not get longer: the
+		// planner may switch to a method that turns out better, which is what deep search hunts.)
 		Planner.Options slow = base("normal");
 		slow.settings.methodMult.put(used, 0.5);
-		Model.Plan q = Planner.planRoute(slow);
-		assertTrue(used + ": " + p.totalHours + " -> " + q.totalHours, q.totalHours > p.totalHours + 1);
+		Set<String> none = new HashSet<>();
+		double normal = Planner.expectedXph(slow.data, "normal", base("normal").settings, used, 70, none);
+		double halved = Planner.expectedXph(slow.data, "normal", slow.settings, used, 70, none);
+		assertEquals(used, normal * 0.5, halved, normal * 0.01);
 		Planner.Options fast = base("normal");
 		fast.settings.methodMult.put(used, 1.5);
 		assertTrue(Planner.planRoute(fast).totalHours < p.totalHours - 1);

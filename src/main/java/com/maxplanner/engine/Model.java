@@ -150,6 +150,8 @@ public final class Model
 		public final Map<String, Integer> finalLevels = new LinkedHashMap<>();
 		public final Map<String, Integer> targets = new LinkedHashMap<>();
 		public final List<String> chosen = new ArrayList<>();
+		/** Deep search only: training methods left out because the route is faster without them. */
+		public final List<String> skipped = new ArrayList<>();
 		public double[] price;
 	}
 

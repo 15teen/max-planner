@@ -1799,29 +1799,59 @@
    "xph": [
     [
      15,
-     56720
+     48000
     ],
     [
      30,
-     143136
+     85000
     ],
     [
      50,
-     260484
+     135000
     ],
     [
      70,
-     435624
+     195000
+    ],
+    [
+     85,
+     276000
     ],
     [
      99,
-     435624
+     276000
     ]
    ],
    "gph": [
     [
      15,
-     139000
+     -10000
+    ],
+    [
+     30,
+     25000
+    ],
+    [
+     50,
+     27000
+    ],
+    [
+     70,
+     -100000
+    ],
+    [
+     85,
+     -1800000
+    ],
+    [
+     99,
+     -1800000
+    ]
+   ],
+   "ironGph": [
+    [
+     15,
+     -50000
     ],
     [
      50,
@@ -1829,25 +1859,15 @@
     ],
     [
      70,
-     -800000
+     -700000
+    ],
+    [
+     85,
+     -1800000
     ],
     [
      99,
-     -1600000
-    ]
-   ],
-   "ironGph": [
-    [
-     15,
-     -100000
-    ],
-    [
-     50,
-     -600000
-    ],
-    [
-     70,
-     -1500000
+     -1800000
     ]
    ],
    "req": {
@@ -1855,8 +1875,8 @@
      "sleeping_giants"
     ]
    },
-   "conf": "derived",
-   "note": "The wiki figure at level 85 looked implausible (2.1M/hr), so the rate is capped at the level-70 value.",
+   "conf": "wiki",
+   "note": "Wiki alloy-tier table (Jagex figures): ~48k, 85k, 135k, 195k and 276k XP/hr for the lowest to highest tier; gp/hr from its gp per XP. Which tier you can afford at each level is my estimate.",
    "src": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
   },
   {
@@ -5045,54 +5065,54 @@
    "xph": [
     [
      1,
+     5000
+    ],
+    [
+     40,
      12000
     ],
     [
-     30,
+     50,
+     17000
+    ],
+    [
+     73,
      24000
     ],
     [
-     60,
-     40000
-    ],
-    [
-     75,
-     48000
-    ],
-    [
-     90,
-     60000
+     85,
+     30000
     ],
     [
      99,
-     62000
+     36000
     ]
    ],
    "also": {
     "Strength": [
      [
       1,
-      19000
+      18000
      ],
      [
-      30,
-      38000
+      40,
+      43200
      ],
      [
-      60,
-      64000
+      50,
+      61200
      ],
      [
-      75,
-      77000
+      73,
+      86400
      ],
      [
-      90,
-      96000
+      85,
+      108000
      ],
      [
       99,
-      99000
+      129600
      ]
     ],
     "Hitpoints": [
@@ -5101,24 +5121,24 @@
       6000
      ],
      [
-      30,
-      13000
+      40,
+      14400
      ],
      [
-      60,
-      21000
+      50,
+      20400
      ],
      [
-      75,
-      26000
+      73,
+      28800
      ],
      [
-      90,
-      32000
+      85,
+      36000
      ],
      [
       99,
-      33000
+      43200
      ]
     ]
    },
@@ -5145,7 +5165,7 @@
     ]
    },
    "conf": "est",
-   "note": "Rough: the Slayer page I read gave no XP rates. Combat XP per task is a big simplification. Rates assume budget gear; Slayer gear you own speeds them up. Dragon bone drops (from 60) are an estimate.",
+   "note": "Slayer XP follows the efficient-player (EHP) rates, lowered a bit for budget gear; Slayer gear you own speeds them up. Combat and Hitpoints XP come from damage dealt (4 and 1.33 XP per damage, 2.5 for barrage). Dragon bone drops (from 60) are an estimate.",
    "src": "https://oldschool.runescape.wiki/w/Pay-to-play_slayer"
   },
   {
@@ -5157,54 +5177,54 @@
    "xph": [
     [
      1,
+     5000
+    ],
+    [
+     40,
      12000
     ],
     [
-     30,
+     50,
+     17000
+    ],
+    [
+     73,
      24000
     ],
     [
-     60,
-     40000
-    ],
-    [
-     75,
-     48000
-    ],
-    [
-     90,
-     60000
+     85,
+     30000
     ],
     [
      99,
-     62000
+     36000
     ]
    ],
    "also": {
     "Attack": [
      [
       1,
-      19000
+      18000
      ],
      [
-      30,
-      38000
+      40,
+      43200
      ],
      [
-      60,
-      64000
+      50,
+      61200
      ],
      [
-      75,
-      77000
+      73,
+      86400
      ],
      [
-      90,
-      96000
+      85,
+      108000
      ],
      [
       99,
-      99000
+      129600
      ]
     ],
     "Hitpoints": [
@@ -5213,24 +5233,24 @@
       6000
      ],
      [
-      30,
-      13000
+      40,
+      14400
      ],
      [
-      60,
-      21000
+      50,
+      20400
      ],
      [
-      75,
-      26000
+      73,
+      28800
      ],
      [
-      90,
-      32000
+      85,
+      36000
      ],
      [
       99,
-      33000
+      43200
      ]
     ]
    },
@@ -5257,7 +5277,7 @@
     ]
    },
    "conf": "est",
-   "note": "Rough: the Slayer page I read gave no XP rates. Combat XP per task is a big simplification. Rates assume budget gear; Slayer gear you own speeds them up. Dragon bone drops (from 60) are an estimate.",
+   "note": "Slayer XP follows the efficient-player (EHP) rates, lowered a bit for budget gear; Slayer gear you own speeds them up. Combat and Hitpoints XP come from damage dealt (4 and 1.33 XP per damage, 2.5 for barrage). Dragon bone drops (from 60) are an estimate.",
    "src": "https://oldschool.runescape.wiki/w/Pay-to-play_slayer"
   },
   {
@@ -5269,54 +5289,54 @@
    "xph": [
     [
      1,
+     5000
+    ],
+    [
+     40,
      12000
     ],
     [
-     30,
+     50,
+     17000
+    ],
+    [
+     73,
      24000
     ],
     [
-     60,
-     40000
-    ],
-    [
-     75,
-     48000
-    ],
-    [
-     90,
-     60000
+     85,
+     30000
     ],
     [
      99,
-     62000
+     36000
     ]
    ],
    "also": {
     "Defence": [
      [
       1,
-      19000
+      18000
      ],
      [
-      30,
-      38000
+      40,
+      43200
      ],
      [
-      60,
-      64000
+      50,
+      61200
      ],
      [
-      75,
-      77000
+      73,
+      86400
      ],
      [
-      90,
-      96000
+      85,
+      108000
      ],
      [
       99,
-      99000
+      129600
      ]
     ],
     "Hitpoints": [
@@ -5325,24 +5345,24 @@
       6000
      ],
      [
-      30,
-      13000
+      40,
+      14400
      ],
      [
-      60,
-      21000
+      50,
+      20400
      ],
      [
-      75,
-      26000
+      73,
+      28800
      ],
      [
-      90,
-      32000
+      85,
+      36000
      ],
      [
       99,
-      33000
+      43200
      ]
     ]
    },
@@ -5369,7 +5389,7 @@
     ]
    },
    "conf": "est",
-   "note": "Rough: the Slayer page I read gave no XP rates. Combat XP per task is a big simplification. Rates assume budget gear; Slayer gear you own speeds them up. Dragon bone drops (from 60) are an estimate.",
+   "note": "Slayer XP follows the efficient-player (EHP) rates, lowered a bit for budget gear; Slayer gear you own speeds them up. Combat and Hitpoints XP come from damage dealt (4 and 1.33 XP per damage, 2.5 for barrage). Dragon bone drops (from 60) are an estimate.",
    "src": "https://oldschool.runescape.wiki/w/Pay-to-play_slayer"
   },
   {
@@ -5381,54 +5401,54 @@
    "xph": [
     [
      1,
+     5000
+    ],
+    [
+     40,
      12000
     ],
     [
-     30,
+     50,
+     17000
+    ],
+    [
+     73,
      24000
     ],
     [
-     60,
-     40000
-    ],
-    [
-     75,
-     48000
-    ],
-    [
-     90,
-     60000
+     85,
+     30000
     ],
     [
      99,
-     62000
+     36000
     ]
    ],
    "also": {
     "Ranged": [
      [
       1,
-      19000
+      18000
      ],
      [
-      30,
-      38000
+      40,
+      43200
      ],
      [
-      60,
-      64000
+      50,
+      61200
      ],
      [
-      75,
-      77000
+      73,
+      86400
      ],
      [
-      90,
-      96000
+      85,
+      108000
      ],
      [
       99,
-      99000
+      129600
      ]
     ],
     "Hitpoints": [
@@ -5437,24 +5457,24 @@
       6000
      ],
      [
-      30,
-      13000
+      40,
+      14400
      ],
      [
-      60,
-      21000
+      50,
+      20400
      ],
      [
-      75,
-      26000
+      73,
+      28800
      ],
      [
-      90,
-      32000
+      85,
+      36000
      ],
      [
       99,
-      33000
+      43200
      ]
     ]
    },
@@ -5482,7 +5502,7 @@
     ]
    },
    "conf": "est",
-   "note": "Rough: the Slayer page I read gave no XP rates. Combat XP per task is a big simplification. Rates assume budget gear; Slayer gear you own speeds them up. Dragon bone drops (from 60) are an estimate.",
+   "note": "Slayer XP follows the efficient-player (EHP) rates, lowered a bit for budget gear; Slayer gear you own speeds them up. Combat and Hitpoints XP come from damage dealt (4 and 1.33 XP per damage, 2.5 for barrage). Dragon bone drops (from 60) are an estimate.",
    "src": "https://oldschool.runescape.wiki/w/Pay-to-play_slayer"
   },
   {
@@ -5494,54 +5514,62 @@
    "xph": [
     [
      1,
+     5000
+    ],
+    [
+     40,
      12000
     ],
     [
-     30,
+     50,
+     17000
+    ],
+    [
+     73,
      24000
     ],
     [
-     60,
-     40000
-    ],
-    [
-     75,
-     48000
+     80,
+     38000
     ],
     [
      90,
-     60000
+     46000
     ],
     [
      99,
-     62000
+     55000
     ]
    ],
    "also": {
     "Magic": [
      [
       1,
-      19000
+      12500
      ],
      [
-      30,
-      38000
+      40,
+      30000
      ],
      [
-      60,
-      64000
+      50,
+      42500
      ],
      [
-      75,
-      77000
+      73,
+      60000
+     ],
+     [
+      80,
+      95000
      ],
      [
       90,
-      96000
+      115000
      ],
      [
       99,
-      99000
+      137500
      ]
     ],
     "Hitpoints": [
@@ -5550,24 +5578,28 @@
       6000
      ],
      [
-      30,
-      13000
+      40,
+      14400
      ],
      [
-      60,
-      21000
+      50,
+      20400
      ],
      [
-      75,
-      26000
+      73,
+      28800
+     ],
+     [
+      80,
+      45600
      ],
      [
       90,
-      32000
+      55200
      ],
      [
       99,
-      33000
+      66000
      ]
     ]
    },
@@ -5595,7 +5627,7 @@
     ]
    },
    "conf": "est",
-   "note": "Rough: the Slayer page I read gave no XP rates. Combat XP per task is a big simplification. Rates assume budget gear; Slayer gear you own speeds them up. Dragon bone drops (from 60) are an estimate.",
+   "note": "Slayer XP follows the efficient-player (EHP) rates, lowered a bit for budget gear; Slayer gear you own speeds them up. Combat and Hitpoints XP come from damage dealt (4 and 1.33 XP per damage, 2.5 for barrage). Dragon bone drops (from 60) are an estimate.",
    "src": "https://oldschool.runescape.wiki/w/Pay-to-play_slayer"
   }
  ],
@@ -5678,7 +5710,7 @@
    "xp": {
     "Attack": 11450
    },
-   "conf": "est",
+   "conf": "wiki",
    "src": "https://oldschool.runescape.wiki/w/Ironman_Guide/Melee"
   },
   {
@@ -5688,7 +5720,7 @@
    "xp": {
     "Attack": 12175
    },
-   "conf": "est",
+   "conf": "wiki",
    "src": "https://oldschool.runescape.wiki/w/Ironman_Guide/Melee"
   },
   {
@@ -5725,7 +5757,7 @@
     "Strength": 18650,
     "Defence": 18650
    },
-   "conf": "est",
+   "conf": "wiki",
    "note": "Needs 32 QP (not modelled)."
   },
   {
@@ -6015,7 +6047,7 @@
     "Thieving": 2000,
     "Ranged": 2000
    },
-   "conf": "est",
+   "conf": "wiki",
    "src": "https://oldschool.runescape.wiki/w/Pay-to-play_Ranged_training"
   },
   {
@@ -6033,12 +6065,12 @@
    "name": "Sleeping Giants",
    "hours": 1,
    "xp": {
-    "Smithing": 5000
+    "Smithing": 6000
    },
    "reqSkills": {
     "Smithing": 15
    },
-   "conf": "est",
+   "conf": "wiki",
    "note": "Unlocks Giants' Foundry.",
    "src": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
   },
@@ -6095,7 +6127,7 @@
    "name": "Desert Treasure I",
    "hours": 3,
    "xp": {
-    "Magic": 20000
+    "Magic": 20007
    },
    "reqSkills": {
     "Thieving": 53,
@@ -6140,10 +6172,8 @@
    "name": "Lunar Diplomacy",
    "hours": 3,
    "xp": {
-    "Runecraft": 5000,
-    "Herblore": 5000,
-    "Crafting": 5000,
-    "Defence": 5000
+    "Magic": 5000,
+    "Runecraft": 5000
    },
    "reqSkills": {
     "Crafting": 61,
@@ -6162,14 +6192,16 @@
    "name": "Dream Mentor",
    "hours": 3,
    "xp": {
-    "Magic": 7000,
-    "Hitpoints": 5000
+    "Hitpoints": 15000,
+    "Magic": 10000,
+    "Defence": 15000
    },
    "reqQuests": [
     "lunar_diplomacy"
    ],
-   "conf": "est",
-   "note": "Needed for Plank Make."
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/Dream_Mentor",
+   "note": "Needed for Plank Make. Includes the Dreamy lamp (15,000 XP in a combat skill except Attack/Prayer), planned as Defence."
   },
   {
    "id": "dragon_slayer_2",
@@ -18760,5 +18792,5 @@
    "Varies by task: some tasks are very AFK, others are not."
   ]
  },
- "exportedAt": "2026-12-15T01:31:38.235Z"
+ "exportedAt": "2026-12-15T02:51:26.413Z"
 }

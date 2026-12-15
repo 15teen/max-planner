@@ -424,7 +424,18 @@ public class MaxPlannerPlugin extends Plugin
 		SwingUtilities.invokeLater(() ->
 		{
 			panel.showPlan(plan, gear, o, ms);
-			panel.setStatus(String.format(Locale.US, "Found a route %.1f h faster", saved));
+			String why = "";
+			for (String id : plan.skipped)
+			{
+				for (com.google.gson.JsonObject m : data.methods)
+				{
+					if (id.equals(PlannerData.str(m, "id")))
+					{
+						why = " by skipping " + PlannerData.str(m, "name");
+					}
+				}
+			}
+			panel.setStatus(String.format(Locale.US, "Found a route %.1f h faster%s", saved, why));
 		});
 		clientThread.invokeLater(this::pushTracker);
 	}

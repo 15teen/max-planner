@@ -1523,6 +1523,73 @@ public final class Planner
 
 	public static Model.Plan planRoute(Options o)
 	{
+		Model.Plan base = planRouteOnce(o);
+		if (!o.deepSearch || !o.settings.autoQuests)
+		{
+			return base;
+		}
+		return trySkipping(o, base);
+	}
+
+	static final int SKIP_TOP = 6;
+
+	/**
+	 * Deep search, second half: the step-by-step pick can lock onto a method that looks best at the
+	 * time but costs more later (Lava runes instead of Guardians of the Rift, which also pays for
+	 * other skills). Plan again without each of the biggest training methods and keep the best.
+	 */
+	private static Model.Plan trySkipping(Options o, Model.Plan base)
+	{
+		Map<String, Double> hoursBy = new LinkedHashMap<>();
+		for (Model.Step st : base.steps)
+		{
+			if ("train".equals(st.kind))
+			{
+				hoursBy.merge(st.id, st.hours, Double::sum);
+			}
+		}
+		List<String> top = new ArrayList<>(hoursBy.keySet());
+		top.sort(Comparator.comparingDouble(id -> -hoursBy.get(id)));
+		Model.Plan best = base;
+		String bestSkip = null;
+		for (int i = 0; i < top.size() && i < SKIP_TOP; i++)
+		{
+			if (o.cancelled != null && o.cancelled.getAsBoolean())
+			{
+				break;
+			}
+			Options q = o.copy();
+			q.deepSearch = false;
+			List<String> off = new ArrayList<>(o.disabledIds == null ? Collections.emptyList() : o.disabledIds);
+			off.add(top.get(i));
+			q.disabledIds = off;
+			Model.Plan p = planRouteOnce(q);
+			if (p.stuck.size() <= best.stuck.size() && p.totalHours < best.totalHours - MIN_IMPROVEMENT)
+			{
+				best = p;
+				bestSkip = top.get(i);
+			}
+		}
+		if (bestSkip == null)
+		{
+			return base;
+		}
+		// polish the winner with the quest search too
+		Options q = o.copy();
+		List<String> off = new ArrayList<>(o.disabledIds == null ? Collections.emptyList() : o.disabledIds);
+		off.add(bestSkip);
+		q.disabledIds = off;
+		Model.Plan p = planRouteOnce(q);
+		if (p.stuck.size() <= best.stuck.size() && p.totalHours < best.totalHours)
+		{
+			best = p;
+		}
+		best.skipped.add(bestSkip);
+		return best;
+	}
+
+	private static Model.Plan planRouteOnce(Options o)
+	{
 		GoalSetup goal = goalSetup(o.data, o.goals);
 		if (o.customTargets != null && o.goals != null && o.goals.contains("custom"))
 		{
