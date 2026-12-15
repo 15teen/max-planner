@@ -71,6 +71,8 @@ public final class Planner
 		 * or unlocks and re-optimising around it. Finds better routes the hill-climb misses; slower.
 		 */
 		public boolean deepSearch = false;
+		/** Website "refine" step (and deep search): re-plan around each long quest chain. */
+		public boolean chainSearch = false;
 		/** Plugin only: items already owned (planner item id -> count), used before gathering more. */
 		public Map<String, Double> startStock = new LinkedHashMap<>();
 		/**
@@ -105,6 +107,7 @@ public final class Planner
 			o.goals = goals;
 			o.maxPasses = maxPasses;
 			o.deepSearch = deepSearch;
+			o.chainSearch = chainSearch;
 			o.startStock = startStock;
 			o.startGp = startGp;
 			o.birdhouses = birdhouses;
@@ -1862,6 +1865,10 @@ public final class Planner
 			{
 				winner = alt;
 			}
+			if (o.chainSearch || o.deepSearch)
+			{
+				winner = chainSearch(ctx, initXp, have, winner, candidates, mandatory, o);
+			}
 			for (Set<String> seed : o.seedPlans)
 			{
 				Set<String> start = new LinkedHashSet<>(mandatory);
@@ -1899,6 +1906,72 @@ public final class Planner
 	 * for an Ironman, for example). Take the actions whose single addition hurts least, force each in
 	 * turn, re-optimise, and keep the best route found.
 	 */
+	static final int CHAIN_MIN = 3;
+	static final int CHAIN_PASSES = 2;
+
+	/**
+	 * Same as the website's chainSearch: long quest chains that open a training method only pay off
+	 * once the route is rebuilt around them. Lock each chain in (cheapest-looking first), re-climb,
+	 * and keep any improvement.
+	 */
+	private static Climb chainSearch(Ctx ctx, double[] xp, Set<String> have, Climb winner, List<Action> candidates,
+		Set<String> mandatory, Options o)
+	{
+		Set<String> unlockers = new HashSet<>();
+		for (Method m : ctx.methods)
+		{
+			unlockers.addAll(m.req.quests);
+			unlockers.addAll(m.req.unlocks);
+		}
+		List<Set<String>> chains = new ArrayList<>();
+		List<Double> quick = new ArrayList<>();
+		for (Action c : candidates)
+		{
+			if (!unlockers.contains(c.id) || winner.plan.contains(c.id))
+			{
+				continue;
+			}
+			Set<String> chain = closure(ctx, c.id, have);
+			if (chain.size() < CHAIN_MIN)
+			{
+				continue;
+			}
+			Set<String> trial = new LinkedHashSet<>(winner.plan);
+			trial.addAll(chain);
+			chains.add(chain);
+			quick.add(simulate(ctx, xp, have, trial, false).time);
+		}
+		Integer[] order = new Integer[chains.size()];
+		for (int i = 0; i < order.length; i++)
+		{
+			order[i] = i;
+		}
+		// stable sort, like Array.prototype.sort in the website
+		java.util.Arrays.sort(order, Comparator.comparingDouble(quick::get));
+		for (int i : order)
+		{
+			if (o.cancelled != null && o.cancelled.getAsBoolean())
+			{
+				break;
+			}
+			Set<String> chain = chains.get(i);
+			if (winner.plan.containsAll(chain))
+			{
+				continue;
+			}
+			Set<String> start = new LinkedHashSet<>(winner.plan);
+			start.addAll(chain);
+			Set<String> lock = new LinkedHashSet<>(mandatory);
+			lock.addAll(chain);
+			Climb r = climb(ctx, xp, have, start, candidates, lock, o, CHAIN_PASSES);
+			if (r.best.stuck.size() <= winner.best.stuck.size() && r.best.time < winner.best.time - MIN_IMPROVEMENT)
+			{
+				winner = r;
+			}
+		}
+		return winner;
+	}
+
 	static final int DEEP_ROUNDS = 4;
 
 	/**
@@ -2024,9 +2097,15 @@ public final class Planner
 	private static Climb climb(Ctx ctx, double[] xp, Set<String> have, Set<String> start, List<Action> candidates,
 		Set<String> mandatory, Options o)
 	{
+		return climb(ctx, xp, have, start, candidates, mandatory, o, o.maxPasses);
+	}
+
+	private static Climb climb(Ctx ctx, double[] xp, Set<String> have, Set<String> start, List<Action> candidates,
+		Set<String> mandatory, Options o, int passes)
+	{
 		Set<String> plan = new LinkedHashSet<>(start);
 		Sim best = simulate(ctx, xp, have, plan, false);
-		for (int pass = 0; pass < o.maxPasses; pass++)
+		for (int pass = 0; pass < passes; pass++)
 		{
 			boolean improved = false;
 			for (Action c : candidates)

@@ -20,6 +20,8 @@ const scenarios = [
   { name: 'mid-iron-diary', mode: 'iron', levels: mid, goals: ['diary'], doneIds: ['druidic_ritual', 'pandemonium', 'waterfall', 'g_abyssal_whip'] },
   { name: 'mid-normal-tick-wish', mode: 'normal', levels: mid, settings: { allowTick: true, gpRate: 3000000 }, forceIds: ['g_bowfa', 'u_obor_hill_giant_club'], disabledIds: ['fi_barb'] },
   { name: 'fresh-iron-noauto', mode: 'iron', levels: freshLevels(), settings: { autoQuests: false } },
+  { name: 'fresh-iron-chain', mode: 'iron', levels: freshLevels(), chainSearch: true },
+  { name: 'mid-normal-chain', mode: 'normal', levels: mid, chainSearch: true },
 ];
 const out = [];
 for (const s of scenarios) {

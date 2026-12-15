@@ -77,6 +77,7 @@ public class ParityTest
 					}
 				}
 			}
+			o.chainSearch = s.has("chainSearch") && s.get("chainSearch").getAsBoolean();
 			long t = System.currentTimeMillis();
 			Model.Plan p = Planner.planRoute(o);
 			String name = s.get("name").getAsString();
