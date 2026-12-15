@@ -223,6 +223,17 @@ class Prefs
 		setAcc("bankNames", b.toString());
 	}
 
+	/** After planning, search harder for better quest/unlock choices in the background. */
+	boolean deepSearch()
+	{
+		return Boolean.parseBoolean(get("deepSearch", "true"));
+	}
+
+	void deepSearch(boolean v)
+	{
+		set("deepSearch", String.valueOf(v));
+	}
+
 	/** Use logs, fish, runes, bones and coins you already have. */
 	boolean countBank()
 	{

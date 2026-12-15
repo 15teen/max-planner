@@ -16,6 +16,8 @@ The side panel has five tabs:
 - **Done**: what was found on your account, plus anything you tick by hand (saved per account).
 - **Options**: mode, goal (including **My own levels**, a target per skill), tick manipulation, Wilderness, gp/hr, counting the supplies and coins you already have, your saved paces, turning methods off, and adding your own methods.
 
+After each plan, **Search harder** (on by default) spends about 10 more seconds re-optimising around quests and unlocks that the quick search skips, and switches to the faster route if it finds one. For a fresh Ironman it finds a route about 60 hours shorter (Monkey Madness II and the maniacal monkeys).
+
 Supplies you already have (logs, raw fish, gems, dragon bones, runes, feathers, blessed bone shards) are used before the plan gathers or buys more, and in Normal mode your coins pay for costs first.
 
 ## Run it on Windows (easiest way, no IntelliJ needed)

@@ -66,6 +66,11 @@ public final class Planner
 		public List<String> banIds = new ArrayList<>();
 		public List<String> goals = new ArrayList<>(Collections.singletonList("max"));
 		public int maxPasses = 3;
+		/**
+		 * Plugin only: after the normal search, also try forcing each of the most promising quests
+		 * or unlocks and re-optimising around it. Finds better routes the hill-climb misses; slower.
+		 */
+		public boolean deepSearch = false;
 		/** Plugin only: items already owned (planner item id -> count), used before gathering more. */
 		public Map<String, Double> startStock = new LinkedHashMap<>();
 		/** Plugin only: coins already owned (Normal mode pays costs from these first). */
@@ -89,6 +94,7 @@ public final class Planner
 			o.banIds = new ArrayList<>(banIds);
 			o.goals = goals;
 			o.maxPasses = maxPasses;
+			o.deepSearch = deepSearch;
 			o.startStock = startStock;
 			o.startGp = startGp;
 			o.customTargets = customTargets;
@@ -1600,7 +1606,109 @@ public final class Planner
 			winner.plan = new LinkedHashSet<>(mandatory);
 			winner.best = simulate(ctx, initXp, have, winner.plan, false);
 		}
+		if (o.deepSearch && o.settings.autoQuests)
+		{
+			winner = deepen(ctx, initXp, have, winner, candidates, mandatory, o);
+		}
 		return finalizePlan(ctx, initXp, have, winner.plan, mandatory);
+	}
+
+	static final int DEEP_TOP = 4;
+
+	/**
+	 * Some actions only pay off once the rest of the route is rebuilt around them (Monkey Madness II
+	 * for an Ironman, for example). Take the actions whose single addition hurts least, force each in
+	 * turn, re-optimise, and keep the best route found.
+	 */
+	private static Climb deepen(Ctx ctx, double[] xp, Set<String> have, Climb winner, List<Action> candidates,
+		Set<String> mandatory, Options o)
+	{
+		// rank by what the action (with its prerequisites) is worth on paper: XP at today's skill
+		// prices minus its own hours. Big-XP quests deep in a chain score high even when adding
+		// them alone to the current route does not pay off yet.
+		double[] price = computePrices(ctx, xp);
+		List<Object[]> scored = new ArrayList<>();
+		for (Action c : candidates)
+		{
+			if (winner.plan.contains(c.id))
+			{
+				continue;
+			}
+			double value = 0;
+			for (String id : closure(ctx, c.id, have))
+			{
+				if (winner.plan.contains(id))
+				{
+					continue;
+				}
+				Action a = ctx.actionById.get(id);
+				for (Map.Entry<String, Double> e : a.xp.entrySet())
+				{
+					int sk = Xp.idx(e.getKey());
+					if (sk >= 0)
+					{
+						value += e.getValue() * price[sk];
+					}
+				}
+				value -= a.hours;
+			}
+			if (value > 0)
+			{
+				scored.add(new Object[]{c.id, -value});
+			}
+		}
+		scored.sort(Comparator.comparingDouble(x -> (Double) x[1]));
+		// actions that unlock a training method are worth trying whatever they score on paper
+		Set<String> unlockers = new HashSet<>();
+		for (Method m : ctx.methods)
+		{
+			unlockers.addAll(m.req.quests);
+			unlockers.addAll(m.req.unlocks);
+		}
+		List<String> tryIds = new ArrayList<>();
+		for (Action c : candidates)
+		{
+			if (!winner.plan.contains(c.id) && unlockers.contains(c.id))
+			{
+				tryIds.add(c.id);
+			}
+		}
+		for (int i = 0; i < scored.size() && i < DEEP_TOP; i++)
+		{
+			if (!tryIds.contains((String) scored.get(i)[0]))
+			{
+				tryIds.add((String) scored.get(i)[0]);
+			}
+		}
+		Climb best = winner;
+		for (String id : tryIds)
+		{
+			if (o.cancelled != null && o.cancelled.getAsBoolean())
+			{
+				break;
+			}
+			Set<String> lock = new LinkedHashSet<>(mandatory);
+			lock.addAll(closure(ctx, id, have));
+			Set<String> start = new LinkedHashSet<>(winner.plan);
+			start.addAll(lock);
+			Climb alt = climb(ctx, xp, have, start, candidates, lock, o);
+			// also from "everything", as planRoute does: bundles of quests are found from above
+			Set<String> all = new LinkedHashSet<>(lock);
+			for (Action c : candidates)
+			{
+				all.add(c.id);
+			}
+			Climb alt2 = climb(ctx, xp, have, all, candidates, lock, o);
+			if (alt2.best.stuck.size() <= alt.best.stuck.size() && alt2.best.time < alt.best.time)
+			{
+				alt = alt2;
+			}
+			if (alt.best.stuck.size() <= best.best.stuck.size() && alt.best.time < best.best.time - MIN_IMPROVEMENT)
+			{
+				best = alt;
+			}
+		}
+		return best;
 	}
 
 	private static Climb climb(Ctx ctx, double[] xp, Set<String> have, Set<String> start, List<Action> candidates,

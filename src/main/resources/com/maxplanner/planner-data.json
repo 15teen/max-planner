@@ -5735,14 +5735,16 @@
    "xp": {
     "Attack": 35000,
     "Defence": 35000,
-    "Hitpoints": 35000
+    "Strength": 20000,
+    "Hitpoints": 20000
    },
    "reqQuests": [
     "grand_tree",
     "tree_gnome_village"
    ],
-   "conf": "est",
-   "note": "XP rewards from memory, verify."
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/Monkey_Madness_I",
+   "note": "Daero training: 35k Attack + Defence and 20k Strength + Hitpoints (or the other way round)."
   },
   {
    "id": "sea_slug",
@@ -5791,12 +5793,11 @@
    "name": "The Tourist Trap",
    "hours": 0.6,
    "xp": {
-    "Agility": 4650,
-    "Fletching": 4650,
-    "Smithing": 4650
+    "Agility": 9300
    },
-   "conf": "est",
-   "src": "https://oldschool.runescape.wiki/w/Pay_to_play_agility"
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/The_Tourist_Trap",
+   "note": "4,650 XP twice in Agility, Fletching, Smithing or Thieving (your choice); planned as Agility twice."
   },
   {
    "id": "druidic_ritual",
@@ -6046,9 +6047,8 @@
    "name": "Family Crest",
    "hours": 2.5,
    "xp": {
-    "Smithing": 4500,
-    "Magic": 3000,
-    "Mining": 5000,
+    "Mining": 2000,
+    "Smithing": 2000,
     "Crafting": 2000
    },
    "reqSkills": {
@@ -6057,7 +6057,8 @@
     "Magic": 59,
     "Crafting": 40
    },
-   "conf": "est",
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/Family_Crest",
    "note": "Rewards goldsmith gauntlets (Blast Furnace gold)."
   },
   {
@@ -6070,7 +6071,8 @@
    "reqSkills": {
     "Thieving": 30
    },
-   "conf": "est",
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/The_Feud",
    "note": "Unlocks blackjacking in Pollnivneach."
   },
   {
@@ -18758,5 +18760,5 @@
    "Varies by task: some tasks are very AFK, others are not."
   ]
  },
- "exportedAt": "2026-12-15T01:29:04.227Z"
+ "exportedAt": "2026-12-15T01:31:38.235Z"
 }

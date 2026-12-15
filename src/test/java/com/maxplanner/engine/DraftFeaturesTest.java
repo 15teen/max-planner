@@ -80,4 +80,22 @@ public class DraftFeaturesTest
 		}
 		assertTrue(p.totalHours < Planner.planRoute(base("normal")).totalHours / 3);
 	}
+
+	@Test
+	public void deepSearchIsNeverWorseAndFindsBetterRoutes()
+	{
+		double gained = 0;
+		for (String mode : new String[]{"normal", "iron"})
+		{
+			Model.Plan quick = Planner.planRoute(base(mode));
+			Planner.Options o = base(mode);
+			o.deepSearch = true;
+			long t = System.currentTimeMillis();
+			Model.Plan deep = Planner.planRoute(o);
+			System.out.println(mode + ": " + quick.totalHours + " h -> deep " + deep.totalHours + " h (" + (System.currentTimeMillis() - t) + " ms)");
+			assertTrue(deep.totalHours <= quick.totalHours);
+			gained += quick.totalHours - deep.totalHours;
+		}
+		assertTrue("deep search found nothing", gained > 1);
+	}
 }

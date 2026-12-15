@@ -52,6 +52,8 @@ public class PanelPreview
 		Set<String> manualDone() { return new LinkedHashSet<>(done); }
 		void manualDone(Set<String> v) { done = v; }
 		boolean countBank() { return true; }
+		boolean deepSearch() { return true; }
+		void deepSearch(boolean v) { }
 		void countBank(boolean v) { }
 		int[] customTargets() { int[] t = new int[Xp.N]; Arrays.fill(t, 70); return t; }
 		void customTargets(int[] t) { }

@@ -280,6 +280,11 @@ class MaxPlannerPanel extends PluginPanel
 		}
 	}
 
+	void setStatus(String s)
+	{
+		status.setText(s);
+	}
+
 	void showPlanning()
 	{
 		status.setText("Planning…");
@@ -928,6 +933,11 @@ class MaxPlannerPanel extends PluginPanel
 		optionsBox.add(check("Allow Wilderness methods (PK risk)", s.allowWildy, true, on -> saveSetting(x -> x.allowWildy = on)));
 		optionsBox.add(check("Let the planner pick quests and unlocks", s.autoQuests, true, on -> saveSetting(x -> x.autoQuests = on)));
 		optionsBox.add(check("Re-plan when I level up", prefs.replanOnLevelUp(), true, prefs::replanOnLevelUp));
+		optionsBox.add(check("Search harder after planning (better quest choices, about 10 s more)", prefs.deepSearch(), true, on ->
+		{
+			prefs.deepSearch(on);
+			plugin.replan();
+		}));
 		optionsBox.add(check("Count logs, fish, runes, bones and coins I already have", prefs.countBank(), true, on ->
 		{
 			prefs.countBank(on);

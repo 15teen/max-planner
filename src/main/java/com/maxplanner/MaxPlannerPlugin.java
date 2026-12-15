@@ -387,6 +387,10 @@ public class MaxPlannerPlugin extends Plugin
 				long ms = System.currentTimeMillis() - t;
 				SwingUtilities.invokeLater(() -> panel.showPlan(plan, gear, o, ms));
 				clientThread.invokeLater(this::pushTracker);
+				if (prefs.deepSearch() && o.settings.autoQuests)
+				{
+					deepen(o, plan, gen);
+				}
 			}
 			catch (RuntimeException ex)
 			{
@@ -394,6 +398,35 @@ public class MaxPlannerPlugin extends Plugin
 				SwingUtilities.invokeLater(() -> panel.showError(ex.toString()));
 			}
 		});
+	}
+
+	/** Same thread as the quick plan: search harder, and show the result if it is shorter. */
+	private void deepen(Planner.Options quick, Model.Plan quickPlan, int gen)
+	{
+		SwingUtilities.invokeLater(() -> panel.setStatus("Searching for a faster route…"));
+		long t = System.currentTimeMillis();
+		Planner.Options o = quick.copy();
+		o.deepSearch = true;
+		Model.Plan plan = Planner.planRoute(o);
+		if (generation.get() != gen)
+		{
+			return;
+		}
+		long ms = System.currentTimeMillis() - t;
+		double saved = quickPlan.totalHours - plan.totalHours;
+		if (saved < 0.05)
+		{
+			SwingUtilities.invokeLater(() -> panel.setStatus("Checked " + Math.round(ms / 1000.0) + " s more: no faster route found"));
+			return;
+		}
+		List<Model.GearRank> gear = Planner.rankGear(data, o.mode, o.settings, o.customMethods, plan.steps, o.doneIds, plan.gearIds);
+		lastPlan = plan;
+		SwingUtilities.invokeLater(() ->
+		{
+			panel.showPlan(plan, gear, o, ms);
+			panel.setStatus(String.format(Locale.US, "Found a route %.1f h faster", saved));
+		});
+		clientThread.invokeLater(this::pushTracker);
 	}
 
 	private static String key(Model.Step s)
