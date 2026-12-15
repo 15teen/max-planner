@@ -261,6 +261,12 @@ final class AccountReader
 			return accountType > 0;
 		}
 
+		/** Group Ironman (any variant): planned as a main supported by helper accounts. */
+		boolean group()
+		{
+			return accountType >= 4;
+		}
+
 		String typeName()
 		{
 			switch (accountType)

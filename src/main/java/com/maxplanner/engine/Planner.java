@@ -45,6 +45,8 @@ public final class Planner
 	static final double FALLBACK_RATE = 4000;
 	static final double MIN_IMPROVEMENT = 0.05;
 	static final double GE_TAX = 0.98;
+	/** Group Ironman: helpers get gear that takes up to this many hours (not the long raid grinds). */
+	static final double HELPER_GEAR_MAX = 100;
 	static final String[] BOX = {"rate", "xp", "yield", "cost"};
 
 	private Planner()
@@ -150,6 +152,9 @@ public final class Planner
 		boolean birdhouses;
 		/** Actions whose skill requirements are trained before anything else (bird house access). */
 		Set<String> early = new HashSet<>();
+		/** Group Ironman (null otherwise): helpers and their jobs. */
+		Gim gim;
+		final List<GroupTask> groupTasks = new ArrayList<>();
 
 		boolean iron()
 		{
@@ -176,6 +181,38 @@ public final class Planner
 		{
 			return actions;
 		}
+	}
+
+	/** Group Ironman: plan the main as an Ironman whose supply gathering is shared with helpers. */
+	static final class Gim
+	{
+		int helpers;
+		double share;
+	}
+
+	static final class GroupTask
+	{
+		String id, name, detail;
+		List<String> skills, helperSkills;
+		java.util.regex.Pattern re;
+	}
+
+	public static Gim groupOf(String mode, Settings s)
+	{
+		if (!"gim".equals(mode))
+		{
+			return null;
+		}
+		Gim g = new Gim();
+		g.helpers = Math.max(1, Math.min(4, s.groupHelpers));
+		double sh = Double.isFinite(s.helperShare) ? s.helperShare : 1;
+		g.share = Math.max(0.1, Math.min(1, sh));
+		return g;
+	}
+
+	static double gimRank(Gim g, Settings s)
+	{
+		return s.gimRank != null ? s.gimRank : 1 + g.helpers * g.share;
 	}
 
 	static boolean allowed(JsonObject m, String mode, Settings s)
@@ -373,15 +410,26 @@ public final class Planner
 		{
 			hours = iron ? num(a, "ironHours", 1) : num(a, "hours", 0.1);
 		}
+		double supplyH = 0;
 		if (iron)
 		{
+			if (!has(a, "ironHours") && !"gear".equals(kind))
+			{
+				supplyH = num(a, "gp", 0) / rate;
+			}
 			hours = has(a, "ironHours") ? a.get("ironHours").getAsDouble() : hours + num(a, "gp", 0) / rate;
+			// Group Ironman: tradeable gear (it has a price) can be got by a helper and handed over
+			if ("gear".equals(kind) && num(a, "gp", 0) > 0 && hours <= HELPER_GEAR_MAX)
+			{
+				supplyH = Math.max(0, hours - num(a, "hours", 0.1));
+			}
 		}
 		else
 		{
 			gp = num(a, "gp", 0);
 		}
 		x.hours = hours;
+		x.supplyH = supplyH;
 		x.gp = gp;
 		for (Map.Entry<String, Double> e : numMap(a, "reqSkills").entrySet())
 		{
@@ -422,6 +470,23 @@ public final class Planner
 		Collection<String> disabledIds, int[] targets, Collection<String> uniqueIds)
 	{
 		Ctx ctx = new Ctx();
+		Gim gim = groupOf(mode, s);
+		if (gim != null)
+		{
+			mode = "iron";
+			ctx.gim = gim;
+			for (JsonObject t : data.groupTasks)
+			{
+				GroupTask g = new GroupTask();
+				g.id = str(t, "id");
+				g.name = str(t, "name");
+				g.detail = str(t, "detail");
+				g.skills = strings(t, "skills");
+				g.helperSkills = strings(t, "helperSkills");
+				g.re = java.util.regex.Pattern.compile(str(t, "match"));
+				ctx.groupTasks.add(g);
+			}
+		}
 		ctx.mode = mode;
 		ctx.s = s;
 		boolean iron = "iron".equals(mode);
@@ -444,6 +509,10 @@ public final class Planner
 			if (!off.contains(str(m, "id")) && allowed(m, mode, s))
 			{
 				Method pm = prepMethod(m, mode, s);
+				if (gim != null)
+				{
+					pm.gpRate = s.ironGpRate * gimRank(gim, s);
+				}
 				Double k = s.methodMult == null ? null : s.methodMult.get(pm.id);
 				if (k != null && k > 0 && k != 1)
 				{
@@ -1011,7 +1080,7 @@ public final class Planner
 	static final class LogEntry
 	{
 		String type, id;
-		double hours, goldHours, gph;
+		double hours, goldHours, gph, helperHours;
 		final Map<String, Double> gains = new LinkedHashMap<>();
 		final Map<String, Integer> from = new LinkedHashMap<>();
 		final Map<String, Integer> to = new LinkedHashMap<>();
@@ -1021,7 +1090,7 @@ public final class Planner
 
 	static final class Sim
 	{
-		double time, trainH, actionH, goldH, birdH, birdRuns;
+		double time, trainH, actionH, goldH, birdH, birdRuns, helperH, supplyH;
 		double[] birdXp = new double[Xp.N];
 		List<LogEntry> log;
 		double[] xp;
@@ -1044,6 +1113,9 @@ public final class Planner
 		double rate = ctx.rate;
 		double[] bank = {ctx.startGp};
 		double trainH = 0, actionH = 0, goldH = 0, birdH = 0, birdRuns = 0;
+		// Group Ironman: helpers gather supplies while the main plays (helpers x share x main hours
+		// so far); whatever they can't cover in time the main gathers itself
+		double helperH = 0, supplyH = 0;
 		double[] birdXp = new double[Xp.N];
 		Map<String, Double> stock = new LinkedHashMap<>(ctx.startStock), made = new LinkedHashMap<>(), soldTotal = new LinkedHashMap<>();
 		Map<String, Double> demand;
@@ -1076,7 +1148,16 @@ public final class Planner
 					{
 						gm = gearMults(ctx, have);
 					}
-					actionH += a.hours;
+					double own = a.hours - (ctx.gim != null ? a.supplyH : 0);
+					double needA = ctx.gim != null ? a.supplyH : 0, helpA = 0;
+					if (needA > 0)
+					{
+						supplyH += needA;
+						double cap = ctx.gim.helpers * ctx.gim.share * (trainH + actionH + goldH + birdH + own);
+						helpA = Math.min(needA, Math.max(0, cap - helperH));
+						helperH += helpA;
+					}
+					actionH += own + (needA - helpA);
 					double gh = a.gp != 0 ? spend(bank, a.gp, rate) : 0;
 					goldH += gh;
 					LogEntry le = collect ? new LogEntry() : null;
@@ -1099,8 +1180,9 @@ public final class Planner
 					{
 						le.type = a.kind;
 						le.id = id;
-						le.hours = a.hours;
+						le.hours = own + (needA - helpA);
 						le.goldHours = gh;
+						le.helperHours = helpA;
 						for (String k : le.gains.keySet())
 						{
 							le.to.put(k, lv[Xp.idx(k)]);
@@ -1278,6 +1360,15 @@ public final class Planner
 				}
 			}
 			double gh = spend(bank, -gph * h - refund - sold, rate);
+			double helpT = 0;
+			if (ctx.gim != null && gh > 0)
+			{
+				supplyH += gh;
+				double cap = ctx.gim.helpers * ctx.gim.share * (trainH + actionH + goldH + birdH + h);
+				helpT = Math.min(gh, Math.max(0, cap - helperH));
+				helperH += helpT;
+				gh -= helpT;
+			}
 			trainH += h;
 			goldH += gh;
 			LogEntry le = collect ? new LogEntry() : null;
@@ -1335,6 +1426,7 @@ public final class Planner
 				le.id = m.id;
 				le.hours = h;
 				le.goldHours = gh;
+				le.helperHours = helpT;
 				le.gph = gph;
 				le.used.putAll(used);
 				le.made.putAll(got);
@@ -1370,6 +1462,8 @@ public final class Planner
 		r.trainH = trainH;
 		r.actionH = actionH;
 		r.goldH = goldH;
+		r.helperH = helperH;
+		r.supplyH = supplyH;
 		r.log = log;
 		r.xp = xp;
 		r.have = have;
@@ -1795,7 +1889,72 @@ public final class Planner
 		return best;
 	}
 
+	/**
+	 * Group Ironman: plan with a few views of how cheap supplies are for the main (from "one
+	 * helper" to "all helpers"; with chain or deep search every step from "solo Ironman" up) and
+	 * keep the shortest. Every view is scored the same way (main account hours, helpers sharing
+	 * supplies), so more helpers never makes it worse. Same as the website's planRoute.
+	 */
 	private static Model.Plan planRouteOnce(Options o)
+	{
+		Gim g = groupOf(o.mode, o.settings);
+		if (g == null)
+		{
+			return planRouteCore(o);
+		}
+		double full = 1 + g.helpers * g.share;
+		boolean deep = o.chainSearch || o.deepSearch;
+		List<Double> ks = new ArrayList<>();
+		if (deep)
+		{
+			for (int i = 0; i <= g.helpers; i++)
+			{
+				ks.add(1 + i * g.share);
+			}
+		}
+		else
+		{
+			ks.add(1 + g.share);
+			if (full != 1 + g.share)
+			{
+				ks.add(full);
+			}
+		}
+		List<Model.Plan> views = parallelMap(ks, k ->
+		{
+			Options q = o.copy();
+			q.chainSearch = false;
+			q.deepSearch = false;
+			q.settings = o.settings.copy();
+			q.settings.gimRank = k;
+			return planRouteCore(q);
+		});
+		Model.Plan best = null;
+		double bestK = full;
+		for (int i = 0; i < views.size(); i++)
+		{
+			Model.Plan r = views.get(i);
+			if (best == null || r.stuck.size() < best.stuck.size() || (r.stuck.size() == best.stuck.size() && r.totalHours < best.totalHours))
+			{
+				best = r;
+				bestK = ks.get(i);
+			}
+		}
+		if (deep)
+		{
+			Options q = o.copy();
+			q.settings = o.settings.copy();
+			q.settings.gimRank = bestK;
+			Model.Plan r = planRouteCore(q);
+			if (r.stuck.size() <= best.stuck.size() && r.totalHours < best.totalHours)
+			{
+				best = r;
+			}
+		}
+		return best;
+	}
+
+	private static Model.Plan planRouteCore(Options o)
 	{
 		GoalSetup goal = goalSetup(o.data, o.goals);
 		if (o.customTargets != null && o.goals != null && o.goals.contains("custom"))
@@ -2238,6 +2397,7 @@ public final class Planner
 			{
 				last.hours += e.hours;
 				last.goldHours += e.goldHours;
+				last.helperHours += e.helperHours;
 				e.used.forEach((k, v) -> last.used.merge(k, v, Double::sum));
 				e.made.forEach((k, v) -> last.made.merge(k, v, Double::sum));
 				for (Map.Entry<String, Double> g : e.gains.entrySet())
@@ -2253,6 +2413,7 @@ public final class Planner
 			s.id = e.id;
 			s.hours = e.hours;
 			s.goldHours = e.goldHours;
+			s.helperHours = e.helperHours;
 			s.gains.putAll(e.gains);
 			s.from.putAll(e.from);
 			s.to.putAll(e.to);
@@ -2281,10 +2442,12 @@ public final class Planner
 			}
 			steps.add(s);
 		}
+		out.group = ctx.gim != null ? groupPlan(ctx, steps, run) : null;
 		for (Step s : steps)
 		{
 			s.hours = round2(s.hours);
 			s.goldHours = round2(s.goldHours);
+			s.helperHours = round2(s.helperHours);
 			if ("train".equals(s.kind))
 			{
 				double b = 0;
@@ -2339,7 +2502,7 @@ public final class Planner
 			out.finalLevels.put(Xp.SKILLS[i], Xp.levelForXp(run.xp[i]));
 			out.targets.put(Xp.SKILLS[i], ctx.target[i]);
 		}
-		out.mode = ctx.mode;
+		out.mode = ctx.gim != null ? "gim" : ctx.mode;
 		out.totalHours = round2(run.time);
 		out.training = round2(run.trainH);
 		out.birdhouseHours = round2(run.birdH);
@@ -2359,6 +2522,155 @@ public final class Planner
 		out.chosen.addAll(plan);
 		out.price = price;
 		return out;
+	}
+
+	/** Group Ironman: which helper job covers each step's supplies, and who does which job. */
+	static GroupTask groupTaskFor(Ctx ctx, Step s)
+	{
+		String want = "gear".equals(s.kind) ? "gear" : !"train".equals(s.kind) ? "items" : null;
+		if (want == null)
+		{
+			for (GroupTask t : ctx.groupTasks)
+			{
+				if (t.re.matcher(s.id).find())
+				{
+					return t;
+				}
+			}
+			for (GroupTask t : ctx.groupTasks)
+			{
+				if (t.skills.contains(s.skill))
+				{
+					return t;
+				}
+			}
+			want = "general";
+		}
+		for (GroupTask t : ctx.groupTasks)
+		{
+			if (t.id.equals(want))
+			{
+				return t;
+			}
+		}
+		return null;
+	}
+
+	static Model.Group groupPlan(Ctx ctx, List<Step> steps, Sim run)
+	{
+		int helpers = ctx.gim.helpers;
+		Map<String, Model.Job> jobs = new LinkedHashMap<>();
+		double clock = 0; // main account hours at the start of each step
+		for (Step s : steps)
+		{
+			if (s.helperHours > 0)
+			{
+				GroupTask t = groupTaskFor(ctx, s);
+				if (t != null)
+				{
+					s.helperTask = t.id;
+					Model.Job j = jobs.get(t.id);
+					if (j == null)
+					{
+						j = new Model.Job();
+						j.id = t.id;
+						j.name = t.name;
+						j.detail = t.detail;
+						j.helperSkills = new ArrayList<>(t.helperSkills);
+						j.neededAt = clock;
+						jobs.put(t.id, j);
+					}
+					j.hours += s.helperHours;
+					if (!j.forSteps.contains(s.name))
+					{
+						j.forSteps.add(s.name);
+					}
+				}
+			}
+			clock += s.hours + s.goldHours;
+		}
+		List<Model.Job> list = new ArrayList<>(jobs.values());
+		list.sort((a, b) -> Double.compare(b.hours, a.hours)); // stable, like the website's sort
+		double total = 0;
+		for (Model.Job j : list)
+		{
+			total += j.hours;
+		}
+		double fair = total / helpers;
+		Model.Group g = new Model.Group();
+		g.helpers = helpers;
+		g.share = ctx.gim.share;
+		for (int i = 0; i < helpers; i++)
+		{
+			Model.HelperAccount a = new Model.HelperAccount();
+			a.n = i + 1;
+			g.accounts.add(a);
+		}
+		for (Model.Job j : list)
+		{
+			double left = j.hours;
+			while (left > 0.005)
+			{
+				Model.HelperAccount a = g.accounts.get(0);
+				for (Model.HelperAccount x : g.accounts)
+				{
+					if (x.hours < a.hours)
+					{
+						a = x;
+					}
+				}
+				double room = fair - a.hours;
+				double give = a.hours + left <= fair + 1e-6 || room < 1 ? left : room;
+				Model.JobShare have = null;
+				for (Model.JobShare x : a.jobs)
+				{
+					if (x.id.equals(j.id))
+					{
+						have = x;
+					}
+				}
+				if (have != null)
+				{
+					have.hours += give;
+				}
+				else
+				{
+					have = new Model.JobShare();
+					have.id = j.id;
+					have.name = j.name;
+					have.hours = give;
+					a.jobs.add(have);
+				}
+				a.hours += give;
+				left -= give;
+			}
+		}
+		// each helper's list in the order the main needs it
+		Map<String, Double> at = new HashMap<>();
+		for (Model.Job j : list)
+		{
+			at.put(j.id, j.neededAt);
+		}
+		for (Model.HelperAccount a : g.accounts)
+		{
+			a.jobs.sort(Comparator.comparingDouble(x -> at.get(x.id)));
+			a.hours = round2(a.hours);
+			for (Model.JobShare x : a.jobs)
+			{
+				x.hours = round2(x.hours);
+			}
+		}
+		g.helperHours = round2(run.helperH);
+		g.supplyHours = round2(run.supplyH);
+		g.mainSupplyHours = round2(run.supplyH - run.helperH);
+		g.saved = round2(run.helperH);
+		for (Model.Job j : list)
+		{
+			j.hours = round2(j.hours);
+			j.neededAt = round2(j.neededAt);
+			g.jobs.add(j);
+		}
+		return g;
 	}
 
 	public static double round2(double n)

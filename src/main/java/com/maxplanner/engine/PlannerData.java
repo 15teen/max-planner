@@ -26,6 +26,8 @@ public final class PlannerData
 	public final List<JsonObject> gear = new ArrayList<>();
 	public final List<JsonObject> uniques = new ArrayList<>();
 	public final List<JsonObject> bosses = new ArrayList<>();
+	/** Group Ironman helper jobs, in match order (data/group.js). */
+	public final List<JsonObject> groupTasks = new ArrayList<>();
 	public final List<Model.Item> items = new ArrayList<>();
 	public final Map<String, Model.Goal> goals = new LinkedHashMap<>();
 	/** method id -> [rating, seconds or null, note] */
@@ -52,6 +54,7 @@ public final class PlannerData
 		addAll(root, "gear", d.gear);
 		addAll(root, "uniques", d.uniques);
 		addAll(root, "bosses", d.bosses);
+		addAll(root, "groupTasks", d.groupTasks);
 		if (root.has("items"))
 		{
 			for (JsonElement e : root.getAsJsonArray("items"))

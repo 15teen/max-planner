@@ -74,6 +74,8 @@ public class ParityTest
 						case "autoQuests": o.settings.autoQuests = x.getValue().getAsBoolean(); break;
 						case "gpRate": o.settings.gpRate = x.getValue().getAsDouble(); break;
 						case "ironGpRate": o.settings.ironGpRate = x.getValue().getAsDouble(); break;
+						case "groupHelpers": o.settings.groupHelpers = x.getValue().getAsInt(); break;
+						case "helperShare": o.settings.helperShare = x.getValue().getAsDouble(); break;
 					}
 				}
 			}
@@ -101,6 +103,26 @@ public class ParityTest
 				assertEquals(name + " gear " + r.get(0), r.get(2).getAsDouble(), g.get(i).net, 0.02);
 			}
 			assertTrue(p.stuck.isEmpty() == (s.getAsJsonArray("stuck").size() == 0));
+			if (s.has("group") && !s.get("group").isJsonNull())
+			{
+				JsonObject gr = s.getAsJsonObject("group");
+				assertTrue(name + " group", p.group != null);
+				assertEquals(name + " helper hours", gr.get("helperHours").getAsDouble(), p.group.helperHours, 0.02);
+				assertEquals(name + " main supply hours", gr.get("mainSupplyHours").getAsDouble(), p.group.mainSupplyHours, 0.02);
+				JsonArray acc = gr.getAsJsonArray("accounts");
+				assertEquals(name + " helpers", acc.size(), p.group.accounts.size());
+				for (int i = 0; i < acc.size(); i++)
+				{
+					assertEquals(name + " helper " + i, acc.get(i).getAsDouble(), p.group.accounts.get(i).hours, 0.02);
+				}
+				JsonArray jobs = gr.getAsJsonArray("jobs");
+				assertEquals(name + " jobs", jobs.size(), p.group.jobs.size());
+				for (int i = 0; i < jobs.size(); i++)
+				{
+					assertEquals(name + " job " + i, jobs.get(i).getAsJsonArray().get(0).getAsString(), p.group.jobs.get(i).id);
+					assertEquals(name + " job hours " + i, jobs.get(i).getAsJsonArray().get(1).getAsDouble(), p.group.jobs.get(i).hours, 0.02);
+				}
+			}
 		}
 	}
 }

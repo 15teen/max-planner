@@ -16,6 +16,7 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -452,7 +453,7 @@ class MaxPlannerPanel extends PluginPanel
 	{
 		StringBuilder b = new StringBuilder();
 		b.append("Max Planner: ").append(String.join(" + ", goalNames())).append(", ")
-			.append("iron".equals(plan.mode) ? "Ironman" : "Normal").append(" mode, ").append(h(plan.totalHours)).append(" to go\n\n");
+			.append(modeName(plan.mode)).append(" mode, ").append(h(plan.totalHours)).append(" to go\n\n");
 		int i = 0;
 		for (Model.Step s : plan.steps)
 		{
@@ -474,10 +475,11 @@ class MaxPlannerPanel extends PluginPanel
 		planBox.removeAll();
 		JPanel sum = card();
 		String goal = String.join(" + ", goalNames());
-		sum.add(text("<b>" + esc(goal) + "</b> · " + ("iron".equals(o.mode) ? "Ironman" : "Normal") + " mode", Color.WHITE));
-		sum.add(text("<font size='5'>" + h(plan.totalHours) + "</font> to go", Color.WHITE));
+		boolean group = plan.group != null;
+		sum.add(text("<b>" + esc(goal) + "</b> · " + modeName(o.mode) + " mode", Color.WHITE));
+		sum.add(text("<font size='5'>" + h(plan.totalHours) + "</font> to go" + (group ? " on the main" : ""), Color.WHITE));
 		sum.add(text("Training " + h(plan.training) + " · Quests " + h(plan.quests) + " · Unlocks " + h(plan.unlocks)
-			+ " · Gear " + h(plan.gear) + " · " + ("iron".equals(o.mode) ? "Gathering supplies " : "Gold ") + h(plan.gold), MUTED));
+			+ " · Gear " + h(plan.gear) + " · " + ("normal".equals(o.mode) ? "Gold " : "Gathering supplies ") + h(plan.gold), MUTED));
 		if (plan.birdhouseRuns > 0)
 		{
 			Double hx = plan.birdhouseXp.get("Hunter");
@@ -500,6 +502,10 @@ class MaxPlannerPanel extends PluginPanel
 		sum.add(Box.createVerticalStrut(3));
 		sum.add(copy);
 		planBox.add(sum);
+		if (group)
+		{
+			buildGroup();
+		}
 		if (!plan.stuck.isEmpty())
 		{
 			gap(planBox);
@@ -547,6 +553,58 @@ class MaxPlannerPanel extends PluginPanel
 		}
 	}
 
+	static String modeName(String mode)
+	{
+		return "gim".equals(mode) ? "Group Ironman" : "iron".equals(mode) ? "Ironman" : "Normal";
+	}
+
+	/** Group Ironman: how much the helpers save, and each helper's jobs in the order the main needs them. */
+	private void buildGroup()
+	{
+		Model.Group g = plan.group;
+		planBox.add(heading("Group plan (" + g.helpers + " helper" + (g.helpers > 1 ? "s" : "") + ")"));
+		JPanel top = card();
+		if (plan.soloHours >= 0)
+		{
+			double saved = plan.soloHours - plan.totalHours;
+			top.add(text("Played solo this account needs " + h(plan.soloHours) + (saved > 0
+				? ". With the helpers: <font color='#6ec86e'>" + h(saved) + " less</font>." : ". The helpers don't make it faster."), Color.WHITE));
+		}
+		top.add(text("Helpers do " + h(g.helperHours) + " of supplies and gear for the main."
+			+ (g.mainSupplyHours > 0.05 ? " The main still gathers " + h(g.mainSupplyHours) + " when they can't keep up." : ""), MUTED));
+		planBox.add(top);
+		Map<String, Model.Job> jobs = new HashMap<>();
+		for (Model.Job j : g.jobs)
+		{
+			jobs.put(j.id, j);
+		}
+		for (Model.HelperAccount a : g.accounts)
+		{
+			gap(planBox);
+			JPanel c = card();
+			c.add(text("<b>Helper " + a.n + "</b> · " + h(a.hours) + " of work", Color.WHITE));
+			if (a.jobs.isEmpty())
+			{
+				c.add(text("Nothing needed: the other helpers cover it. This account can train its own skills.", MUTED));
+			}
+			for (Model.JobShare x : a.jobs)
+			{
+				Model.Job j = jobs.get(x.id);
+				StringBuilder b = new StringBuilder("<font color='#b9a3ff'>" + esc(x.name) + "</font>: " + h(x.hours));
+				if (j != null)
+				{
+					b.append(" (from main hour ").append(Math.round(j.neededAt)).append(")<br>").append(esc(j.detail));
+					if (!j.helperSkills.isEmpty())
+					{
+						b.append(" Useful skills: ").append(esc(String.join(", ", j.helperSkills))).append('.');
+					}
+				}
+				c.add(text(b.toString(), MUTED));
+			}
+			planBox.add(c);
+		}
+	}
+
 	private JPanel stepRow(int i, Model.Step s, boolean next)
 	{
 		JPanel c = card();
@@ -565,6 +623,24 @@ class MaxPlannerPanel extends PluginPanel
 		if (s.goldHours > 0.05)
 		{
 			line.append(" + ").append(h(s.goldHours)).append(" for supplies");
+		}
+		if (s.helperHours > 0.05 && plan.group != null)
+		{
+			List<String> who = new ArrayList<>();
+			String job = "supplies";
+			for (Model.HelperAccount a : plan.group.accounts)
+			{
+				for (Model.JobShare x : a.jobs)
+				{
+					if (x.id.equals(s.helperTask))
+					{
+						who.add("Helper " + a.n);
+						job = x.name.toLowerCase(Locale.ROOT);
+					}
+				}
+			}
+			line.append("<br><font color='#b9a3ff'>").append(esc(who.isEmpty() ? "Helpers" : String.join(" / ", who)))
+				.append(": ").append(esc(job)).append(" (saves ").append(h(s.helperHours)).append(")</font>");
 		}
 		List<String> side = new ArrayList<>();
 		for (Map.Entry<String, Double> g : s.gains.entrySet())
@@ -1097,19 +1173,42 @@ class MaxPlannerPanel extends PluginPanel
 	{
 		optionsBox.removeAll();
 		optionsBox.add(heading("Mode"));
-		JComboBox<String> mode = new JComboBox<>(new String[]{"From my account", "Normal", "Ironman"});
+		JComboBox<String> mode = new JComboBox<>(new String[]{"From my account", "Normal", "Ironman", "Group Ironman (main + helpers)"});
 		String m = prefs.mode();
-		mode.setSelectedIndex("normal".equals(m) ? 1 : "iron".equals(m) ? 2 : 0);
+		mode.setSelectedIndex("normal".equals(m) ? 1 : "iron".equals(m) ? 2 : "gim".equals(m) ? 3 : 0);
 		mode.setMaximumSize(new Dimension(Integer.MAX_VALUE, 26));
 		mode.setAlignmentX(Component.LEFT_ALIGNMENT);
 		mode.addActionListener(e ->
 		{
-			prefs.mode(new String[]{"auto", "normal", "iron"}[mode.getSelectedIndex()]);
+			prefs.mode(new String[]{"auto", "normal", "iron", "gim"}[mode.getSelectedIndex()]);
 			lists = null;
 			plugin.replan();
 		});
 		optionsBox.add(mode);
-		optionsBox.add(text("Group Ironman counts as Ironman for now.", MUTED));
+		optionsBox.add(text("Group Ironman plans this account as the main. Helpers gather its supplies and get tradeable gear.", MUTED));
+		Model.Settings gs = prefs.settings();
+		JComboBox<String> helpers = new JComboBox<>(new String[]{"1 helper", "2 helpers", "3 helpers", "4 helpers"});
+		helpers.setSelectedIndex(Math.max(0, Math.min(3, gs.groupHelpers - 1)));
+		helpers.setMaximumSize(new Dimension(Integer.MAX_VALUE, 26));
+		helpers.setAlignmentX(Component.LEFT_ALIGNMENT);
+		helpers.addActionListener(e -> saveSetting(x -> x.groupHelpers = helpers.getSelectedIndex() + 1));
+		optionsBox.add(text("Group Ironman: helper accounts", Color.WHITE));
+		optionsBox.add(helpers);
+		double[] shares = {0.25, 0.5, 0.75, 1};
+		JComboBox<String> share = new JComboBox<>(new String[]{"Helpers play a quarter as much", "Helpers play half as much", "Helpers play three quarters as much", "Helpers play as much as the main"});
+		int si = 3;
+		for (int i = 0; i < shares.length; i++)
+		{
+			if (Math.abs(shares[i] - gs.helperShare) < 0.01)
+			{
+				si = i;
+			}
+		}
+		share.setSelectedIndex(si);
+		share.setMaximumSize(new Dimension(Integer.MAX_VALUE, 26));
+		share.setAlignmentX(Component.LEFT_ALIGNMENT);
+		share.addActionListener(e -> saveSetting(x -> x.helperShare = shares[share.getSelectedIndex()]));
+		optionsBox.add(share);
 
 		optionsBox.add(heading("Your goal"));
 		for (Model.Goal g : data.goals.values())

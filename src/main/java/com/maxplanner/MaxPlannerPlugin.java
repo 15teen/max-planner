@@ -323,7 +323,7 @@ public class MaxPlannerPlugin extends Plugin
 		Planner.Options o = new Planner.Options();
 		o.data = data;
 		String mode = prefs.mode();
-		o.mode = "auto".equals(mode) ? (s != null && s.iron() ? "iron" : "normal") : mode;
+		o.mode = "auto".equals(mode) ? (s != null && s.group() ? "gim" : s != null && s.iron() ? "iron" : "normal") : mode;
 		o.xp = s != null ? s.xp.clone() : null;
 		Set<String> done = new LinkedHashSet<>(prefs.manualDone());
 		if (s != null)
@@ -344,7 +344,7 @@ public class MaxPlannerPlugin extends Plugin
 		{
 			Map<String, Long> sup = supplies();
 			o.startStock = AccountReader.resources(sup);
-			o.startGp = "iron".equals(o.mode) ? 0 : AccountReader.coins(sup);
+			o.startGp = "normal".equals(o.mode) ? AccountReader.coins(sup) : 0;
 		}
 		return o;
 	}
@@ -374,6 +374,13 @@ public class MaxPlannerPlugin extends Plugin
 				if (generation.get() != gen)
 				{
 					return;
+				}
+				if ("gim".equals(o.mode))
+				{
+					// the same account played solo, to show how much the helpers save
+					Planner.Options solo = o.copy();
+					solo.mode = "iron";
+					plan.soloHours = Planner.planRoute(solo).totalHours;
 				}
 				List<Model.GearRank> gear = Planner.rankGear(data, o.mode, o.settings, o.customMethods, plan.steps,
 					o.doneIds, plan.gearIds);
@@ -424,6 +431,7 @@ public class MaxPlannerPlugin extends Plugin
 			return;
 		}
 		long ms = System.currentTimeMillis() - t;
+		plan.soloHours = quickPlan.soloHours;
 		double saved = quickPlan.totalHours - plan.totalHours;
 		if (saved < 0.05)
 		{

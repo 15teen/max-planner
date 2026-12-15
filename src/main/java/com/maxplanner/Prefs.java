@@ -65,7 +65,7 @@ class Prefs
 		return s.stream().filter(x -> !x.isEmpty()).collect(Collectors.joining(","));
 	}
 
-	/** "auto" (from the account), "normal" or "iron". */
+	/** "auto" (from the account), "normal", "iron" or "gim" (Group Ironman: main + helpers). */
 	String mode()
 	{
 		return get("mode", "auto");
@@ -96,6 +96,8 @@ class Prefs
 		s.allowWildy = Boolean.parseBoolean(get("allowWildy", "false"));
 		s.autoQuests = Boolean.parseBoolean(get("autoQuests", "true"));
 		s.methodMult = paces();
+		s.groupHelpers = (int) Math.max(1, Math.min(4, num("groupHelpers", 1)));
+		s.helperShare = Math.max(0.25, Math.min(1, num("helperShare", 1)));
 		return s;
 	}
 
@@ -106,6 +108,8 @@ class Prefs
 		set("allowTick", String.valueOf(s.allowTick));
 		set("allowWildy", String.valueOf(s.allowWildy));
 		set("autoQuests", String.valueOf(s.autoQuests));
+		set("groupHelpers", String.valueOf(s.groupHelpers));
+		set("helperShare", String.valueOf(s.helperShare));
 	}
 
 	private double num(String key, double def)

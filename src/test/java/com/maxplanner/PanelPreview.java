@@ -150,6 +150,39 @@ public class PanelPreview
 			}
 		});
 		System.out.println("Plan " + plan.totalHours + " h, " + plan.steps.size() + " steps");
+
+		// Group Ironman: a fresh main with two helpers
+		Planner.Options g = new Planner.Options();
+		g.data = data;
+		g.mode = "gim";
+		g.settings.groupHelpers = 2;
+		Model.Plan gp = Planner.planRoute(g);
+		Planner.Options solo = g.copy();
+		solo.mode = "iron";
+		gp.soloHours = Planner.planRoute(solo).totalHours;
+		AccountReader.Snapshot gsnap = new AccountReader.Snapshot();
+		gsnap.xp = Xp.freshXp();
+		gsnap.totalLevel = 33;
+		gsnap.accountType = 4;
+		SwingUtilities.invokeAndWait(() ->
+		{
+			MaxPlannerPanel p = new MaxPlannerPanel(null, data, prefs);
+			p.setAccount(gsnap, false);
+			p.showPlan(gp, new ArrayList<>(), g, 2345);
+			p.setSize(242, 1400);
+			layout(p);
+			BufferedImage img = new BufferedImage(242, 1400, BufferedImage.TYPE_INT_RGB);
+			p.paint(img.getGraphics());
+			try
+			{
+				ImageIO.write(img, "png", new File(args[0] + "/group.png"));
+			}
+			catch (Exception e)
+			{
+				throw new RuntimeException(e);
+			}
+		});
+		System.out.println("Group plan " + gp.totalHours + " h (solo " + gp.soloHours + " h)");
 	}
 
 	static void layout(Component c)

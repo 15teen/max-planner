@@ -82,6 +82,8 @@ public final class Model
 	{
 		public String id, kind, name, note, conf, src, tier, slot, linkId, boss, bossName;
 		public double hours, gp, mult = 1;
+		/** Group Ironman: the part of the hours a helper account can do instead (supplies, tradeable gear). */
+		public double supplyH;
 		public final Map<String, Double> xp = new LinkedHashMap<>();
 		public final Req req = new Req();
 		public final List<String> styles = new ArrayList<>();
@@ -116,6 +118,27 @@ public final class Model
 		 * per-hour figure of that method (XP, items, gp). Empty = same plans as the website.
 		 */
 		public Map<String, Double> methodMult = new LinkedHashMap<>();
+		/** Group Ironman: helper accounts supporting the main (1-4). */
+		public int groupHelpers = 1;
+		/** Group Ironman: how much each helper plays, as a share of the main's time. */
+		public double helperShare = 1;
+		/** Group Ironman, internal: how much cheaper supplies look when ranking methods (null = all helpers). */
+		public Double gimRank;
+
+		public Settings copy()
+		{
+			Settings o = new Settings();
+			o.gpRate = gpRate;
+			o.ironGpRate = ironGpRate;
+			o.allowTick = allowTick;
+			o.allowWildy = allowWildy;
+			o.autoQuests = autoQuests;
+			o.methodMult = methodMult;
+			o.groupHelpers = groupHelpers;
+			o.helperShare = helperShare;
+			o.gimRank = gimRank;
+			return o;
+		}
 	}
 
 	/** One line of the finished plan. */
@@ -123,6 +146,9 @@ public final class Model
 	{
 		public String kind, id, name, skill, note, conf, src;
 		public double hours, goldHours, gph, bonusHours;
+		/** Group Ironman: hours of this step's supplies/gear that a helper does, and which job. */
+		public double helperHours;
+		public String helperTask;
 		public final Map<String, Double> gains = new LinkedHashMap<>();
 		public final Map<String, Integer> from = new LinkedHashMap<>();
 		public final Map<String, Integer> to = new LinkedHashMap<>();
@@ -157,6 +183,44 @@ public final class Model
 		public long birdhouseRuns;
 		public final Map<String, Double> birdhouseXp = new LinkedHashMap<>();
 		public double[] price;
+		/** Group Ironman only (null otherwise): what the helpers do. */
+		public Group group;
+		/** Plugin, Group Ironman: the same account played solo as an Ironman (-1 = not worked out). */
+		public double soloHours = -1;
+	}
+
+	/** Group Ironman: the helpers' work. */
+	public static final class Group
+	{
+		public int helpers;
+		public double share, helperHours, supplyHours, mainSupplyHours, saved;
+		public final List<Job> jobs = new ArrayList<>();
+		public final List<HelperAccount> accounts = new ArrayList<>();
+	}
+
+	/** One kind of helper work (e.g. "Bones for Prayer"), summed over the plan. */
+	public static final class Job
+	{
+		public String id, name, detail;
+		public List<String> helperSkills = new ArrayList<>();
+		public double hours;
+		/** Main account hours when this is first needed. */
+		public double neededAt;
+		public final List<String> forSteps = new ArrayList<>();
+	}
+
+	/** One helper account and its share of the jobs. */
+	public static final class HelperAccount
+	{
+		public int n;
+		public double hours;
+		public final List<JobShare> jobs = new ArrayList<>();
+	}
+
+	public static final class JobShare
+	{
+		public String id, name;
+		public double hours;
 	}
 
 	/** One row of the gear progression ranking. */

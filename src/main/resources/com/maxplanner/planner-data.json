@@ -19088,6 +19088,207 @@
    "note": "Tombs of Amascut: about 1/350 at ~2/hr, so ~175 h on average. Untradeable. Per raid at about 300 invocation, solo."
   }
  ],
+ "groupTasks": [
+  {
+   "id": "chins",
+   "name": "Catch chinchompas",
+   "match": "^chin_",
+   "skills": [],
+   "detail": "Catch red or black chinchompas (Hunter 63/73) and give them to the main for chinning.",
+   "helperSkills": [
+    "Hunter"
+   ]
+  },
+  {
+   "id": "runes",
+   "name": "Runes for Magic",
+   "match": "^mg_|^sl_magic$",
+   "skills": [
+    "Magic"
+   ],
+   "detail": "Craft blood, death and nature runes, or buy runes from magic shops in a world-hop loop (every account can buy its own shop stock).",
+   "helperSkills": [
+    "Runecraft"
+   ]
+  },
+  {
+   "id": "rc_supplies",
+   "name": "Runecraft supplies",
+   "match": "^rc_",
+   "skills": [
+    "Runecraft"
+   ],
+   "detail": "Make binding necklaces, collect earth runes and pure essence, and repair pouches, so the main only crafts.",
+   "helperSkills": [
+    "Crafting",
+    "Magic"
+   ]
+  },
+  {
+   "id": "herbs",
+   "name": "Herbs and secondaries",
+   "match": "^he_",
+   "skills": [
+    "Herblore"
+   ],
+   "detail": "Do herb runs, then gather potion secondaries (snape grass, limpwurt, eyes of newt from shops, etc.) and clean the herbs.",
+   "helperSkills": [
+    "Farming",
+    "Herblore"
+   ]
+  },
+  {
+   "id": "bones",
+   "name": "Bones for Prayer",
+   "match": "^pr_",
+   "skills": [
+    "Prayer"
+   ],
+   "detail": "Kill dragons (blue or green early, Vorkath later) or do Zeah wyrmlings, and hand over the bones and marrentill for the burners.",
+   "helperSkills": [
+    "Attack",
+    "Strength",
+    "Ranged"
+   ]
+  },
+  {
+   "id": "planks",
+   "name": "Planks for Construction",
+   "match": "^cn_",
+   "skills": [
+    "Construction"
+   ],
+   "detail": "Cut teak and mahogany logs (Fossil Island), turn them into planks at the sawmill and gather the coins for it.",
+   "helperSkills": [
+    "Woodcutting"
+   ]
+  },
+  {
+   "id": "fish",
+   "name": "Raw fish for Cooking",
+   "match": "^co_",
+   "skills": [
+    "Cooking"
+   ],
+   "detail": "Fish karambwans, monkfish or sharks and hand them over raw.",
+   "helperSkills": [
+    "Fishing"
+   ]
+  },
+  {
+   "id": "crafting",
+   "name": "Hides and gems for Crafting",
+   "match": "^cr_",
+   "skills": [
+    "Crafting"
+   ],
+   "detail": "Kill green and blue dragons for hides and tan them, and mine gem rocks for uncut gems.",
+   "helperSkills": [
+    "Mining",
+    "Ranged"
+   ]
+  },
+  {
+   "id": "bars",
+   "name": "Ores and bars for Smithing",
+   "match": "^sm_",
+   "skills": [
+    "Smithing"
+   ],
+   "detail": "Mine iron, coal, mithril and adamantite and smelt the bars (Blast Furnace).",
+   "helperSkills": [
+    "Mining",
+    "Smithing"
+   ]
+  },
+  {
+   "id": "logs",
+   "name": "Logs and bowstrings",
+   "match": "^fl_|^fm_",
+   "skills": [
+    "Fletching",
+    "Firemaking"
+   ],
+   "detail": "Cut logs and spin flax into bowstrings for the main.",
+   "helperSkills": [
+    "Woodcutting",
+    "Crafting"
+   ]
+  },
+  {
+   "id": "saplings",
+   "name": "Saplings and farmer payments",
+   "match": "^fa_",
+   "skills": [
+    "Farming"
+   ],
+   "detail": "Grow tree saplings and gather the farmer payments (coconuts, limpwurt, fruit), plus seeds from bird house nests and Farming contracts.",
+   "helperSkills": [
+    "Farming",
+    "Hunter"
+   ]
+  },
+  {
+   "id": "combat",
+   "name": "Food, potions and ammo for combat",
+   "match": "^(crabs|gemcrab|nmz|ogres|naguas|monkeys|pc|sl)_",
+   "skills": [
+    "Attack",
+    "Strength",
+    "Defence",
+    "Ranged",
+    "Hitpoints",
+    "Slayer"
+   ],
+   "detail": "Cook food, make prayer, ranging and super combat potions, and fletch ammo for the main.",
+   "helperSkills": [
+    "Cooking",
+    "Herblore",
+    "Fletching"
+   ]
+  },
+  {
+   "id": "thieving",
+   "name": "Food for Thieving",
+   "match": "^th_",
+   "skills": [
+    "Thieving"
+   ],
+   "detail": "Make jugs of wine or cook monkfish for the main to eat while thieving.",
+   "helperSkills": [
+    "Cooking"
+   ]
+  },
+  {
+   "id": "gear",
+   "name": "Gear drops for the main",
+   "match": "^$",
+   "skills": [],
+   "detail": "Get the tradeable gear on the main's plan (weapons, jewellery, armour, tools) and hand it over.",
+   "helperSkills": [
+    "Attack",
+    "Strength",
+    "Ranged",
+    "Magic"
+   ]
+  },
+  {
+   "id": "items",
+   "name": "Items for quests, diaries and gear",
+   "match": "^$",
+   "skills": [],
+   "detail": "Gather the items and coins the main needs for quests, diaries and gear, ahead of time.",
+   "helperSkills": []
+  },
+  {
+   "id": "general",
+   "name": "General supplies",
+   "match": "^$",
+   "skills": [],
+   "detail": "Gather whatever supplies this method uses.",
+   "helperSkills": []
+  }
+ ],
  "afk": {
   "wc_trees": [
    "Medium",
@@ -19617,5 +19818,5 @@
    "Varies by task: some tasks are very AFK, others are not."
   ]
  },
- "exportedAt": "2026-12-15T05:16:55.612Z"
+ "exportedAt": "2026-12-15T15:39:35.519Z"
 }
