@@ -1699,6 +1699,26 @@ public final class Planner
 
 	static final int SKIP_TOP = 6;
 
+	/** Threads for the deep search: all cores but one, so the game keeps running smoothly. */
+	private static final java.util.concurrent.ForkJoinPool POOL =
+		new java.util.concurrent.ForkJoinPool(Math.max(1, Runtime.getRuntime().availableProcessors() - 1));
+
+	/** Runs f on every item in parallel; results come back in the same order as the items. */
+	static <T, R> List<R> parallelMap(List<T> items, java.util.function.Function<T, R> f)
+	{
+		List<java.util.concurrent.ForkJoinTask<R>> tasks = new ArrayList<>();
+		for (T t : items)
+		{
+			tasks.add(POOL.submit(() -> f.apply(t)));
+		}
+		List<R> out = new ArrayList<>();
+		for (java.util.concurrent.ForkJoinTask<R> t : tasks)
+		{
+			out.add(t.join());
+		}
+		return out;
+	}
+
 	/**
 	 * Deep search, second half: the step-by-step pick can lock onto a method that looks best at the
 	 * time but costs more later (Lava runes instead of Guardians of the Rift, which also pays for
@@ -1716,24 +1736,29 @@ public final class Planner
 		}
 		List<String> top = new ArrayList<>(hoursBy.keySet());
 		top.sort(Comparator.comparingDouble(id -> -hoursBy.get(id)));
-		Model.Plan best = base;
-		String bestSkip = null;
-		for (int i = 0; i < top.size() && i < SKIP_TOP; i++)
+		List<String> tops = top.subList(0, Math.min(SKIP_TOP, top.size()));
+		List<Model.Plan> plans = parallelMap(tops, id ->
 		{
 			if (o.cancelled != null && o.cancelled.getAsBoolean())
 			{
-				break;
+				return null;
 			}
 			Options q = o.copy();
 			q.deepSearch = false;
 			List<String> off = new ArrayList<>(o.disabledIds == null ? Collections.emptyList() : o.disabledIds);
-			off.add(top.get(i));
+			off.add(id);
 			q.disabledIds = off;
-			Model.Plan p = planRouteOnce(q);
-			if (p.stuck.size() <= best.stuck.size() && p.totalHours < best.totalHours - MIN_IMPROVEMENT)
+			return planRouteOnce(q);
+		});
+		Model.Plan best = base;
+		String bestSkip = null;
+		for (int i = 0; i < plans.size(); i++)
+		{
+			Model.Plan p = plans.get(i);
+			if (p != null && p.stuck.size() <= best.stuck.size() && p.totalHours < best.totalHours - MIN_IMPROVEMENT)
 			{
 				best = p;
-				bestSkip = top.get(i);
+				bestSkip = tops.get(i);
 			}
 		}
 		if (bestSkip == null)
@@ -1934,12 +1959,12 @@ public final class Planner
 				tryIds.add((String) scored.get(i)[0]);
 			}
 		}
-		Climb best = winner;
-		for (String id : tryIds)
+		consumerTables(ctx); // build the shared cache before the threads start
+		List<Climb> found = parallelMap(tryIds, id ->
 		{
 			if (o.cancelled != null && o.cancelled.getAsBoolean())
 			{
-				break;
+				return null;
 			}
 			Set<String> lock = new LinkedHashSet<>(mandatory);
 			lock.addAll(closure(ctx, id, have));
@@ -1953,11 +1978,12 @@ public final class Planner
 				all.add(c.id);
 			}
 			Climb alt2 = climb(ctx, xp, have, all, candidates, lock, o);
-			if (alt2.best.stuck.size() <= alt.best.stuck.size() && alt2.best.time < alt.best.time)
-			{
-				alt = alt2;
-			}
-			if (alt.best.stuck.size() <= best.best.stuck.size() && alt.best.time < best.best.time - MIN_IMPROVEMENT)
+			return alt2.best.stuck.size() <= alt.best.stuck.size() && alt2.best.time < alt.best.time ? alt2 : alt;
+		});
+		Climb best = winner;
+		for (Climb alt : found)
+		{
+			if (alt != null && alt.best.stuck.size() <= best.best.stuck.size() && alt.best.time < best.best.time - MIN_IMPROVEMENT)
 			{
 				best = alt;
 			}
