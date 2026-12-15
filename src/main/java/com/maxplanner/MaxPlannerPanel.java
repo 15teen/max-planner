@@ -1130,6 +1130,13 @@ class MaxPlannerPanel extends PluginPanel
 			prefs.deepSearch(on);
 			plugin.replan();
 		}));
+		optionsBox.add(check("Show the current step on the game screen", prefs.overlay(), true, on ->
+		{
+			if (plugin != null)
+			{
+				plugin.showOverlay(on);
+			}
+		}));
 		optionsBox.add(check("Do a bird house run about once an hour while training (after Bone Voyage)", prefs.birdhouses(), true, on ->
 		{
 			prefs.birdhouses(on);

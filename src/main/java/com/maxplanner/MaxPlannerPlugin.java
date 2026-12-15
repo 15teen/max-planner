@@ -40,6 +40,7 @@ import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
 import net.runelite.client.ui.ClientToolbar;
 import net.runelite.client.ui.NavigationButton;
+import net.runelite.client.ui.overlay.OverlayManager;
 import net.runelite.client.util.ImageUtil;
 
 @Slf4j
@@ -69,6 +70,10 @@ public class MaxPlannerPlugin extends Plugin
 	private Notifier notifier;
 	@Inject
 	private Gson gson;
+	@Inject
+	private OverlayManager overlayManager;
+	@Inject
+	private MaxPlannerOverlay overlay;
 
 	private PlannerData data;
 	private Prefs prefs;
@@ -114,6 +119,8 @@ public class MaxPlannerPlugin extends Plugin
 			.panel(panel)
 			.build();
 		clientToolbar.addNavigation(navButton);
+		overlay.setEnabled(prefs.overlay());
+		overlayManager.add(overlay);
 		if (client.getGameState() == GameState.LOGGED_IN)
 		{
 			clientThread.invokeLater(this::onLogin);
@@ -124,6 +131,8 @@ public class MaxPlannerPlugin extends Plugin
 	protected void shutDown()
 	{
 		clientToolbar.removeNavigation(navButton);
+		overlayManager.remove(overlay);
+		overlay.setTracker(null);
 		generation.incrementAndGet();
 		executor.shutdownNow();
 		snapshot = null;
@@ -502,7 +511,15 @@ public class MaxPlannerPlugin extends Plugin
 			t.paceMs = paceMs[sk];
 			t.paceXph = paceMs[sk] > 0 ? paceXp[sk] / (paceMs[sk] / 3_600_000.0) : 0;
 		}
+		overlay.setTracker(t);
 		SwingUtilities.invokeLater(() -> panel.showTracker(t));
+	}
+
+	/** Options checkbox: show or hide the box on the game screen. */
+	void showOverlay(boolean on)
+	{
+		prefs.overlay(on);
+		overlay.setEnabled(on);
 	}
 
 	/** Panel button: save your measured pace on the current step's method, then re-plan. */

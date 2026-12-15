@@ -234,6 +234,17 @@ class Prefs
 		set("deepSearch", String.valueOf(v));
 	}
 
+	/** Box on the game screen with the current step. */
+	boolean overlay()
+	{
+		return Boolean.parseBoolean(get("overlay", "false"));
+	}
+
+	void overlay(boolean v)
+	{
+		set("overlay", String.valueOf(v));
+	}
+
 	/** Bird house runs in the background while training. */
 	boolean birdhouses()
 	{

@@ -54,6 +54,8 @@ public class PanelPreview
 		boolean countBank() { return true; }
 		boolean deepSearch() { return true; }
 		boolean birdhouses() { return true; }
+		boolean overlay() { return true; }
+		void overlay(boolean v) { }
 		void birdhouses(boolean v) { }
 		void deepSearch(boolean v) { }
 		void countBank(boolean v) { }
@@ -112,6 +114,23 @@ public class PanelPreview
 			tr.paceMs = 22 * 60_000;
 			p.showTracker(tr);
 			clickButton(p, "Work it out");
+			MaxPlannerOverlay ov = new MaxPlannerOverlay();
+			ov.setEnabled(true);
+			ov.setTracker(tr);
+			BufferedImage oi = new BufferedImage(240, 120, BufferedImage.TYPE_INT_RGB);
+			java.awt.Graphics2D og = oi.createGraphics();
+			og.setColor(new java.awt.Color(60, 52, 40));
+			og.fillRect(0, 0, 240, 120);
+			og.setFont(net.runelite.client.ui.FontManager.getRunescapeFont());
+			ov.render(og);
+			try
+			{
+				ImageIO.write(oi, "png", new File(args[0] + "/overlay.png"));
+			}
+			catch (Exception e)
+			{
+				throw new RuntimeException(e);
+			}
 			JTabbedPane tabs = find(p, JTabbedPane.class);
 			for (int t = 0; t < tabs.getTabCount(); t++)
 			{
