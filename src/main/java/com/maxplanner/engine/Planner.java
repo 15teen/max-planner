@@ -93,6 +93,8 @@ public final class Planner
 		public int[] customTargets;
 		/** Optional: return true to stop early (the plan so far is returned). */
 		public BooleanSupplier cancelled;
+		/** Group Ironman, internal: plan with settings, but report the route as scored with these. */
+		Settings scoreSettings;
 
 		public Options copy()
 		{
@@ -117,6 +119,7 @@ public final class Planner
 			o.seedPlans = new ArrayList<>(seedPlans);
 			o.customTargets = customTargets;
 			o.cancelled = cancelled;
+			o.scoreSettings = scoreSettings;
 			return o;
 		}
 	}
@@ -1891,7 +1894,7 @@ public final class Planner
 
 	/**
 	 * Group Ironman: plan with a few views of how cheap supplies are for the main (from "one
-	 * helper" to "all helpers"; with chain or deep search every step from "solo Ironman" up) and
+	 * helper", "two helpers"... up to all helpers, each planned as with that many helpers and scored with all; with chain or deep search every step from "solo Ironman" up) and
 	 * keep the shortest. Every view is scored the same way (main account hours, helpers sharing
 	 * supplies), so more helpers never makes it worse. Same as the website's planRoute.
 	 */
@@ -1904,29 +1907,25 @@ public final class Planner
 		}
 		double full = 1 + g.helpers * g.share;
 		boolean deep = o.chainSearch || o.deepSearch;
+		List<Integer> is = new ArrayList<>();
 		List<Double> ks = new ArrayList<>();
-		if (deep)
+		for (int i = deep ? 0 : 1; i <= g.helpers; i++)
 		{
-			for (int i = 0; i <= g.helpers; i++)
-			{
-				ks.add(1 + i * g.share);
-			}
+			is.add(i);
+			ks.add(1 + i * g.share);
 		}
-		else
+		// view i is planned exactly as with i helpers, then scored with all of them
+		List<Model.Plan> views = parallelMap(is, i ->
 		{
-			ks.add(1 + g.share);
-			if (full != 1 + g.share)
-			{
-				ks.add(full);
-			}
-		}
-		List<Model.Plan> views = parallelMap(ks, k ->
-		{
+			double k = 1 + i * g.share;
 			Options q = o.copy();
 			q.chainSearch = false;
 			q.deepSearch = false;
 			q.settings = o.settings.copy();
+			q.settings.groupHelpers = Math.max(1, i);
 			q.settings.gimRank = k;
+			q.scoreSettings = o.settings.copy();
+			q.scoreSettings.gimRank = k;
 			return planRouteCore(q);
 		});
 		Model.Plan best = null;
@@ -1954,27 +1953,10 @@ public final class Planner
 		return best;
 	}
 
-	private static Model.Plan planRouteCore(Options o)
+	/** The planner context for one run (planRouteCore), with the given settings. */
+	private static Ctx coreCtx(Options o, Settings st, GoalSetup goal, List<String> forceIds, List<String> uniq, Set<String> have)
 	{
-		GoalSetup goal = goalSetup(o.data, o.goals);
-		if (o.customTargets != null && o.goals != null && o.goals.contains("custom"))
-		{
-			boolean only = o.goals.size() == 1;
-			for (int i = 0; i < Xp.N; i++)
-			{
-				int t = Math.max(1, Math.min(Xp.MAX_LEVEL, o.customTargets[i]));
-				goal.targets[i] = only ? t : Math.max(goal.targets[i], t);
-			}
-		}
-		LinkedHashSet<String> fs = new LinkedHashSet<>(goal.force);
-		fs.addAll(o.forceIds);
-		fs.removeAll(o.banIds);
-		List<String> forceIds = new ArrayList<>(fs);
-		List<String> uniq = new ArrayList<>(forceIds);
-		uniq.addAll(o.doneIds);
-		Ctx ctx = buildContext(o.data, o.mode, o.settings, o.customMethods, o.disabledIds, goal.targets, uniq);
-		double[] initXp = o.xp != null ? o.xp.clone() : Xp.freshXp();
-		Set<String> have = new HashSet<>(o.doneIds);
+		Ctx ctx = buildContext(o.data, o.mode, st, o.customMethods, o.disabledIds, goal.targets, uniq);
 		if (o.startStock != null)
 		{
 			for (Map.Entry<String, Double> e : o.startStock.entrySet())
@@ -1998,6 +1980,30 @@ public final class Planner
 				raiseTargets(ctx, c);
 			}
 		}
+		return ctx;
+	}
+
+	private static Model.Plan planRouteCore(Options o)
+	{
+		GoalSetup goal = goalSetup(o.data, o.goals);
+		if (o.customTargets != null && o.goals != null && o.goals.contains("custom"))
+		{
+			boolean only = o.goals.size() == 1;
+			for (int i = 0; i < Xp.N; i++)
+			{
+				int t = Math.max(1, Math.min(Xp.MAX_LEVEL, o.customTargets[i]));
+				goal.targets[i] = only ? t : Math.max(goal.targets[i], t);
+			}
+		}
+		LinkedHashSet<String> fs = new LinkedHashSet<>(goal.force);
+		fs.addAll(o.forceIds);
+		fs.removeAll(o.banIds);
+		List<String> forceIds = new ArrayList<>(fs);
+		List<String> uniq = new ArrayList<>(forceIds);
+		uniq.addAll(o.doneIds);
+		double[] initXp = o.xp != null ? o.xp.clone() : Xp.freshXp();
+		Set<String> have = new HashSet<>(o.doneIds);
+		Ctx ctx = coreCtx(o, o.settings, goal, forceIds, uniq, have);
 		Set<String> mandatory = mandatoryActions(ctx, initXp, have);
 		for (String id : forceIds)
 		{
@@ -2068,7 +2074,8 @@ public final class Planner
 		{
 			winner = deepen(ctx, initXp, have, winner, candidates, mandatory, o);
 		}
-		return finalizePlan(ctx, initXp, have, winner.plan, mandatory);
+		Ctx score = o.scoreSettings != null ? coreCtx(o, o.scoreSettings, goal, forceIds, uniq, have) : ctx;
+		return finalizePlan(score, initXp, have, winner.plan, mandatory);
 	}
 
 	static final int DEEP_TOP = 4;
