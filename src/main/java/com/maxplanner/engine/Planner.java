@@ -66,6 +66,12 @@ public final class Planner
 		public List<String> banIds = new ArrayList<>();
 		public List<String> goals = new ArrayList<>(Collections.singletonList("max"));
 		public int maxPasses = 3;
+		/** Plugin only: items already owned (planner item id -> count), used before gathering more. */
+		public Map<String, Double> startStock = new LinkedHashMap<>();
+		/** Plugin only: coins already owned (Normal mode pays costs from these first). */
+		public double startGp = 0;
+		/** Plugin only: level targets for the "custom" goal, in Xp.SKILLS order (null = none). */
+		public int[] customTargets;
 		/** Optional: return true to stop early (the plan so far is returned). */
 		public BooleanSupplier cancelled;
 
@@ -83,6 +89,9 @@ public final class Planner
 			o.banIds = new ArrayList<>(banIds);
 			o.goals = goals;
 			o.maxPasses = maxPasses;
+			o.startStock = startStock;
+			o.startGp = startGp;
+			o.customTargets = customTargets;
 			o.cancelled = cancelled;
 			return o;
 		}
@@ -114,6 +123,8 @@ public final class Planner
 		final List<Method>[] bySkill = new List[Xp.N];
 		final double[] alsoMax = new double[Xp.N];
 		List<Consumer> consumers;
+		Map<String, Double> startStock = new HashMap<>();
+		double startGp;
 
 		boolean iron()
 		{
@@ -407,7 +418,13 @@ public final class Planner
 		{
 			if (!off.contains(str(m, "id")) && allowed(m, mode, s))
 			{
-				ctx.methods.add(prepMethod(m, mode, s));
+				Method pm = prepMethod(m, mode, s);
+				Double k = s.methodMult == null ? null : s.methodMult.get(pm.id);
+				if (k != null && k > 0 && k != 1)
+				{
+					scaleMethod(pm, k);
+				}
+				ctx.methods.add(pm);
 			}
 		}
 		for (JsonObject q : data.quests)
@@ -507,6 +524,25 @@ public final class Planner
 			}
 		}
 		return ctx;
+	}
+
+	/** The player's own pace: every per-hour figure of the method times k. */
+	static void scaleMethod(Method m, double k)
+	{
+		m.xph = m.xph.scale(k);
+		m.gph = m.gph.scale(k);
+		for (Also a : m.also)
+		{
+			a.xph = a.xph.scale(k);
+		}
+		for (Flow f : m.yields)
+		{
+			f.v = f.v.scale(k);
+		}
+		for (Flow f : m.consumes)
+		{
+			f.v = f.v.scale(k);
+		}
 	}
 
 	private static void addReqBp(List<TreeSet<Integer>> bp, Model.Req req)
@@ -980,9 +1016,9 @@ public final class Planner
 		Set<String> have = new HashSet<>(initHave);
 		double[] price = computePrices(ctx, xp);
 		double rate = ctx.rate;
-		double[] bank = {0};
+		double[] bank = {ctx.startGp};
 		double trainH = 0, actionH = 0, goldH = 0;
-		Map<String, Double> stock = new LinkedHashMap<>(), made = new LinkedHashMap<>(), soldTotal = new LinkedHashMap<>();
+		Map<String, Double> stock = new LinkedHashMap<>(ctx.startStock), made = new LinkedHashMap<>(), soldTotal = new LinkedHashMap<>();
 		Map<String, Double> demand;
 		GearMults gm = gearMults(ctx, have);
 		List<LogEntry> log = new ArrayList<>();
@@ -1482,6 +1518,15 @@ public final class Planner
 	public static Model.Plan planRoute(Options o)
 	{
 		GoalSetup goal = goalSetup(o.data, o.goals);
+		if (o.customTargets != null && o.goals != null && o.goals.contains("custom"))
+		{
+			boolean only = o.goals.size() == 1;
+			for (int i = 0; i < Xp.N; i++)
+			{
+				int t = Math.max(1, Math.min(Xp.MAX_LEVEL, o.customTargets[i]));
+				goal.targets[i] = only ? t : Math.max(goal.targets[i], t);
+			}
+		}
 		LinkedHashSet<String> fs = new LinkedHashSet<>(goal.force);
 		fs.addAll(o.forceIds);
 		fs.removeAll(o.banIds);
@@ -1491,6 +1536,17 @@ public final class Planner
 		Ctx ctx = buildContext(o.data, o.mode, o.settings, o.customMethods, o.disabledIds, goal.targets, uniq);
 		double[] initXp = o.xp != null ? o.xp.clone() : Xp.freshXp();
 		Set<String> have = new HashSet<>(o.doneIds);
+		if (o.startStock != null)
+		{
+			for (Map.Entry<String, Double> e : o.startStock.entrySet())
+			{
+				if (ctx.items.containsKey(e.getKey()) && e.getValue() > 0)
+				{
+					ctx.startStock.put(e.getKey(), e.getValue());
+				}
+			}
+		}
+		ctx.startGp = Math.max(0, o.startGp);
 		for (String id : forceIds)
 		{
 			for (String c : closure(ctx, id, have))
@@ -1871,6 +1927,24 @@ public final class Planner
 			out.add(r);
 		}
 		return out;
+	}
+
+	/**
+	 * XP per hour the data expects for a method at a level, with the player's gear and pace.
+	 * 0 if the method is unknown or not usable in this mode.
+	 */
+	public static double expectedXph(PlannerData data, String mode, Settings s, String methodId, int level, Set<String> have)
+	{
+		Ctx ctx = buildContext(data, mode, s, null, null, null, null);
+		for (Method m : ctx.methods)
+		{
+			if (m.id.equals(methodId))
+			{
+				Bst b = boostFor(m, gearMults(ctx, have));
+				return m.xph.at(Math.max(m.lo, Math.min(m.hi - 1, level))) * b.g * b.rate * b.xp;
+			}
+		}
+		return 0;
 	}
 
 	/** Every action (quest, unlock, gear, boss unique) prepared for a mode, for pickers in the UI. */

@@ -1,0 +1,83 @@
+package com.maxplanner.engine;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.junit.Test;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
+/** Plugin-only planner options: your pace, what you already own, your own level targets. */
+public class DraftFeaturesTest
+{
+	static final PlannerData DATA = ParityTest.data();
+
+	static Planner.Options base(String mode)
+	{
+		Planner.Options o = new Planner.Options();
+		o.data = DATA;
+		o.mode = mode;
+		o.xp = Xp.freshXp();
+		return o;
+	}
+
+	@Test
+	public void slowerPaceOnAPlannedMethodMakesThePlanLonger()
+	{
+		Planner.Options o = base("normal");
+		Model.Plan p = Planner.planRoute(o);
+		String used = null;
+		double usedH = 0;
+		for (Model.Step s : p.steps)
+		{
+			if ("train".equals(s.kind) && s.hours > usedH)
+			{
+				used = s.id;
+				usedH = s.hours;
+			}
+		}
+		Planner.Options slow = base("normal");
+		slow.settings.methodMult.put(used, 0.5);
+		Model.Plan q = Planner.planRoute(slow);
+		assertTrue(used + ": " + p.totalHours + " -> " + q.totalHours, q.totalHours > p.totalHours + 1);
+		Planner.Options fast = base("normal");
+		fast.settings.methodMult.put(used, 1.5);
+		assertTrue(Planner.planRoute(fast).totalHours < p.totalHours - 1);
+	}
+
+	@Test
+	public void ownedSuppliesAndCoinsSaveTime()
+	{
+		Model.Plan iron = Planner.planRoute(base("iron"));
+		Planner.Options rich = base("iron");
+		rich.startStock.put("dragon_bones", 5000.0);
+		rich.startStock.put("nature_runes", 20000.0);
+		Model.Plan ironRich = Planner.planRoute(rich);
+		assertTrue(iron.totalHours + " -> " + ironRich.totalHours, ironRich.totalHours < iron.totalHours - 1);
+
+		Model.Plan normal = Planner.planRoute(base("normal"));
+		Planner.Options coins = base("normal");
+		coins.startGp = 100_000_000;
+		Model.Plan normalRich = Planner.planRoute(coins);
+		assertTrue(normal.gold + " -> " + normalRich.gold, normalRich.gold < normal.gold - 10);
+	}
+
+	@Test
+	public void customLevelsAreTheGoal()
+	{
+		Planner.Options o = base("normal");
+		o.goals = new ArrayList<>(Arrays.asList("custom"));
+		o.customTargets = new int[Xp.N];
+		Arrays.fill(o.customTargets, 50);
+		o.customTargets[Xp.idx("Fishing")] = 70;
+		Model.Plan p = Planner.planRoute(o);
+		assertTrue(p.stuck.toString(), p.stuck.isEmpty());
+		assertEquals(70, (int) p.targets.get("Fishing"));
+		assertEquals(50, (int) p.targets.get("Attack"));
+		for (String sk : Xp.SKILLS)
+		{
+			assertTrue(sk, p.finalLevels.get(sk) >= p.targets.get(sk));
+		}
+		assertTrue(p.totalHours < Planner.planRoute(base("normal")).totalHours / 3);
+	}
+}

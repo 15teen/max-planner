@@ -1,13 +1,14 @@
 package com.maxplanner;
 
 import com.google.gson.Gson;
-import com.google.gson.JsonObject;
 import com.maxplanner.engine.Model;
 import com.maxplanner.engine.Planner;
 import com.maxplanner.engine.PlannerData;
+import com.maxplanner.engine.Xp;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
@@ -24,11 +25,13 @@ import net.runelite.api.GameState;
 import net.runelite.api.Item;
 import net.runelite.api.ItemComposition;
 import net.runelite.api.ItemContainer;
+import net.runelite.api.Skill;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.GameTick;
 import net.runelite.api.events.ItemContainerChanged;
 import net.runelite.api.events.StatChanged;
 import net.runelite.api.gameval.InventoryID;
+import net.runelite.client.Notifier;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
@@ -47,6 +50,11 @@ import net.runelite.client.util.ImageUtil;
 )
 public class MaxPlannerPlugin extends Plugin
 {
+	/** Gaps between XP drops longer than this are breaks, not training time. */
+	static final long IDLE_MS = 90_000;
+	/** Minimum training time before your pace is shown. */
+	static final long MIN_PACE_MS = 10 * 60_000;
+
 	@Inject
 	private Client client;
 	@Inject
@@ -58,6 +66,8 @@ public class MaxPlannerPlugin extends Plugin
 	@Inject
 	private ItemManager itemManager;
 	@Inject
+	private Notifier notifier;
+	@Inject
 	private Gson gson;
 
 	private PlannerData data;
@@ -67,12 +77,22 @@ public class MaxPlannerPlugin extends Plugin
 	private ExecutorService executor;
 	private final AtomicInteger generation = new AtomicInteger();
 
-	private Set<String> bankNames = new LinkedHashSet<>();
-	private Set<String> invNames = new LinkedHashSet<>();
-	private Set<String> wornNames = new LinkedHashSet<>();
+	private Map<String, Long> bankItems = new LinkedHashMap<>();
+	private Map<String, Long> invItems = new LinkedHashMap<>();
+	private Map<String, Long> wornItems = new LinkedHashMap<>();
 	private final Map<String, Integer> levels = new HashMap<>();
 	private volatile AccountReader.Snapshot snapshot;
 	private boolean readPending;
+	private boolean levelUpPending;
+
+	// ---- the step being trained now, and your pace on it (client thread)
+	private volatile Model.Plan lastPlan;
+	private volatile String lastMode = "normal";
+	private volatile double expectedNow;
+	private final double[] liveXp = new double[Xp.N];
+	private final double[] paceXp = new double[Xp.N];
+	private final long[] paceMs = new long[Xp.N];
+	private final long[] lastDrop = new long[Xp.N];
 
 	@Override
 	protected void startUp()
@@ -107,6 +127,7 @@ public class MaxPlannerPlugin extends Plugin
 		generation.incrementAndGet();
 		executor.shutdownNow();
 		snapshot = null;
+		lastPlan = null;
 		levels.clear();
 	}
 
@@ -120,14 +141,16 @@ public class MaxPlannerPlugin extends Plugin
 		else if (e.getGameState() == GameState.LOGIN_SCREEN)
 		{
 			snapshot = null;
+			lastPlan = null;
 			levels.clear();
+			resetPace();
 			SwingUtilities.invokeLater(() -> panel.showLoggedOut());
 		}
 	}
 
 	private void onLogin()
 	{
-		bankNames = prefs.bankNames();
+		bankItems = prefs.bankItems();
 		readPending = true; // read on the next tick, once quests and varbits are loaded
 	}
 
@@ -145,10 +168,29 @@ public class MaxPlannerPlugin extends Plugin
 	public void onStatChanged(StatChanged e)
 	{
 		String name = e.getSkill().getName();
-		Integer before = levels.put(name, e.getLevel());
-		if (before != null && e.getLevel() > before && snapshot != null && prefs.replanOnLevelUp())
+		int sk = Xp.idx(name);
+		if (sk >= 0)
+		{
+			double before = liveXp[sk];
+			liveXp[sk] = e.getXp();
+			long now = System.currentTimeMillis();
+			if (before > 0 && e.getXp() > before)
+			{
+				// time between two XP drops counts as training unless it was a break
+				if (lastDrop[sk] > 0 && now - lastDrop[sk] < IDLE_MS)
+				{
+					paceMs[sk] += now - lastDrop[sk];
+					paceXp[sk] += e.getXp() - before;
+				}
+				lastDrop[sk] = now;
+			}
+			pushTracker();
+		}
+		Integer lvBefore = levels.put(name, e.getLevel());
+		if (lvBefore != null && e.getLevel() > lvBefore && snapshot != null && prefs.replanOnLevelUp())
 		{
 			readPending = true;
+			levelUpPending = true;
 		}
 	}
 
@@ -160,23 +202,23 @@ public class MaxPlannerPlugin extends Plugin
 		{
 			return;
 		}
-		Set<String> names = names(e.getItemContainer());
+		Map<String, Long> items = items(e.getItemContainer());
 		Set<String> before = AccountReader.ownedIds(owned(), data);
 		if (id == InventoryID.BANK)
 		{
-			if (!names.equals(bankNames))
+			if (!items.equals(bankItems))
 			{
-				bankNames = names;
-				prefs.bankNames(names);
+				bankItems = items;
+				prefs.bankItems(items);
 			}
 		}
 		else if (id == InventoryID.INV)
 		{
-			invNames = names;
+			invItems = items;
 		}
 		else
 		{
-			wornNames = names;
+			wornItems = items;
 		}
 		// only re-plan when something the planner cares about turned up
 		if (snapshot != null && !before.containsAll(AccountReader.ownedIds(owned(), data)))
@@ -185,9 +227,9 @@ public class MaxPlannerPlugin extends Plugin
 		}
 	}
 
-	private Set<String> names(ItemContainer c)
+	private Map<String, Long> items(ItemContainer c)
 	{
-		Set<String> out = new LinkedHashSet<>();
+		Map<String, Long> out = new LinkedHashMap<>();
 		if (c == null)
 		{
 			return out;
@@ -203,16 +245,24 @@ public class MaxPlannerPlugin extends Plugin
 			{
 				continue; // bank placeholder, not owned
 			}
-			out.add(comp.getName().toLowerCase(Locale.ROOT));
+			out.merge(comp.getName().toLowerCase(Locale.ROOT), (long) it.getQuantity(), Long::sum);
 		}
 		return out;
 	}
 
 	private Set<String> owned()
 	{
-		Set<String> all = new LinkedHashSet<>(bankNames);
-		all.addAll(invNames);
-		all.addAll(wornNames);
+		Set<String> all = new LinkedHashSet<>(bankItems.keySet());
+		all.addAll(invItems.keySet());
+		all.addAll(wornItems.keySet());
+		return all;
+	}
+
+	/** Bank + inventory quantities (worn items are gear, not supplies). */
+	private Map<String, Long> supplies()
+	{
+		Map<String, Long> all = new LinkedHashMap<>(bankItems);
+		invItems.forEach((k, v) -> all.merge(k, v, Long::sum));
 		return all;
 	}
 
@@ -237,12 +287,18 @@ public class MaxPlannerPlugin extends Plugin
 	{
 		AccountReader.Snapshot s = AccountReader.read(client, owned(), data);
 		snapshot = s;
-		for (net.runelite.api.Skill sk : net.runelite.api.Skill.values())
+		for (Skill sk : Skill.values())
 		{
 			levels.put(sk.getName(), client.getRealSkillLevel(sk));
 		}
+		for (int i = 0; i < Xp.N; i++)
+		{
+			liveXp[i] = s.xp[i];
+		}
+		boolean notify = levelUpPending;
+		levelUpPending = false;
 		SwingUtilities.invokeLater(() -> panel.setAccount(s, owned().isEmpty()));
-		replan();
+		replan(notify);
 	}
 
 	AccountReader.Snapshot snapshot()
@@ -272,11 +328,23 @@ public class MaxPlannerPlugin extends Plugin
 		wish.removeAll(done);
 		o.forceIds = wish;
 		o.goals = prefs.goals();
+		o.customTargets = prefs.customTargets();
+		if (prefs.countBank())
+		{
+			Map<String, Long> sup = supplies();
+			o.startStock = AccountReader.resources(sup);
+			o.startGp = "iron".equals(o.mode) ? 0 : AccountReader.coins(sup);
+		}
 		return o;
 	}
 
-	/** Re-plan in the background; a newer request cancels an older one. */
 	void replan()
+	{
+		replan(false);
+	}
+
+	/** Re-plan in the background; a newer request cancels an older one. */
+	void replan(boolean notifyNextStep)
 	{
 		if (snapshot == null)
 		{
@@ -298,8 +366,27 @@ public class MaxPlannerPlugin extends Plugin
 				}
 				List<Model.GearRank> gear = Planner.rankGear(data, o.mode, o.settings, o.customMethods, plan.steps,
 					o.doneIds, plan.gearIds);
+				Model.Step first = plan.steps.isEmpty() ? null : plan.steps.get(0);
+				double expected = 0;
+				if (first != null && "train".equals(first.kind))
+				{
+					Integer from = first.from.get(first.skill);
+					expected = Planner.expectedXph(data, o.mode, o.settings, first.id, from == null ? 1 : from,
+						new java.util.HashSet<>(o.doneIds));
+				}
+				Model.Plan before = lastPlan;
+				lastPlan = plan;
+				lastMode = o.mode;
+				expectedNow = expected;
+				if (notifyNextStep && before != null && first != null && !before.steps.isEmpty()
+					&& !key(before.steps.get(0)).equals(key(first)))
+				{
+					notifier.notify("Max Planner: next step is " + MaxPlannerPanel.stepTitle(first)
+						+ ("train".equals(first.kind) ? " (" + first.name + ")" : ""));
+				}
 				long ms = System.currentTimeMillis() - t;
 				SwingUtilities.invokeLater(() -> panel.showPlan(plan, gear, o, ms));
+				clientThread.invokeLater(this::pushTracker);
 			}
 			catch (RuntimeException ex)
 			{
@@ -307,6 +394,11 @@ public class MaxPlannerPlugin extends Plugin
 				SwingUtilities.invokeLater(() -> panel.showError(ex.toString()));
 			}
 		});
+	}
+
+	private static String key(Model.Step s)
+	{
+		return s.kind + ":" + s.id;
 	}
 
 	/** "Is it worth it?" check: plans with and without one action (slower). */
@@ -332,4 +424,66 @@ public class MaxPlannerPlugin extends Plugin
 		});
 	}
 
+	// ---------------------------------------------------------------- current step + pace
+
+	/** What the panel shows about the step you are on now. */
+	static final class Tracker
+	{
+		Model.Step step;
+		double xpNow, xpFrom, xpTo;
+		double expectedXph;
+		double paceXph;
+		long paceMs;
+	}
+
+	/** Client thread: send the current step's progress and your pace to the panel. */
+	private void pushTracker()
+	{
+		Model.Plan p = lastPlan;
+		if (p == null || p.steps.isEmpty())
+		{
+			return;
+		}
+		Tracker t = new Tracker();
+		t.step = p.steps.get(0);
+		t.expectedXph = expectedNow;
+		if ("train".equals(t.step.kind))
+		{
+			int sk = Xp.idx(t.step.skill);
+			Integer from = t.step.from.get(t.step.skill), to = t.step.to.get(t.step.skill);
+			t.xpNow = liveXp[sk];
+			t.xpFrom = Xp.xpForLevel(from == null ? 1 : from);
+			t.xpTo = Xp.xpForLevel(to == null ? 99 : to);
+			t.paceMs = paceMs[sk];
+			t.paceXph = paceMs[sk] > 0 ? paceXp[sk] / (paceMs[sk] / 3_600_000.0) : 0;
+		}
+		SwingUtilities.invokeLater(() -> panel.showTracker(t));
+	}
+
+	/** Panel button: save your measured pace on the current step's method, then re-plan. */
+	void usePace(Tracker t)
+	{
+		if (t == null || t.step == null || t.expectedXph <= 0 || t.paceXph <= 0)
+		{
+			return;
+		}
+		Map<String, Double> paces = prefs.paces();
+		double old = paces.getOrDefault(t.step.id, 1.0);
+		double mult = Math.max(0.2, Math.min(3.0, old * t.paceXph / t.expectedXph));
+		paces.put(t.step.id, Math.round(mult * 1000) / 1000.0);
+		prefs.paces(paces);
+		replan();
+	}
+
+	/** Panel button: forget the pace measured so far this session. */
+	void resetPace()
+	{
+		clientThread.invokeLater(() ->
+		{
+			java.util.Arrays.fill(paceXp, 0);
+			java.util.Arrays.fill(paceMs, 0);
+			java.util.Arrays.fill(lastDrop, 0);
+			pushTracker();
+		});
+	}
 }

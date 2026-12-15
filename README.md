@@ -7,12 +7,16 @@ What it reads by itself:
 - Finished quests (including the Sailing quests) and diaries (Varrock medium, Karamja medium, all elites)
 - Gear and unlocks you own (dragon harpoon, whip, graceful, Bowfa, boss drops and so on), from your bank, inventory and worn items. **Open your bank once** after installing so it can see your gear. The bank is remembered per account.
 
+At the top of the panel, **Now** shows the step you are on with a progress bar and the XP left. After 10 minutes of training it shows your own pace (XP per hour, breaks of 90 seconds or more not counted). **Use my pace** makes the planner use your pace for that method from then on. When a level-up finishes a step, RuneLite notifies you of the next one.
+
 The side panel has five tabs:
-- **Plan**: total hours, a breakdown, then the route step by step (hover a step for notes, AFK rating, gp/hr and the wiki source). The orange bar marks your next step. It re-plans by itself when you level up.
+- **Plan**: total hours, a breakdown, then the route step by step (hover a step for notes, AFK rating, gp/hr and the wiki source). Each step has **Skip method** or **I've done this**. **Copy plan as text** puts the route on your clipboard. It re-plans by itself when you level up.
 - **Gear**: every gear piece ranked by hours saved minus hours to get. **Check** re-plans with and without it for an exact answer.
 - **Wish**: things the plan must include (any quest, gear piece or boss unique).
 - **Done**: what was found on your account, plus anything you tick by hand (saved per account).
-- **Options**: mode, goal, tick manipulation, Wilderness, gp/hr, turning methods off, and adding your own methods.
+- **Options**: mode, goal (including **My own levels**, a target per skill), tick manipulation, Wilderness, gp/hr, counting the supplies and coins you already have, your saved paces, turning methods off, and adding your own methods.
+
+Supplies you already have (logs, raw fish, gems, dragon bones, runes, feathers, blessed bone shards) are used before the plan gathers or buys more, and in Normal mode your coins pay for costs first.
 
 ## Run it on Windows (easiest way, no IntelliJ needed)
 

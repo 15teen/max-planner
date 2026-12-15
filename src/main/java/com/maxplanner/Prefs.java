@@ -5,10 +5,13 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.maxplanner.engine.Model;
+import com.maxplanner.engine.Xp;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 import net.runelite.client.config.ConfigManager;
@@ -92,6 +95,7 @@ class Prefs
 		s.allowTick = Boolean.parseBoolean(get("allowTick", "false"));
 		s.allowWildy = Boolean.parseBoolean(get("allowWildy", "false"));
 		s.autoQuests = Boolean.parseBoolean(get("autoQuests", "true"));
+		s.methodMult = paces();
 		return s;
 	}
 
@@ -183,22 +187,105 @@ class Prefs
 		setAcc("manualDone", join(v));
 	}
 
-	/** Lower-case item names last seen in the bank, for the logged-in account. */
-	Set<String> bankNames()
+	/** Lower-case item name -> quantity last seen in the bank, for the logged-in account. */
+	Map<String, Long> bankItems()
 	{
-		Set<String> s = new LinkedHashSet<>();
+		Map<String, Long> m = new LinkedHashMap<>();
 		for (String x : getAcc("bankNames").split("\n"))
 		{
-			if (!x.isEmpty())
+			if (x.isEmpty())
 			{
-				s.add(x);
+				continue;
 			}
+			int tab = x.lastIndexOf('\t');
+			long q = 1;
+			if (tab > 0)
+			{
+				try
+				{
+					q = Long.parseLong(x.substring(tab + 1));
+				}
+				catch (NumberFormatException e)
+				{
+					q = 1;
+				}
+				x = x.substring(0, tab);
+			}
+			m.merge(x, q, Long::sum);
 		}
-		return s;
+		return m;
 	}
 
-	void bankNames(Set<String> v)
+	void bankItems(Map<String, Long> v)
 	{
-		setAcc("bankNames", String.join("\n", v));
+		StringBuilder b = new StringBuilder();
+		v.forEach((k, q) -> b.append(k).append('\t').append(q).append('\n'));
+		setAcc("bankNames", b.toString());
+	}
+
+	/** Use logs, fish, runes, bones and coins you already have. */
+	boolean countBank()
+	{
+		return Boolean.parseBoolean(get("countBank", "true"));
+	}
+
+	void countBank(boolean v)
+	{
+		set("countBank", String.valueOf(v));
+	}
+
+	/** Your own level target per skill (Xp.SKILLS order), for the "custom" goal. */
+	int[] customTargets()
+	{
+		int[] t = new int[Xp.N];
+		Arrays.fill(t, 99);
+		String[] parts = get("customTargets", "").split(",");
+		for (int i = 0; i < Math.min(parts.length, Xp.N); i++)
+		{
+			try
+			{
+				t[i] = Math.max(1, Math.min(99, Integer.parseInt(parts[i].trim())));
+			}
+			catch (NumberFormatException e)
+			{
+				// keep 99
+			}
+		}
+		return t;
+	}
+
+	void customTargets(int[] t)
+	{
+		set("customTargets", Arrays.stream(t).mapToObj(String::valueOf).collect(Collectors.joining(",")));
+	}
+
+	/** Your own pace per method id (1 = the planner's rate). */
+	Map<String, Double> paces()
+	{
+		Map<String, Double> m = new LinkedHashMap<>();
+		try
+		{
+			JsonObject o = gson.fromJson(get("paces", "{}"), JsonObject.class);
+			for (Map.Entry<String, JsonElement> e : o.entrySet())
+			{
+				double v = e.getValue().getAsDouble();
+				if (v > 0)
+				{
+					m.put(e.getKey(), v);
+				}
+			}
+		}
+		catch (RuntimeException e)
+		{
+			// bad saved value: start empty
+		}
+		return m;
+	}
+
+	void paces(Map<String, Double> m)
+	{
+		JsonObject o = new JsonObject();
+		m.forEach(o::addProperty);
+		set("paces", gson.toJson(o));
 	}
 }

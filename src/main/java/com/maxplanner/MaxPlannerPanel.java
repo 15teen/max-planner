@@ -65,6 +65,8 @@ class MaxPlannerPanel extends PluginPanel
 	private final JPanel doneBox = column();
 	private final JPanel optionsBox = column();
 	private final JLabel compareLabel = new JLabel();
+	private final JPanel trackerBox = column();
+	private Planner.Options lastOptions;
 
 	private AccountReader.Snapshot snapshot;
 	private Model.Plan plan;
@@ -98,6 +100,9 @@ class MaxPlannerPanel extends PluginPanel
 		refresh.addActionListener(e -> plugin.refresh());
 		head.add(Box.createVerticalStrut(4));
 		head.add(refresh);
+		trackerBox.setAlignmentX(Component.LEFT_ALIGNMENT);
+		head.add(Box.createVerticalStrut(4));
+		head.add(trackerBox);
 		add(head, BorderLayout.NORTH);
 
 		JTabbedPane tabs = new JTabbedPane();
@@ -268,7 +273,7 @@ class MaxPlannerPanel extends PluginPanel
 	void setAccount(AccountReader.Snapshot s, boolean noItemsSeen)
 	{
 		snapshot = s;
-		account.setText(s.typeName() + " · total level " + s.totalLevel);
+		account.setText(s.typeName() + " · total " + s.totalLevel + " · " + s.questPoints + " QP");
 		if (noItemsSeen)
 		{
 			status.setText("Open your bank once so gear counts.");
@@ -318,10 +323,141 @@ class MaxPlannerPanel extends PluginPanel
 		revalidate();
 	}
 
+	/** Short title of a step, e.g. "Fishing 45 → 50" or "Quest: Waterfall Quest". */
+	static String stepTitle(Model.Step s)
+	{
+		if ("train".equals(s.kind))
+		{
+			Integer from = s.from.get(s.skill), to = s.to.get(s.skill);
+			return s.skill + (from != null && to != null ? " " + from + " → " + to : "");
+		}
+		String kind = "quest".equals(s.kind) ? "Quest" : "gear".equals(s.kind) ? "Get" : "Unlock";
+		return kind + ": " + s.name;
+	}
+
+	// ------------------------------------------------------------ current step tracker
+
+	void showTracker(MaxPlannerPlugin.Tracker t)
+	{
+		trackerBox.removeAll();
+		if (t == null || t.step == null || snapshot == null)
+		{
+			trackerBox.revalidate();
+			return;
+		}
+		JPanel c = card();
+		c.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0, 3, 0, 0, ColorScheme.BRAND_ORANGE),
+			BorderFactory.createEmptyBorder(5, 5, 5, 6)));
+		c.add(text("<font color='#ff981f'>Now</font> <b>" + esc(stepTitle(t.step)) + "</b>"
+			+ ("train".equals(t.step.kind) ? "<br>" + esc(t.step.name) : ""), Color.WHITE));
+		if ("train".equals(t.step.kind) && t.xpTo > t.xpFrom)
+		{
+			double frac = Math.max(0, Math.min(1, (t.xpNow - t.xpFrom) / (t.xpTo - t.xpFrom)));
+			javax.swing.JProgressBar bar = new javax.swing.JProgressBar(0, 1000);
+			bar.setValue((int) (frac * 1000));
+			bar.setStringPainted(true);
+			bar.setString(Math.round(frac * 100) + "%");
+			bar.setForeground(ColorScheme.BRAND_ORANGE);
+			bar.setBackground(ColorScheme.DARK_GRAY_COLOR);
+			bar.setAlignmentX(Component.LEFT_ALIGNMENT);
+			bar.setMaximumSize(new Dimension(Integer.MAX_VALUE, 14));
+			c.add(Box.createVerticalStrut(3));
+			c.add(bar);
+			double left = Math.max(0, t.xpTo - t.xpNow);
+			StringBuilder b = new StringBuilder(n(left) + " XP left");
+			if (t.expectedXph > 0)
+			{
+				b.append(" · about ").append(h(left / t.expectedXph)).append(" at the planned ").append(k(t.expectedXph)).append("/hr");
+			}
+			if (t.paceMs >= MaxPlannerPlugin.MIN_PACE_MS && t.paceXph > 0)
+			{
+				b.append("<br>Your pace: <b>").append(k(t.paceXph)).append(" XP/hr</b> over ").append(t.paceMs / 60000).append(" min");
+				if (t.expectedXph > 0)
+				{
+					int pct = (int) Math.round(100 * t.paceXph / t.expectedXph);
+					b.append(" (").append(pct).append("% of plan)");
+				}
+			}
+			else
+			{
+				b.append("<br>Measuring your pace: ").append(t.paceMs / 60000).append(" of ").append(MaxPlannerPlugin.MIN_PACE_MS / 60000).append(" min trained");
+			}
+			c.add(text(b.toString(), MUTED));
+			if (t.paceMs >= MaxPlannerPlugin.MIN_PACE_MS && t.expectedXph > 0 && t.paceXph > 0)
+			{
+				JPanel btns = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 2));
+				btns.setBackground(ColorScheme.DARKER_GRAY_COLOR);
+				btns.setAlignmentX(Component.LEFT_ALIGNMENT);
+				JButton use = new JButton("Use my pace");
+				use.setToolTipText("<html><div style='width:240px'>Plan " + esc(t.step.name) + " at your measured pace from now on. "
+					+ "Only press this if that is the method you have been doing. Reset it under Options.</div></html>");
+				use.addActionListener(e -> plugin.usePace(t));
+				JButton reset = new JButton("Reset");
+				reset.setToolTipText("Start measuring your pace again");
+				reset.addActionListener(e -> plugin.resetPace());
+				btns.add(use);
+				btns.add(Box.createHorizontalStrut(4));
+				btns.add(reset);
+				c.add(btns);
+			}
+		}
+		else if (!"train".equals(t.step.kind))
+		{
+			JButton done = new JButton("I've done this");
+			done.addActionListener(e -> markDone(t.step.id));
+			c.add(done);
+		}
+		trackerBox.add(c);
+		trackerBox.revalidate();
+		trackerBox.repaint();
+	}
+
+	private static String k(double v)
+	{
+		return v >= 10_000 ? Math.round(v / 1000) + "k" : n(v);
+	}
+
+	private void markDone(String id)
+	{
+		Set<String> m = prefs.manualDone();
+		m.add(id);
+		prefs.manualDone(m);
+		plugin.replan();
+	}
+
+	private void skipMethod(String id)
+	{
+		Set<String> d = prefs.disabled();
+		d.add(id);
+		prefs.disabled(d);
+		fillMethods();
+		plugin.replan();
+	}
+
+	/** The whole route as plain text, for notes or sharing. */
+	private String planText()
+	{
+		StringBuilder b = new StringBuilder();
+		b.append("Max Planner: ").append(String.join(" + ", goalNames())).append(", ")
+			.append("iron".equals(plan.mode) ? "Ironman" : "Normal").append(" mode, ").append(h(plan.totalHours)).append(" to go\n\n");
+		int i = 0;
+		for (Model.Step s : plan.steps)
+		{
+			b.append(++i).append(". ").append(stepTitle(s));
+			if ("train".equals(s.kind))
+			{
+				b.append(" - ").append(s.name);
+			}
+			b.append(" (").append(h(s.hours)).append(")\n");
+		}
+		return b.toString();
+	}
+
 	// ------------------------------------------------------------ Plan tab
 
 	private void buildPlan(Planner.Options o)
 	{
+		lastOptions = o;
 		planBox.removeAll();
 		JPanel sum = card();
 		String goal = String.join(" + ", goalNames());
@@ -329,6 +465,21 @@ class MaxPlannerPanel extends PluginPanel
 		sum.add(text("<font size='5'>" + h(plan.totalHours) + "</font> to go", Color.WHITE));
 		sum.add(text("Training " + h(plan.training) + " · Quests " + h(plan.quests) + " · Unlocks " + h(plan.unlocks)
 			+ " · Gear " + h(plan.gear) + " · " + ("iron".equals(o.mode) ? "Gathering supplies " : "Gold ") + h(plan.gold), MUTED));
+		if (o.startGp > 0 || !o.startStock.isEmpty())
+		{
+			List<String> have = new ArrayList<>();
+			if (o.startGp > 0)
+			{
+				have.add(gp(o.startGp) + " coins");
+			}
+			o.startStock.forEach((id, q) -> have.add(n(q) + " " + itemName(id)));
+			sum.add(text("Counting what you have: " + esc(String.join(", ", have)), MUTED));
+		}
+		JButton copy = new JButton("Copy plan as text");
+		copy.addActionListener(e -> java.awt.Toolkit.getDefaultToolkit().getSystemClipboard()
+			.setContents(new java.awt.datatransfer.StringSelection(planText()), null));
+		sum.add(Box.createVerticalStrut(3));
+		sum.add(copy);
 		planBox.add(sum);
 		if (!plan.stuck.isEmpty())
 		{
@@ -385,17 +536,7 @@ class MaxPlannerPanel extends PluginPanel
 			c.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0, 3, 0, 0, ColorScheme.BRAND_ORANGE),
 				BorderFactory.createEmptyBorder(5, 5, 5, 6)));
 		}
-		String title;
-		if ("train".equals(s.kind))
-		{
-			Integer from = s.from.get(s.skill), to = s.to.get(s.skill);
-			title = esc(s.skill) + (from != null && to != null ? " " + from + " → " + to : "");
-		}
-		else
-		{
-			String kind = "quest".equals(s.kind) ? "Quest" : "gear".equals(s.kind) ? "Get" : "Unlock";
-			title = kind + ": " + esc(s.name);
-		}
+		String title = esc(stepTitle(s));
 		c.add(text((next ? "<font color='#ff981f'>Next</font> " : i + ". ") + "<b>" + title + "</b>", Color.WHITE));
 		if ("train".equals(s.kind))
 		{
@@ -432,6 +573,21 @@ class MaxPlannerPanel extends PluginPanel
 			line.append("<br>Uses ").append(esc(String.join(", ", m)));
 		}
 		c.add(text(line.toString(), MUTED));
+		JButton act = "train".equals(s.kind) ? new JButton("Skip method") : new JButton("I've done this");
+		act.setFont(FontManager.getRunescapeSmallFont());
+		act.setToolTipText("train".equals(s.kind) ? "Never plan " + s.name + " (turn it back on under Options > Methods)" : "Mark as done and re-plan");
+		act.addActionListener(e ->
+		{
+			if ("train".equals(s.kind))
+			{
+				skipMethod(s.id);
+			}
+			else
+			{
+				markDone(s.id);
+			}
+		});
+		c.add(act);
 		StringBuilder tip = new StringBuilder("<html><div style='width:260px'>");
 		if (s.note != null)
 		{
@@ -476,6 +632,11 @@ class MaxPlannerPanel extends PluginPanel
 		List<String> out = new ArrayList<>();
 		for (String g : prefs.goals())
 		{
+			if ("custom".equals(g))
+			{
+				out.add("My own levels");
+				continue;
+			}
 			Model.Goal goal = data.goals.get(g);
 			if (goal != null)
 			{
@@ -756,22 +917,10 @@ class MaxPlannerPanel extends PluginPanel
 		optionsBox.add(heading("Your goal"));
 		for (Model.Goal g : data.goals.values())
 		{
-			optionsBox.add(check(g.name, prefs.goals().contains(g.id), true, on ->
-			{
-				List<String> goals = new ArrayList<>(prefs.goals());
-				goals.remove(g.id);
-				if (on)
-				{
-					goals.add(g.id);
-				}
-				if (goals.isEmpty())
-				{
-					goals.add("max");
-				}
-				prefs.goals(goals);
-				plugin.replan();
-			}));
+			optionsBox.add(check(g.name, prefs.goals().contains(g.id), true, on -> setGoal(g.id, on)));
 		}
+
+		optionsBox.add(check("My own levels (set below)", prefs.goals().contains("custom"), true, on -> setGoal("custom", on)));
 
 		optionsBox.add(heading("Settings"));
 		Model.Settings s = prefs.settings();
@@ -779,8 +928,49 @@ class MaxPlannerPanel extends PluginPanel
 		optionsBox.add(check("Allow Wilderness methods (PK risk)", s.allowWildy, true, on -> saveSetting(x -> x.allowWildy = on)));
 		optionsBox.add(check("Let the planner pick quests and unlocks", s.autoQuests, true, on -> saveSetting(x -> x.autoQuests = on)));
 		optionsBox.add(check("Re-plan when I level up", prefs.replanOnLevelUp(), true, prefs::replanOnLevelUp));
+		optionsBox.add(check("Count logs, fish, runes, bones and coins I already have", prefs.countBank(), true, on ->
+		{
+			prefs.countBank(on);
+			plugin.replan();
+		}));
 		optionsBox.add(numberField("Normal: gp/hr you can earn", s.gpRate, v -> saveSetting(x -> x.gpRate = v)));
 		optionsBox.add(numberField("Ironman: supplies gathered per hour (gp value)", s.ironGpRate, v -> saveSetting(x -> x.ironGpRate = v)));
+
+		optionsBox.add(heading("My own levels"));
+		optionsBox.add(text("Your target per skill, used when \"My own levels\" is ticked above. Press Enter in a box to save.", MUTED));
+		optionsBox.add(customTargetsGrid());
+
+		Map<String, Double> paces = prefs.paces();
+		if (!paces.isEmpty())
+		{
+			optionsBox.add(heading("Your pace"));
+			optionsBox.add(text("Methods planned at your own measured pace instead of the planner's rate.", MUTED));
+			for (Map.Entry<String, Double> e : paces.entrySet())
+			{
+				String nm = e.getKey();
+				for (JsonObject jm : data.methods)
+				{
+					if (e.getKey().equals(PlannerData.str(jm, "id")))
+					{
+						nm = PlannerData.str(jm, "skill") + ": " + PlannerData.str(jm, "name");
+					}
+				}
+				JPanel row = card();
+				row.add(text(esc(nm) + " · " + Math.round(e.getValue() * 100) + "% of the planner's rate", Color.WHITE));
+				JButton del = new JButton("Reset");
+				del.addActionListener(ev ->
+				{
+					Map<String, Double> pz = prefs.paces();
+					pz.remove(e.getKey());
+					prefs.paces(pz);
+					buildOptions();
+					plugin.replan();
+				});
+				row.add(del);
+				optionsBox.add(row);
+				gap(optionsBox);
+			}
+		}
 
 		optionsBox.add(heading("Methods"));
 		optionsBox.add(text("Untick a method to keep it out of your plan.", MUTED));
@@ -833,6 +1023,62 @@ class MaxPlannerPanel extends PluginPanel
 	}
 
 	private final JPanel methodsList = column();
+
+	private void setGoal(String id, boolean on)
+	{
+		List<String> goals = new ArrayList<>(prefs.goals());
+		goals.remove(id);
+		if (on)
+		{
+			goals.add(id);
+		}
+		if (goals.isEmpty())
+		{
+			goals.add("max");
+		}
+		prefs.goals(goals);
+		plugin.replan();
+	}
+
+	private JPanel customTargetsGrid()
+	{
+		JPanel grid = new JPanel(new GridLayout(0, 4, 3, 2));
+		grid.setBackground(ColorScheme.DARK_GRAY_COLOR);
+		grid.setAlignmentX(Component.LEFT_ALIGNMENT);
+		int[] t = prefs.customTargets();
+		for (int i = 0; i < Xp.N; i++)
+		{
+			int idx = i;
+			JLabel l = new JLabel(Xp.SKILLS[i].length() > 6 ? Xp.SKILLS[i].substring(0, 5) + "." : Xp.SKILLS[i]);
+			l.setToolTipText(Xp.SKILLS[i]);
+			l.setForeground(MUTED);
+			l.setFont(FontManager.getRunescapeSmallFont());
+			JTextField f = new JTextField(String.valueOf(t[i]));
+			f.setToolTipText(Xp.SKILLS[i] + " target (1-99), Enter to save");
+			f.addActionListener(e ->
+			{
+				int[] cur = prefs.customTargets();
+				try
+				{
+					cur[idx] = Math.max(1, Math.min(99, Integer.parseInt(f.getText().trim())));
+				}
+				catch (NumberFormatException ex)
+				{
+					f.setText(String.valueOf(cur[idx]));
+					return;
+				}
+				f.setText(String.valueOf(cur[idx]));
+				prefs.customTargets(cur);
+				if (prefs.goals().contains("custom"))
+				{
+					plugin.replan();
+				}
+			});
+			grid.add(l);
+			grid.add(f);
+		}
+		return grid;
+	}
 
 	private void fillMethods()
 	{

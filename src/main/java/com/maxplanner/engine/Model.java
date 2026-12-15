@@ -111,6 +111,11 @@ public final class Model
 		public boolean allowTick = false;
 		public boolean allowWildy = false;
 		public boolean autoQuests = true;
+		/**
+		 * Plugin only: the player's own pace per method id (1 = the data's rate). Scales every
+		 * per-hour figure of that method (XP, items, gp). Empty = same plans as the website.
+		 */
+		public Map<String, Double> methodMult = new LinkedHashMap<>();
 	}
 
 	/** One line of the finished plan. */

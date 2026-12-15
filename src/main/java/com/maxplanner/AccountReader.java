@@ -16,6 +16,7 @@ import net.runelite.api.Client;
 import net.runelite.api.Quest;
 import net.runelite.api.QuestState;
 import net.runelite.api.Skill;
+import net.runelite.api.gameval.VarPlayerID;
 import net.runelite.api.gameval.VarbitID;
 
 /**
@@ -48,6 +49,54 @@ final class AccountReader
 		VarbitID.FREMENNIK_DIARY_ELITE_COMPLETE, VarbitID.LUMBRIDGE_DIARY_ELITE_COMPLETE,
 		VarbitID.KARAMJA_DIARY_ELITE_COMPLETE, VarbitID.KOUREND_DIARY_ELITE_COMPLETE,
 	};
+
+	/** Planner resource item id -> exact item names (lower case) that count as it. */
+	static final Map<String, String[]> RESOURCES = new LinkedHashMap<>();
+
+	static
+	{
+		RESOURCES.put("raw_trout_salmon", new String[]{"raw trout", "raw salmon"});
+		RESOURCES.put("raw_karambwan", new String[]{"raw karambwan"});
+		RESOURCES.put("teak_logs", new String[]{"teak logs"});
+		RESOURCES.put("uncut_gems", new String[]{"uncut sapphire", "uncut emerald", "uncut ruby", "uncut diamond"});
+		RESOURCES.put("dragon_bones", new String[]{"dragon bones"});
+		RESOURCES.put("lava_runes", new String[]{"lava rune"});
+		RESOURCES.put("elemental_runes", new String[]{"air rune", "water rune", "earth rune", "fire rune"});
+		RESOURCES.put("cosmic_runes", new String[]{"cosmic rune"});
+		RESOURCES.put("nature_runes", new String[]{"nature rune"});
+		RESOURCES.put("chaos_runes", new String[]{"chaos rune"});
+		RESOURCES.put("death_runes", new String[]{"death rune"});
+		RESOURCES.put("blood_runes", new String[]{"blood rune"});
+		RESOURCES.put("vale_logs", new String[]{"oak logs", "willow logs", "maple logs", "yew logs", "magic logs", "redwood logs"});
+		RESOURCES.put("feathers", new String[]{"feather"});
+		RESOURCES.put("blessed_bone_shards", new String[]{"blessed bone shards"});
+		RESOURCES.put("bale_of_flax", new String[]{"bale of flax"});
+	}
+
+	/** Planner resources owned, from lower-case item name -> quantity. */
+	static Map<String, Double> resources(Map<String, Long> qty)
+	{
+		Map<String, Double> out = new LinkedHashMap<>();
+		for (Map.Entry<String, String[]> e : RESOURCES.entrySet())
+		{
+			long n = 0;
+			for (String name : e.getValue())
+			{
+				n += qty.getOrDefault(name, 0L);
+			}
+			if (n > 0)
+			{
+				out.put(e.getKey(), (double) n);
+			}
+		}
+		return out;
+	}
+
+	/** Coins owned (platinum tokens are 1,000 coins each). */
+	static long coins(Map<String, Long> qty)
+	{
+		return qty.getOrDefault("coins", 0L) + 1000L * qty.getOrDefault("platinum token", 0L);
+	}
 
 	static
 	{
@@ -180,6 +229,7 @@ final class AccountReader
 	{
 		double[] xp = new double[Xp.N];
 		int totalLevel;
+		int questPoints;
 		/** 0 normal, 1 ironman, 2 ultimate, 3 hardcore, 4+ group ironman variants */
 		int accountType;
 		final Set<String> autoDone = new LinkedHashSet<>();
@@ -214,6 +264,7 @@ final class AccountReader
 			s.totalLevel += client.getRealSkillLevel(sk);
 		}
 		s.accountType = client.getVarbitValue(VarbitID.IRONMAN);
+		s.questPoints = client.getVarpValue(VarPlayerID.QP);
 
 		for (Map.Entry<String, Quest[]> e : QUESTS.entrySet())
 		{

@@ -89,6 +89,22 @@ public final class Curve
 		return m;
 	}
 
+	/** Same curve with every value multiplied by k. */
+	public Curve scale(double k)
+	{
+		if (p == null)
+		{
+			return new Curve(c * k, null);
+		}
+		double[][] q = new double[p.length][2];
+		for (int i = 0; i < p.length; i++)
+		{
+			q[i][0] = p[i][0];
+			q[i][1] = p[i][1] * k;
+		}
+		return new Curve(0, q);
+	}
+
 	/** Same curve with every value capped at 0 (costs only). */
 	public Curve capAtZero()
 	{

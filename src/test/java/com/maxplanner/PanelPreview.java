@@ -51,6 +51,12 @@ public class PanelPreview
 		void customMethods(List<JsonObject> v) { custom = v; }
 		Set<String> manualDone() { return new LinkedHashSet<>(done); }
 		void manualDone(Set<String> v) { done = v; }
+		boolean countBank() { return true; }
+		void countBank(boolean v) { }
+		int[] customTargets() { int[] t = new int[Xp.N]; Arrays.fill(t, 70); return t; }
+		void customTargets(int[] t) { }
+		java.util.Map<String, Double> paces() { java.util.Map<String, Double> m = new java.util.LinkedHashMap<>(); m.put("fi_barb", 0.85); return m; }
+		void paces(java.util.Map<String, Double> m) { }
 	}
 
 	public static void main(String[] args) throws Exception
@@ -73,6 +79,9 @@ public class PanelPreview
 		o.xp = snap.xp;
 		o.doneIds = new ArrayList<>(snap.autoDone);
 		o.forceIds = new ArrayList<>(prefs.wish);
+		o.startGp = 0;
+		o.startStock.put("dragon_bones", 1200.0);
+		o.startStock.put("nature_runes", 3000.0);
 		Model.Plan plan = Planner.planRoute(o);
 		List<Model.GearRank> gear = Planner.rankGear(data, o.mode, o.settings, null, plan.steps, o.doneIds, plan.gearIds);
 		SwingUtilities.invokeAndWait(() ->
@@ -80,6 +89,23 @@ public class PanelPreview
 			MaxPlannerPanel p = new MaxPlannerPanel(null, data, prefs);
 			p.setAccount(snap, false);
 			p.showPlan(plan, gear, o, 1234);
+			MaxPlannerPlugin.Tracker tr = new MaxPlannerPlugin.Tracker();
+			for (Model.Step st : plan.steps)
+			{
+				if ("train".equals(st.kind))
+				{
+					tr.step = st;
+					break;
+				}
+			}
+			Integer f = tr.step.from.get(tr.step.skill), to = tr.step.to.get(tr.step.skill);
+			tr.xpFrom = Xp.xpForLevel(f);
+			tr.xpTo = Xp.xpForLevel(to);
+			tr.xpNow = tr.xpFrom + (tr.xpTo - tr.xpFrom) * 0.63;
+			tr.expectedXph = 60000;
+			tr.paceXph = 51000;
+			tr.paceMs = 22 * 60_000;
+			p.showTracker(tr);
 			JTabbedPane tabs = find(p, JTabbedPane.class);
 			for (int t = 0; t < tabs.getTabCount(); t++)
 			{
