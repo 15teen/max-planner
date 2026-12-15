@@ -6174,16 +6174,18 @@
     "Firemaking": 60
    },
    "reqQuests": [
-    "monkey_madness_1"
+    "monkey_madness_1",
+    "troll_stronghold",
+    "mm2_prereqs"
    ],
    "conf": "wiki",
    "src": "https://oldschool.runescape.wiki/w/Monkey_Madness_II",
-   "note": "Unlocks Maniacal monkeys. Also two 50,000 XP combat rewards of your choice (not counted). Prereqs partial."
+   "note": "Unlocks Maniacal monkeys. Also two 50,000 XP combat rewards of your choice (not counted)."
   },
   {
    "id": "lunar_diplomacy",
    "name": "Lunar Diplomacy",
-   "hours": 3,
+   "hours": 2.5,
    "xp": {
     "Magic": 5000,
     "Runecraft": 5000
@@ -6197,8 +6199,17 @@
     "Mining": 60,
     "Woodcutting": 55
    },
-   "conf": "est",
-   "note": "Lunar spellbook. Prereq quests omitted."
+   "reqQuests": [
+    "fremennik_trials",
+    "lost_city",
+    "rune_mysteries",
+    "shilo_village",
+    "jungle_potion",
+    "druidic_ritual"
+   ],
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/Lunar_Diplomacy",
+   "note": "Lunar spellbook. Official length: Long (hours estimated)."
   },
   {
    "id": "dream_mentor",
@@ -6221,15 +6232,14 @@
    "name": "Dragon Slayer II",
    "hours": 6,
    "xp": {
-    "Magic": 20000,
-    "Smithing": 20000,
-    "Mining": 20000,
-    "Crafting": 20000,
-    "Agility": 20000,
-    "Thieving": 20000,
-    "Construction": 20000,
-    "Hitpoints": 20000,
-    "Firemaking": 20000
+    "Smithing": 80000,
+    "Mining": 60000,
+    "Agility": 50000,
+    "Thieving": 50000,
+    "Magic": 25000,
+    "Ranged": 25000,
+    "Defence": 25000,
+    "Hitpoints": 25000
    },
    "reqSkills": {
     "Magic": 75,
@@ -6238,15 +6248,23 @@
     "Crafting": 62,
     "Agility": 60,
     "Thieving": 60,
-    "Construction": 60,
-    "Hitpoints": 50,
-    "Firemaking": 50
+    "Construction": 50,
+    "Hitpoints": 50
    },
    "reqQuests": [
-    "dragon_slayer_1"
+    "dragon_slayer_1",
+    "dream_mentor",
+    "bone_voyage",
+    "family_crest",
+    "underground_pass",
+    "ds2_prereqs"
    ],
-   "conf": "est",
-   "note": "XP from memory, verify."
+   "reqUnlocks": [
+    "museum_kudos"
+   ],
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/Dragon_Slayer_II",
+   "note": "Needs 200 quest points. XP from the wiki quick guide; Ellen's 4 x 25,000 combat XP planned as Magic, Ranged, Defence, Hitpoints."
   },
   {
    "id": "children_of_the_sun",
@@ -6503,9 +6521,17 @@
     "Smithing": 70,
     "Woodcutting": 70
    },
+   "reqQuests": [
+    "sote_prereqs",
+    "underground_pass",
+    "waterfall",
+    "priest_in_peril",
+    "restless_ghost",
+    "druidic_ritual"
+   ],
    "conf": "wiki",
-   "note": "Herblore 40k confirmed. Others from memory. Prereq quests omitted.",
-   "src": "https://oldschool.runescape.wiki/w/Herblore_training"
+   "src": "https://oldschool.runescape.wiki/w/Song_of_the_Elves",
+   "note": "XP from the wiki quick guide. Official length: Very Long (hours estimated)."
   },
   {
    "id": "while_guthix_sleeps",
@@ -6519,8 +6545,11 @@
     "Hunter": 62,
     "Thieving": 60
    },
+   "reqUnlocks": [
+    "qp_bulk"
+   ],
    "conf": "wiki",
-   "note": "Also needs 180 QP and other skills (not modelled).",
+   "note": "Needs 180 QP (the quest-point bundle). Other skill requirements not modelled.",
    "src": "https://oldschool.runescape.wiki/w/Herblore_training"
   },
   {
@@ -6674,11 +6703,202 @@
    "src": "https://oldschool.runescape.wiki/w/Sailing_training"
   },
   {
+   "id": "death_plateau",
+   "name": "Death Plateau",
+   "hours": 0.6,
+   "xp": {},
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Death_Plateau"
+  },
+  {
+   "id": "troll_stronghold",
+   "name": "Troll Stronghold",
+   "hours": 0.8,
+   "xp": {},
+   "reqSkills": {
+    "Agility": 15
+   },
+   "reqQuests": [
+    "death_plateau"
+   ],
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Troll_Stronghold"
+  },
+  {
+   "id": "plague_city",
+   "name": "Plague City",
+   "hours": 0.4,
+   "xp": {},
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Plague_City"
+  },
+  {
+   "id": "biohazard",
+   "name": "Biohazard",
+   "hours": 0.6,
+   "xp": {},
+   "reqQuests": [
+    "plague_city"
+   ],
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Biohazard"
+  },
+  {
+   "id": "underground_pass",
+   "name": "Underground Pass",
+   "hours": 2,
+   "xp": {},
+   "reqSkills": {
+    "Ranged": 25
+   },
+   "reqQuests": [
+    "biohazard"
+   ],
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Underground_Pass"
+  },
+  {
+   "id": "fremennik_trials",
+   "name": "The Fremennik Trials",
+   "hours": 1.5,
+   "xp": {},
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/The_Fremennik_Trials"
+  },
+  {
+   "id": "lost_city",
+   "name": "Lost City",
+   "hours": 0.6,
+   "xp": {},
+   "reqSkills": {
+    "Woodcutting": 36,
+    "Crafting": 31
+   },
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Lost_City"
+  },
+  {
+   "id": "rune_mysteries",
+   "name": "Rune Mysteries",
+   "hours": 0.2,
+   "xp": {},
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Rune_Mysteries"
+  },
+  {
+   "id": "shilo_village",
+   "name": "Shilo Village",
+   "hours": 1,
+   "xp": {},
+   "reqSkills": {
+    "Agility": 32,
+    "Crafting": 20
+   },
+   "reqQuests": [
+    "jungle_potion"
+   ],
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Shilo_Village"
+  },
+  {
+   "id": "mm2_prereqs",
+   "name": "Monkey Madness II prerequisites (bundle)",
+   "hours": 5,
+   "xp": {},
+   "reqSkills": {
+    "Firemaking": 20,
+    "Farming": 30,
+    "Crafting": 36,
+    "Magic": 46,
+    "Woodcutting": 45,
+    "Cooking": 70,
+    "Agility": 48,
+    "Mining": 40,
+    "Herblore": 14,
+    "Thieving": 15
+   },
+   "reqQuests": [
+    "monkey_madness_1",
+    "troll_stronghold"
+   ],
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Monkey_Madness_II",
+   "note": "Enlightened Journey, The Eyes of Glouphrie, Recipe for Disaster (Freeing King Awowogei) and Watchtower. Hours and their skill needs are estimates."
+  },
+  {
+   "id": "sote_prereqs",
+   "name": "Song of the Elves prerequisites (bundle)",
+   "hours": 10,
+   "xp": {},
+   "reqSkills": {
+    "Ranged": 60,
+    "Thieving": 50,
+    "Agility": 60,
+    "Cooking": 30,
+    "Fletching": 10,
+    "Crafting": 10
+   },
+   "reqQuests": [
+    "underground_pass",
+    "waterfall",
+    "priest_in_peril",
+    "restless_ghost",
+    "druidic_ritual"
+   ],
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Song_of_the_Elves",
+   "note": "Big Chompy Bird Hunting, Sheep Herder, Roving Elves, Regicide, Mourning's End I and II, Making History. Hours and their skill needs are estimates."
+  },
+  {
+   "id": "qp_bulk",
+   "name": "Enough quests for 180 quest points (bundle)",
+   "hours": 60,
+   "ironHours": 75,
+   "xp": {},
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Quest_points",
+   "note": "The many smaller quests needed to reach 180 QP. Hours are a rough estimate; their XP is not counted."
+  },
+  {
+   "id": "ds2_prereqs",
+   "name": "Dragon Slayer II prerequisites and 200 QP (bundle)",
+   "hours": 15,
+   "xp": {},
+   "reqSkills": {
+    "Agility": 50,
+    "Crafting": 50,
+    "Herblore": 45,
+    "Magic": 56,
+    "Mining": 52,
+    "Prayer": 42,
+    "Smithing": 50,
+    "Strength": 50,
+    "Thieving": 50,
+    "Woodcutting": 50,
+    "Cooking": 53,
+    "Fishing": 53
+   },
+   "reqQuests": [
+    "lunar_diplomacy",
+    "troll_stronghold",
+    "the_dig_site"
+   ],
+   "reqUnlocks": [
+    "qp_bulk"
+   ],
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Dragon_Slayer_II",
+   "note": "Legends' Quest, Heroes' Quest, Shield of Arrav, A Tail of Two Cats, Ghosts Ahoy, Client of Kourend and others, plus 20 more QP. Hours are a rough estimate."
+  },
+  {
    "id": "all_remaining_quests",
    "name": "All other quests (for the Quest cape)",
-   "hours": 150,
-   "ironHours": 190,
+   "hours": 60,
+   "ironHours": 80,
    "xp": {},
+   "reqUnlocks": [
+    "qp_bulk"
+   ],
    "reqSkills": {
     "Agility": 70,
     "Construction": 70,
@@ -6704,7 +6924,7 @@
    },
    "conf": "est",
    "src": "https://oldschool.runescape.wiki/w/Quest_point_cape",
-   "note": "Every quest not listed on its own here. Hours are a rough estimate; their XP rewards are not counted."
+   "note": "Every quest not listed on its own here and not in the 180 QP bundle (60 h of the old 150 h estimate moved there, and about 30 h into quests now listed one by one). Hours are a rough estimate; their XP rewards are not counted."
   },
   {
    "id": "the_dig_site",
@@ -19022,5 +19242,5 @@
    "Varies by task: some tasks are very AFK, others are not."
   ]
  },
- "exportedAt": "2026-12-15T03:39:31.517Z"
+ "exportedAt": "2026-12-15T03:52:36.885Z"
 }

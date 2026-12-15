@@ -153,6 +153,18 @@ final class AccountReader
 		q("darkness_of_hallowvale", Quest.DARKNESS_OF_HALLOWVALE);
 		q("a_taste_of_hope", Quest.A_TASTE_OF_HOPE);
 		q("a_night_at_the_theatre", Quest.A_NIGHT_AT_THE_THEATRE);
+		q("death_plateau", Quest.DEATH_PLATEAU);
+		q("troll_stronghold", Quest.TROLL_STRONGHOLD);
+		q("plague_city", Quest.PLAGUE_CITY);
+		q("biohazard", Quest.BIOHAZARD);
+		q("underground_pass", Quest.UNDERGROUND_PASS);
+		q("fremennik_trials", Quest.THE_FREMENNIK_TRIALS);
+		q("lost_city", Quest.LOST_CITY);
+		q("rune_mysteries", Quest.RUNE_MYSTERIES);
+		q("shilo_village", Quest.SHILO_VILLAGE);
+		q("mm2_prereqs", Quest.ENLIGHTENED_JOURNEY, Quest.THE_EYES_OF_GLOUPHRIE, Quest.RECIPE_FOR_DISASTER__KING_AWOWOGEI, Quest.WATCHTOWER);
+		q("sote_prereqs", Quest.BIG_CHOMPY_BIRD_HUNTING, Quest.SHEEP_HERDER, Quest.ROVING_ELVES, Quest.REGICIDE,
+			Quest.MOURNINGS_END_PART_I, Quest.MOURNINGS_END_PART_II, Quest.MAKING_HISTORY);
 		q("song_of_the_elves", Quest.SONG_OF_THE_ELVES);
 		q("while_guthix_sleeps", Quest.WHILE_GUTHIX_SLEEPS);
 		q("vale_totems_mq", Quest.VALE_TOTEMS);
@@ -299,6 +311,16 @@ final class AccountReader
 		if (allQuests)
 		{
 			s.autoDone.add("all_remaining_quests");
+		}
+		// quest point bundles
+		if (s.questPoints >= 180)
+		{
+			s.autoDone.add("qp_bulk");
+		}
+		if (s.questPoints >= 200 && Quest.LEGENDS_QUEST.getState(client) == QuestState.FINISHED
+			&& Quest.HEROES_QUEST.getState(client) == QuestState.FINISHED)
+		{
+			s.autoDone.add("ds2_prereqs");
 		}
 		// Bone Voyage needs 100 Kudos; once it is started the Kudos are spent on it anyway
 		if (client.getVarbitValue(VarbitID.VM_KUDOS) >= 100 || s.autoDone.contains("bone_voyage"))
