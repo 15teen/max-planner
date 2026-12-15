@@ -73,6 +73,16 @@ public final class Planner
 		public boolean deepSearch = false;
 		/** Plugin only: items already owned (planner item id -> count), used before gathering more. */
 		public Map<String, Double> startStock = new LinkedHashMap<>();
+		/**
+		 * Plugin only: do a bird house run (4 houses on Fossil Island) about once an hour while
+		 * training anything else, once Bone Voyage is done. Adds Hunter and Crafting XP for about
+		 * 80 seconds per run.
+		 */
+		public boolean birdhouses = false;
+		/** With bird houses: get Fossil Island early and leave Hunter for last (tried both ways). */
+		boolean birdhouseOrder = true;
+		/** Extra starting plans for the hill-climb (ids of actions); the best result wins. */
+		public List<Set<String>> seedPlans = new ArrayList<>();
 		/** Plugin only: coins already owned (Normal mode pays costs from these first). */
 		public double startGp = 0;
 		/** Plugin only: level targets for the "custom" goal, in Xp.SKILLS order (null = none). */
@@ -97,6 +107,9 @@ public final class Planner
 			o.deepSearch = deepSearch;
 			o.startStock = startStock;
 			o.startGp = startGp;
+			o.birdhouses = birdhouses;
+			o.birdhouseOrder = birdhouseOrder;
+			o.seedPlans = new ArrayList<>(seedPlans);
 			o.customTargets = customTargets;
 			o.cancelled = cancelled;
 			return o;
@@ -131,6 +144,9 @@ public final class Planner
 		List<Consumer> consumers;
 		Map<String, Double> startStock = new HashMap<>();
 		double startGp;
+		boolean birdhouses;
+		/** Actions whose skill requirements are trained before anything else (bird house access). */
+		Set<String> early = new HashSet<>();
 
 		boolean iron()
 		{
@@ -1002,7 +1018,8 @@ public final class Planner
 
 	static final class Sim
 	{
-		double time, trainH, actionH, goldH;
+		double time, trainH, actionH, goldH, birdH, birdRuns;
+		double[] birdXp = new double[Xp.N];
 		List<LogEntry> log;
 		double[] xp;
 		Set<String> have;
@@ -1023,7 +1040,8 @@ public final class Planner
 		double[] price = computePrices(ctx, xp);
 		double rate = ctx.rate;
 		double[] bank = {ctx.startGp};
-		double trainH = 0, actionH = 0, goldH = 0;
+		double trainH = 0, actionH = 0, goldH = 0, birdH = 0, birdRuns = 0;
+		double[] birdXp = new double[Xp.N];
 		Map<String, Double> stock = new LinkedHashMap<>(ctx.startStock), made = new LinkedHashMap<>(), soldTotal = new LinkedHashMap<>();
 		Map<String, Double> demand;
 		GearMults gm = gearMults(ctx, have);
@@ -1126,11 +1144,58 @@ public final class Planner
 				}
 			}
 
+			// 2b. bird houses: reach the levels for Bone Voyage and its quests first
+			boolean[] first = null;
+			for (String id : ctx.early)
+			{
+				Action a = plan.contains(id) && !have.contains(id) ? ctx.actionById.get(id) : null;
+				for (int i = 0; a != null && i < a.req.sk.length; i++)
+				{
+					int sk = a.req.sk[i];
+					if (sk >= 0 && lv[sk] < a.req.lvl[i])
+					{
+						if (first == null)
+						{
+							first = new boolean[Xp.N];
+						}
+						first[sk] = true;
+					}
+				}
+			}
+
+			if (!ctx.early.isEmpty() && plan.contains("bone_voyage"))
+			{
+				// and the levels to build and place the first bird house
+				for (String k : new String[]{"Hunter", "Crafting"})
+				{
+					int sk = Xp.idx(k);
+					if (lv[sk] < 5 && ctx.target[sk] >= 5)
+					{
+						if (first == null)
+						{
+							first = new boolean[Xp.N];
+						}
+						first[sk] = true;
+					}
+				}
+			}
+
 			// 3. choose the best available method
 			demand = computeDemand(ctx, xp);
 			Eval best = null;
+			// with bird houses running, leave Hunter training for last: every hour spent on other
+			// skills fills the houses for free (unless a planned action needs a Hunter level now)
+			int hunter = Xp.idx("Hunter");
+			int[] tierNow = birdhouseTier(lv[hunter], lv[Xp.idx("Crafting")]);
+			boolean holdHunter = !ctx.early.isEmpty() && have.contains("bone_voyage") && want[hunter] <= lv[hunter]
+				&& tierNow != null && birdhouseWorthIt(ctx, tierNow, lv[hunter]);
+			for (int pick = first == null ? 1 : 0; pick < 3 && best == null; pick++)
 			for (Method m : ctx.methods)
 			{
+				if (pick == 0 && !first[m.sk] || pick == 1 && holdHunter && m.sk == hunter)
+				{
+					continue;
+				}
 				Eval e = evalMethod(ctx, m, lv, have, price, want, stock, demand, gm);
 				if (e != null && (best == null || e.value > best.value))
 				{
@@ -1239,6 +1304,28 @@ public final class Planner
 					lv[sk] = Xp.levelForXp(xp[sk]);
 				}
 			}
+			// 5. bird house runs in the background while this trains
+			if (ctx.birdhouses && have.contains("bone_voyage"))
+			{
+				int hu = Xp.idx("Hunter"), cr = Xp.idx("Crafting");
+				int[] tier = birdhouseTier(lv[hu], lv[cr]);
+				if (tier != null && lv[hu] < ctx.target[hu] && birdhouseWorthIt(ctx, tier, lv[hu]))
+				{
+					double runs = h * BIRD_RUNS_PER_HOUR;
+					birdRuns += runs;
+					birdH += runs * BIRD_RUN_HOURS;
+					double hx = runs * 4 * tier[2], cx = runs * 4 * tier[3];
+					xp[hu] += hx;
+					birdXp[hu] += hx;
+					lv[hu] = Xp.levelForXp(xp[hu]);
+					if (lv[cr] < ctx.target[cr])
+					{
+						xp[cr] += cx;
+						birdXp[cr] += cx;
+						lv[cr] = Xp.levelForXp(xp[cr]);
+					}
+				}
+			}
 			if (le != null)
 			{
 				le.type = "train";
@@ -1273,7 +1360,10 @@ public final class Planner
 			goldH = Math.max(0, goldH - value / rate);
 		}
 		Sim r = new Sim();
-		r.time = trainH + actionH + goldH;
+		r.time = trainH + actionH + goldH + birdH;
+		r.birdH = birdH;
+		r.birdRuns = birdRuns;
+		r.birdXp = birdXp;
 		r.trainH = trainH;
 		r.actionH = actionH;
 		r.goldH = goldH;
@@ -1286,6 +1376,52 @@ public final class Planner
 		r.made = made;
 		r.sold = soldTotal;
 		return r;
+	}
+
+	/** One run an hour (houses fill in about 50 minutes), about 80 seconds each (wiki). */
+	static final double BIRD_RUNS_PER_HOUR = 1.0;
+	static final double BIRD_RUN_HOURS = 80 / 3600.0;
+	/**
+	 * Bird houses from the wiki (after the 19 August 2026 change): Hunter level to place, Crafting
+	 * level to build, Hunter XP and Crafting XP per house.
+	 */
+	static final int[][] BIRDHOUSES = {
+		{89, 90, 1200, 55}, {74, 75, 969, 50}, {59, 60, 612, 45}, {49, 50, 480, 40}, {44, 45, 369, 35},
+		{34, 35, 280, 30}, {24, 25, 224, 25}, {14, 15, 168, 20}, {5, 5, 112, 15},
+	};
+
+	/**
+	 * Bird house XP comes before your own Hunter training, so it replaces the Hunter levels you are
+	 * on now. Worth it when a run beats the best Hunter method at this level, hour for hour.
+	 */
+	static boolean birdhouseWorthIt(Ctx ctx, int[] tier, int hunterLevel)
+	{
+		double runRate = 4 * tier[2] / BIRD_RUN_HOURS;
+		List<Method> prim = ctx.bySkill[Xp.idx("Hunter")];
+		double best = 0;
+		if (prim != null)
+		{
+			for (Method m : prim)
+			{
+				if (hunterLevel >= m.lo && hunterLevel < m.hi)
+				{
+					best = Math.max(best, m.xph.at(hunterLevel) / multFor(m.gph.at(hunterLevel), m.gpRate));
+				}
+			}
+		}
+		return runRate > best;
+	}
+
+	static int[] birdhouseTier(int hunter, int crafting)
+	{
+		for (int[] t : BIRDHOUSES)
+		{
+			if (hunter >= t[0] && crafting >= t[1])
+			{
+				return t;
+			}
+		}
+		return null;
 	}
 
 	/** Pay gp from the bank; returns the hours needed to earn any deficit. Negative gp = profit. */
@@ -1523,7 +1659,37 @@ public final class Planner
 
 	public static Model.Plan planRoute(Options o)
 	{
+		Model.Plan plainPlan = null;
+		if (o.birdhouses && o.settings.autoQuests)
+		{
+			// bird houses shift what pays off only a little: start the search from the route
+			// without them too, so it is never worse than ignoring them
+			Options plain = o.copy();
+			plain.birdhouses = false;
+			plainPlan = planRouteOnce(plain);
+			o = o.copy();
+			o.seedPlans.add(new LinkedHashSet<>(plainPlan.chosen));
+		}
 		Model.Plan base = planRouteOnce(o);
+		if (o.birdhouses && o.settings.autoQuests)
+		{
+			// the reordering usually pays, but not always: also plan with the runs alone
+			Options loose = o.copy();
+			loose.birdhouseOrder = false;
+			Model.Plan alt = planRouteOnce(loose);
+			if (alt.stuck.size() <= base.stuck.size() && alt.totalHours < base.totalHours)
+			{
+				base = alt;
+				o = loose;
+			}
+			if (plainPlan.stuck.size() <= base.stuck.size() && plainPlan.totalHours < base.totalHours)
+			{
+				// the planner found no way to make the runs pay on this route
+				base = plainPlan;
+				o = o.copy();
+				o.birdhouses = false;
+			}
+		}
 		if (!o.deepSearch || !o.settings.autoQuests)
 		{
 			return base;
@@ -1620,6 +1786,11 @@ public final class Planner
 			}
 		}
 		ctx.startGp = Math.max(0, o.startGp);
+		ctx.birdhouses = o.birdhouses;
+		if (o.birdhouses && o.birdhouseOrder && ctx.actionById.containsKey("bone_voyage"))
+		{
+			ctx.early.addAll(closure(ctx, "bone_voyage", have));
+		}
 		for (String id : forceIds)
 		{
 			for (String c : closure(ctx, id, have))
@@ -1665,6 +1836,22 @@ public final class Planner
 			if (alt.best.stuck.size() <= winner.best.stuck.size() && alt.best.time < winner.best.time)
 			{
 				winner = alt;
+			}
+			for (Set<String> seed : o.seedPlans)
+			{
+				Set<String> start = new LinkedHashSet<>(mandatory);
+				for (String id : seed)
+				{
+					if (ctx.actionById.containsKey(id) && !have.contains(id))
+					{
+						start.add(id);
+					}
+				}
+				Climb seeded = climb(ctx, initXp, have, start, candidates, mandatory, o);
+				if (seeded.best.stuck.size() <= winner.best.stuck.size() && seeded.best.time < winner.best.time)
+				{
+					winner = seeded;
+				}
 			}
 		}
 		else
@@ -2007,6 +2194,15 @@ public final class Planner
 		out.mode = ctx.mode;
 		out.totalHours = round2(run.time);
 		out.training = round2(run.trainH);
+		out.birdhouseHours = round2(run.birdH);
+		out.birdhouseRuns = Math.round(run.birdRuns);
+		for (int i = 0; i < Xp.N; i++)
+		{
+			if (run.birdXp[i] > 0)
+			{
+				out.birdhouseXp.put(Xp.SKILLS[i], (double) Math.round(run.birdXp[i]));
+			}
+		}
 		out.quests = round2(questH);
 		out.unlocks = round2(unlockH);
 		out.gear = round2(gearH);

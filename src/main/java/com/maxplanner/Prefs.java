@@ -234,6 +234,17 @@ class Prefs
 		set("deepSearch", String.valueOf(v));
 	}
 
+	/** Bird house runs in the background while training. */
+	boolean birdhouses()
+	{
+		return Boolean.parseBoolean(get("birdhouses", "true"));
+	}
+
+	void birdhouses(boolean v)
+	{
+		set("birdhouses", String.valueOf(v));
+	}
+
 	/** Use logs, fish, runes, bones and coins you already have. */
 	boolean countBank()
 	{

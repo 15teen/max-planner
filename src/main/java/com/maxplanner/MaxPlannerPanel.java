@@ -478,6 +478,12 @@ class MaxPlannerPanel extends PluginPanel
 		sum.add(text("<font size='5'>" + h(plan.totalHours) + "</font> to go", Color.WHITE));
 		sum.add(text("Training " + h(plan.training) + " · Quests " + h(plan.quests) + " · Unlocks " + h(plan.unlocks)
 			+ " · Gear " + h(plan.gear) + " · " + ("iron".equals(o.mode) ? "Gathering supplies " : "Gold ") + h(plan.gold), MUTED));
+		if (plan.birdhouseRuns > 0)
+		{
+			Double hx = plan.birdhouseXp.get("Hunter");
+			sum.add(text("Bird house runs between steps: about " + n(plan.birdhouseRuns) + " runs, " + h(plan.birdhouseHours)
+				+ (hx != null ? ", " + n(hx) + " Hunter XP" : ""), MUTED));
+		}
 		if (o.startGp > 0 || !o.startStock.isEmpty())
 		{
 			List<String> have = new ArrayList<>();
@@ -1122,6 +1128,11 @@ class MaxPlannerPanel extends PluginPanel
 		optionsBox.add(check("Search harder after planning (tries other quests and methods, up to a minute more)", prefs.deepSearch(), true, on ->
 		{
 			prefs.deepSearch(on);
+			plugin.replan();
+		}));
+		optionsBox.add(check("Do a bird house run about once an hour while training (after Bone Voyage)", prefs.birdhouses(), true, on ->
+		{
+			prefs.birdhouses(on);
 			plugin.replan();
 		}));
 		optionsBox.add(check("Count logs, fish, runes, bones and coins I already have", prefs.countBank(), true, on ->

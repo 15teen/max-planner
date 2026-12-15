@@ -53,6 +53,8 @@ public class PanelPreview
 		void manualDone(Set<String> v) { done = v; }
 		boolean countBank() { return true; }
 		boolean deepSearch() { return true; }
+		boolean birdhouses() { return true; }
+		void birdhouses(boolean v) { }
 		void deepSearch(boolean v) { }
 		void countBank(boolean v) { }
 		int[] customTargets() { int[] t = new int[Xp.N]; Arrays.fill(t, 70); return t; }
@@ -84,6 +86,7 @@ public class PanelPreview
 		o.startGp = 0;
 		o.startStock.put("dragon_bones", 1200.0);
 		o.startStock.put("nature_runes", 3000.0);
+		o.birdhouses = true;
 		Model.Plan plan = Planner.planRoute(o);
 		List<Model.GearRank> gear = Planner.rankGear(data, o.mode, o.settings, null, plan.steps, o.doneIds, plan.gearIds);
 		SwingUtilities.invokeAndWait(() ->

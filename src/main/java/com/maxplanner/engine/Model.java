@@ -152,6 +152,10 @@ public final class Model
 		public final List<String> chosen = new ArrayList<>();
 		/** Deep search only: training methods left out because the route is faster without them. */
 		public final List<String> skipped = new ArrayList<>();
+		/** Bird house runs done in the background (plugin option): hours, runs and XP by skill. */
+		public double birdhouseHours;
+		public long birdhouseRuns;
+		public final Map<String, Double> birdhouseXp = new LinkedHashMap<>();
 		public double[] price;
 	}
 

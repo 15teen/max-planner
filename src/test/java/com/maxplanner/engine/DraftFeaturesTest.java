@@ -104,4 +104,21 @@ public class DraftFeaturesTest
 		}
 		assertTrue("deep search found nothing", gained > 1);
 	}
+
+	@Test
+	public void birdhouseRunsAddHunterXpAndShortenTheRoute()
+	{
+		for (String mode : new String[]{"normal", "iron"})
+		{
+			Model.Plan off = Planner.planRoute(base(mode));
+			Planner.Options o = base(mode);
+			o.birdhouses = true;
+			Model.Plan on = Planner.planRoute(o);
+			System.out.println(mode + " birdhouses: " + off.totalHours + " h -> " + on.totalHours + " h, " + on.birdhouseRuns
+				+ " runs, " + on.birdhouseHours + " h, " + on.birdhouseXp + ", bone voyage " + on.chosen.contains("bone_voyage"));
+			assertEquals(0, off.birdhouseRuns);
+			assertTrue(on.totalHours < off.totalHours);
+			assertTrue(on.birdhouseXp.getOrDefault("Hunter", 0.0) > 100_000);
+		}
+	}
 }

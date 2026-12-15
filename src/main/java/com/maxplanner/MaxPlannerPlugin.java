@@ -329,6 +329,7 @@ public class MaxPlannerPlugin extends Plugin
 		o.forceIds = wish;
 		o.goals = prefs.goals();
 		o.customTargets = prefs.customTargets();
+		o.birdhouses = prefs.birdhouses();
 		if (prefs.countBank())
 		{
 			Map<String, Long> sup = supplies();
