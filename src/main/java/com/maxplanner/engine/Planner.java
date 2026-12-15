@@ -1899,8 +1899,34 @@ public final class Planner
 	 * for an Ironman, for example). Take the actions whose single addition hurts least, force each in
 	 * turn, re-optimise, and keep the best route found.
 	 */
+	static final int DEEP_ROUNDS = 4;
+
+	/**
+	 * Rounds of {@link #deepenOnce}: each round starts from the best route so far, so two chains
+	 * that only pay off together (Monkey Madness II and the Myreque quests, say) are found too.
+	 */
 	private static Climb deepen(Ctx ctx, double[] xp, Set<String> have, Climb winner, List<Action> candidates,
 		Set<String> mandatory, Options o)
+	{
+		Climb best = winner;
+		for (int round = 0; round < DEEP_ROUNDS; round++)
+		{
+			if (o.cancelled != null && o.cancelled.getAsBoolean())
+			{
+				break;
+			}
+			Climb next = deepenOnce(ctx, xp, have, best, candidates, mandatory, o, round == 0);
+			if (next == best)
+			{
+				break;
+			}
+			best = next;
+		}
+		return best;
+	}
+
+	private static Climb deepenOnce(Ctx ctx, double[] xp, Set<String> have, Climb winner, List<Action> candidates,
+		Set<String> mandatory, Options o, boolean fromEverything)
 	{
 		// rank by what the action (with its prerequisites) is worth on paper: XP at today's skill
 		// prices minus its own hours. Big-XP quests deep in a chain score high even when adding
@@ -1971,6 +1997,10 @@ public final class Planner
 			Set<String> start = new LinkedHashSet<>(winner.plan);
 			start.addAll(lock);
 			Climb alt = climb(ctx, xp, have, start, candidates, lock, o);
+			if (!fromEverything)
+			{
+				return alt;
+			}
 			// also from "everything", as planRoute does: bundles of quests are found from above
 			Set<String> all = new LinkedHashSet<>(lock);
 			for (Action c : candidates)

@@ -162,6 +162,7 @@ final class AccountReader
 		q("lost_city", Quest.LOST_CITY);
 		q("rune_mysteries", Quest.RUNE_MYSTERIES);
 		q("shilo_village", Quest.SHILO_VILLAGE);
+		q("temple_of_ikov", Quest.TEMPLE_OF_IKOV);
 		q("mm2_prereqs", Quest.ENLIGHTENED_JOURNEY, Quest.THE_EYES_OF_GLOUPHRIE, Quest.RECIPE_FOR_DISASTER__KING_AWOWOGEI, Quest.WATCHTOWER);
 		q("sote_prereqs", Quest.BIG_CHOMPY_BIRD_HUNTING, Quest.SHEEP_HERDER, Quest.ROVING_ELVES, Quest.REGICIDE,
 			Quest.MOURNINGS_END_PART_I, Quest.MOURNINGS_END_PART_II, Quest.MAKING_HISTORY);

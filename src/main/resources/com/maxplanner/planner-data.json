@@ -5950,12 +5950,16 @@
   {
    "id": "mining_quests",
    "name": "Mining quests (bundle)",
-   "hours": 5,
+   "hours": 3.6,
    "xp": {
-    "Mining": 27525
+    "Mining": 12225
    },
+   "reqQuests": [
+    "the_dig_site",
+    "plague_city"
+   ],
    "conf": "wiki",
-   "note": "Doric's, Dig Site, Plague City, Giant Dwarf, Lost Tribe, Another Slice of H.A.M.",
+   "note": "Doric's, Giant Dwarf, Lost Tribe, Another Slice of H.A.M. and Plague City's Mining XP (27,525 in all; The Dig Site's 15,300 is on its own row).",
    "src": "https://oldschool.runescape.wiki/w/Pay-to-play_Mining_training"
   },
   {
@@ -5992,23 +5996,30 @@
   {
    "id": "fletching_quests",
    "name": "Fletching quests (bundle, to ~30)",
-   "hours": 3.5,
+   "hours": 1,
    "xp": {
     "Fletching": 14074
    },
+   "reqQuests": [
+    "temple_of_ikov",
+    "fremennik_trials"
+   ],
    "conf": "wiki",
-   "note": "Zogre Flesh Eaters, Temple of Ikov, Fremennik Trials, etc.",
+   "note": "Zogre Flesh Eaters, Temple of Ikov, Fremennik Trials, etc. (the last two have their own rows for hours; their Fletching XP is counted here).",
    "src": "https://oldschool.runescape.wiki/w/Pay-to-play_fletching"
   },
   {
    "id": "runecraft_quests",
    "name": "Runecraft quests (bundle, to ~32)",
-   "hours": 5,
+   "hours": 4.8,
    "xp": {
     "Runecraft": 18000
    },
+   "reqQuests": [
+    "rune_mysteries"
+   ],
    "conf": "derived",
-   "note": "Rune Mysteries ... Slug Menace.",
+   "note": "Rune Mysteries (own row) ... Slug Menace.",
    "src": "https://oldschool.runescape.wiki/w/Pay-to-play_Runecraft_training"
   },
   {
@@ -6136,6 +6147,19 @@
    "note": "Needed for the Agility Werewolf course."
   },
   {
+   "id": "temple_of_ikov",
+   "name": "Temple of Ikov",
+   "hours": 1,
+   "xp": {},
+   "reqSkills": {
+    "Thieving": 42,
+    "Ranged": 40
+   },
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Temple_of_Ikov",
+   "note": "Prerequisite of Desert Treasure I. Hours and XP not checked."
+  },
+  {
    "id": "desert_treasure_1",
    "name": "Desert Treasure I",
    "hours": 3,
@@ -6145,15 +6169,20 @@
    "reqSkills": {
     "Thieving": 53,
     "Firemaking": 50,
-    "Magic": 50
+    "Magic": 50,
+    "Slayer": 10
    },
    "reqQuests": [
     "priest_in_peril",
     "waterfall",
-    "tourist_trap"
+    "tourist_trap",
+    "the_dig_site",
+    "temple_of_ikov",
+    "troll_stronghold"
    ],
-   "conf": "est",
-   "note": "Ancient Magicks (barrage). Prereqs partly omitted."
+   "conf": "wiki",
+   "src": "https://oldschool.runescape.wiki/w/Desert_Treasure_I",
+   "note": "Ancient Magicks (barrage). Requirements from the wiki; official length Long (hours estimated)."
   },
   {
    "id": "monkey_madness_2",
@@ -19242,5 +19271,5 @@
    "Varies by task: some tasks are very AFK, others are not."
   ]
  },
- "exportedAt": "2026-12-15T03:52:36.885Z"
+ "exportedAt": "2026-12-15T04:11:07.428Z"
 }
