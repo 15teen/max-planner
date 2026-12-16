@@ -499,12 +499,27 @@ class MaxPlannerPanel extends PluginPanel
 		List<StringBuilder> days = new ArrayList<>();
 		StringBuilder day = new StringBuilder();
 		double left = perDay;
+		Map<String, Double> need = new LinkedHashMap<>();
+		double spent = 0, made = 0;
 		for (Model.Step st : plan.steps)
 		{
 			double whole = st.hours + st.goldHours, h = whole;
 			while (h > 1e-6 && days.size() < 3)
 			{
 				double take = Math.min(h, left);
+				if ("train".equals(st.kind) && whole > 0)
+				{
+					double f = Math.min(1, take / whole);
+					st.shortfall.forEach((k, v) -> need.merge(k, v * f, Double::sum));
+					if (st.netGp < 0)
+					{
+						spent -= st.netGp * f;
+					}
+					else
+					{
+						made += st.netGp * f;
+					}
+				}
 				day.append(day.length() > 0 ? " · " : "").append(esc(stepTitle(st))).append(" (").append(h(take))
 					.append(whole > take + 1e-6 ? " of " + h(whole) : "").append(")");
 				h -= take;
@@ -533,6 +548,28 @@ class MaxPlannerPanel extends PluginPanel
 		for (int i = 0; i < days.size(); i++)
 		{
 			planBox.add(text("<b>Day " + (i + 1) + "</b>: " + days.get(i), MUTED));
+		}
+		// supplies for these days: what to buy (Normal) or gather (Ironman), and gp in and out
+		boolean normal = "normal".equals(plan.mode);
+		List<String> items = new ArrayList<>();
+		need.entrySet().stream().filter(e -> e.getValue() >= 1).sorted((a, b) -> Double.compare(b.getValue(), a.getValue()))
+			.forEach(e -> items.add(n(e.getValue()) + " " + itemName(e.getKey())));
+		StringBuilder sup = new StringBuilder();
+		if (!items.isEmpty())
+		{
+			sup.append(normal ? "Buy " : "Gather ").append(esc(String.join(", ", items))).append(". ");
+		}
+		if (normal && spent >= 1000)
+		{
+			sup.append("Costs about ").append(gp(spent)).append(" gp. ");
+		}
+		if (normal && made >= 1000)
+		{
+			sup.append("Makes about ").append(gp(made)).append(" gp.");
+		}
+		if (sup.length() > 0)
+		{
+			planBox.add(text("<b>Supplies</b>: " + sup.toString().trim(), MUTED));
 		}
 	}
 
