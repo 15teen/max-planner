@@ -661,6 +661,21 @@ class MaxPlannerPanel extends PluginPanel
 					+ (t.sold > 0 ? ", sold " + n(t.sold) : "") + (t.left > 0 ? ", left " + n(t.left) : ""), MUTED));
 			}
 		}
+		// what the route uses beyond its own stockpile: bought (Normal) or gathered separately (Ironman)
+		Map<String, Double> extra = new LinkedHashMap<>();
+		for (Model.Step st : plan.steps)
+		{
+			st.shortfall.forEach((k, v) -> extra.merge(k, v, Double::sum));
+		}
+		extra.values().removeIf(v -> v < 1);
+		if (!extra.isEmpty())
+		{
+			boolean iron = !"normal".equals(plan.mode);
+			planBox.add(heading(iron ? "Gathered separately" : "Bought"));
+			List<String> parts = new ArrayList<>();
+			extra.forEach((k, v) -> parts.add(n(Math.round(v)) + " " + itemName(k)));
+			planBox.add(text(esc(String.join(", ", parts)), MUTED));
+		}
 	}
 
 	static String modeName(String mode)
