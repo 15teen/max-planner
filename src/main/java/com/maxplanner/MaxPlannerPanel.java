@@ -1377,7 +1377,7 @@ class MaxPlannerPanel extends PluginPanel
 			prefs.birdhouses(on);
 			plugin.replan();
 		}));
-		optionsBox.add(check("Count logs, fish, runes, bones and coins I already have", prefs.countBank(), true, on ->
+		optionsBox.add(check("Count logs, fish, runes, bones and coins I already have (Group Ironman: group storage too, once you open it)", prefs.countBank(), true, on ->
 		{
 			prefs.countBank(on);
 			plugin.replan();

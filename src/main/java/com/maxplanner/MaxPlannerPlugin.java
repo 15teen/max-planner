@@ -83,6 +83,7 @@ public class MaxPlannerPlugin extends Plugin
 	private final AtomicInteger generation = new AtomicInteger();
 
 	private Map<String, Long> bankItems = new LinkedHashMap<>();
+	private Map<String, Long> groupItems = new LinkedHashMap<>();
 	private Map<String, Long> invItems = new LinkedHashMap<>();
 	private Map<String, Long> wornItems = new LinkedHashMap<>();
 	private final Map<String, Integer> levels = new HashMap<>();
@@ -161,6 +162,7 @@ public class MaxPlannerPlugin extends Plugin
 	private void onLogin()
 	{
 		bankItems = prefs.bankItems();
+		groupItems = prefs.groupItems();
 		readPending = true; // read on the next tick, once quests and varbits are loaded
 	}
 
@@ -208,6 +210,17 @@ public class MaxPlannerPlugin extends Plugin
 	public void onItemContainerChanged(ItemContainerChanged e)
 	{
 		int id = e.getContainerId();
+		if (id == InventoryID.INV_GROUP_TEMP)
+		{
+			// Group Ironman: the shared group storage counts as the main's supplies too
+			Map<String, Long> g = items(e.getItemContainer());
+			if (!g.equals(groupItems))
+			{
+				groupItems = g;
+				prefs.groupItems(g);
+			}
+			return;
+		}
 		if (id != InventoryID.BANK && id != InventoryID.INV && id != InventoryID.WORN)
 		{
 			return;
@@ -273,6 +286,10 @@ public class MaxPlannerPlugin extends Plugin
 	{
 		Map<String, Long> all = new LinkedHashMap<>(bankItems);
 		invItems.forEach((k, v) -> all.merge(k, v, Long::sum));
+		if (snapshot != null && snapshot.group())
+		{
+			groupItems.forEach((k, v) -> all.merge(k, v, Long::sum));
+		}
 		return all;
 	}
 

@@ -194,8 +194,24 @@ class Prefs
 	/** Lower-case item name -> quantity last seen in the bank, for the logged-in account. */
 	Map<String, Long> bankItems()
 	{
+		return itemsAt("bankNames");
+	}
+
+	/** Group Ironman: item name -> quantity last seen in the group storage. */
+	Map<String, Long> groupItems()
+	{
+		return itemsAt("groupNames");
+	}
+
+	void groupItems(Map<String, Long> v)
+	{
+		itemsAt("groupNames", v);
+	}
+
+	private Map<String, Long> itemsAt(String key)
+	{
 		Map<String, Long> m = new LinkedHashMap<>();
-		for (String x : getAcc("bankNames").split("\n"))
+		for (String x : getAcc(key).split("\n"))
 		{
 			if (x.isEmpty())
 			{
@@ -222,9 +238,14 @@ class Prefs
 
 	void bankItems(Map<String, Long> v)
 	{
+		itemsAt("bankNames", v);
+	}
+
+	private void itemsAt(String key, Map<String, Long> v)
+	{
 		StringBuilder b = new StringBuilder();
 		v.forEach((k, q) -> b.append(k).append('\t').append(q).append('\n'));
-		setAcc("bankNames", b.toString());
+		setAcc(key, b.toString());
 	}
 
 	/** Group Ironman, per account: "main", or "h1".."h4" for a helper account. */
