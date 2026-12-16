@@ -2021,20 +2021,44 @@
    "gph": [
     [
      15,
-     500000
+     237705
     ],
     [
-     50,
-     1500000
+     29.9,
+     237705
+    ],
+    [
+     30,
+     1660305
+    ],
+    [
+     59.9,
+     1660305
+    ],
+    [
+     60,
+     1675305
+    ],
+    [
+     69.9,
+     1675305
+    ],
+    [
+     70,
+     1796805
+    ],
+    [
+     84.9,
+     1796805
     ],
     [
      85,
-     2594000
+     1893484
     ]
    ],
    "ironOk": false,
    "conf": "wiki",
-   "note": "Profit is before GE tax. Ironman needs its own ore.",
+   "note": "Wiki hourly profit by bar: iron 253k (from 15), steel 1.68M (from 30), adamantite 1.80M (from 70), runite 1.89M (from 85); 15k/hr foreman fee below 60 Smithing. Needs a few million gp for ore to start. Ironman needs its own ore.",
    "src": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
   },
   {
@@ -20249,5 +20273,5 @@
    "Varies by task: some tasks are very AFK, others are not."
   ]
  },
- "exportedAt": "2026-12-16T18:20:55.907Z"
+ "exportedAt": "2026-12-16T18:29:21.373Z"
 }
