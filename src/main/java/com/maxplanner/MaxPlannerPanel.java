@@ -544,6 +544,13 @@ class MaxPlannerPanel extends PluginPanel
 			}
 			sum.add(text(line, MUTED));
 		}
+		if (!plan.gatherXp.isEmpty())
+		{
+			StringBuilder g = new StringBuilder();
+			plan.gatherXp.entrySet().stream().sorted(Map.Entry.<String, Double>comparingByValue().reversed()).forEach(e ->
+				g.append(g.length() > 0 ? ", " : "").append(e.getKey()).append(" ").append(String.format(Locale.US, "%.1fM", e.getValue() / 1e6)));
+			sum.add(text("Gathering your own supplies also trains " + g + " XP (estimates)", MUTED));
+		}
 		if (plan.birdhouseRuns > 0)
 		{
 			Double hx = plan.birdhouseXp.get("Hunter");

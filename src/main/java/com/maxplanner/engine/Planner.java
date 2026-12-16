@@ -353,6 +353,13 @@ public final class Planner
 			gph = m.has("ironGph") ? Curve.of(m.get("ironGph")) : gph.capAtZero();
 		}
 		x.gph = gph;
+		if (has(m, "gatherXp") && m.get("gatherXp").isJsonObject())
+		{
+			for (Map.Entry<String, JsonElement> e : m.getAsJsonObject("gatherXp").entrySet())
+			{
+				x.gatherXp.put(e.getKey(), e.getValue().getAsDouble());
+			}
+		}
 		if (has(m, "also"))
 		{
 			for (Map.Entry<String, JsonElement> e : m.getAsJsonObject("also").entrySet())
@@ -1123,6 +1130,7 @@ public final class Planner
 	{
 		double time, hours, trainH, actionH, goldH, birdH, birdRuns, helperH, supplyH;
 		double[] birdXp = new double[Xp.N];
+		double[] gatherXp = new double[Xp.N];
 		List<LogEntry> log;
 		double[] xp;
 		Set<String> have;
@@ -1148,6 +1156,7 @@ public final class Planner
 		// so far); whatever they can't cover in time the main gathers itself
 		double helperH = 0, supplyH = 0;
 		double[] birdXp = new double[Xp.N];
+		double[] gatherXp = new double[Xp.N];
 		Map<String, Double> stock = new LinkedHashMap<>(ctx.startStock), made = new LinkedHashMap<>(), soldTotal = new LinkedHashMap<>();
 		Map<String, Double> demand;
 		GearMults gm = gearMults(ctx, have);
@@ -1434,6 +1443,28 @@ public final class Planner
 					lv[sk] = Xp.levelForXp(xp[sk]);
 				}
 			}
+			// 4b. Ironman: gathering this method's supplies yourself trains other skills too
+			// (helpers' hours don't count for the main). Same as the website.
+			if (ctx.iron() && gh > 0 && !m.gatherXp.isEmpty())
+			{
+				for (Map.Entry<String, Double> e : m.gatherXp.entrySet())
+				{
+					int sk = Xp.idx(e.getKey());
+					if (sk < 0 || !(e.getValue() > 0) || lv[sk] >= ctx.target[sk])
+					{
+						continue;
+					}
+					double g = e.getValue() * gh;
+					if (le != null)
+					{
+						le.from.putIfAbsent(e.getKey(), lv[sk]);
+						le.gains.merge(e.getKey(), g, Double::sum);
+					}
+					gatherXp[sk] += g;
+					xp[sk] += g;
+					lv[sk] = Xp.levelForXp(xp[sk]);
+				}
+			}
 			// 5. bird house runs in the background while this trains
 			if (ctx.birdhouses && have.contains("bone_voyage"))
 			{
@@ -1497,6 +1528,7 @@ public final class Planner
 		r.birdH = birdH;
 		r.birdRuns = birdRuns;
 		r.birdXp = birdXp;
+		r.gatherXp = gatherXp;
 		r.trainH = trainH;
 		r.actionH = actionH;
 		r.goldH = goldH;
@@ -2562,6 +2594,10 @@ public final class Planner
 		out.birdhouseRuns = Math.round(run.birdRuns);
 		for (int i = 0; i < Xp.N; i++)
 		{
+			if (run.gatherXp[i] > 0)
+			{
+				out.gatherXp.put(Xp.SKILLS[i], (double) Math.round(run.gatherXp[i]));
+			}
 			if (run.birdXp[i] > 0)
 			{
 				out.birdhouseXp.put(Xp.SKILLS[i], (double) Math.round(run.birdXp[i]));

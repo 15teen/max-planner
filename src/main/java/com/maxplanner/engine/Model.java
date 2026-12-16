@@ -69,6 +69,8 @@ public final class Model
 		/** Route style: AFK rating and how heavy an hour of it counts (1 = plain hours). */
 		public String afkLevel = "Unknown";
 		public double effort = 1;
+		/** Ironman: XP per hour of gathering this method's supplies yourself (skill -> XP). */
+		public final Map<String, Double> gatherXp = new LinkedHashMap<>();
 	}
 
 	/** A skilling/combat gear boost. */
@@ -194,6 +196,8 @@ public final class Model
 		public double birdhouseHours;
 		public long birdhouseRuns;
 		public final Map<String, Double> birdhouseXp = new LinkedHashMap<>();
+		/** Ironman: XP from gathering supplies yourself (method gatherXp), by skill. */
+		public final Map<String, Double> gatherXp = new LinkedHashMap<>();
 		public double[] price;
 		/** Group Ironman only (null otherwise): what the helpers do. */
 		public Group group;

@@ -98,6 +98,11 @@ public class ParityTest
 				assertEquals(name + " milestone hours " + i, m.get("hours").getAsDouble(), p.milestones.get(i).hours, 0.05);
 			}
 			assertEquals(name + " bird house runs", s.get("birdhouseRuns").getAsLong(), p.birdhouseRuns);
+			for (Map.Entry<String, JsonElement> a : s.getAsJsonObject("gatherXp").entrySet())
+			{
+				assertEquals(name + " gather xp " + a.getKey(), a.getValue().getAsDouble(), p.gatherXp.getOrDefault(a.getKey(), 0.0), 1);
+			}
+			assertEquals(name + " gather xp skills", s.getAsJsonObject("gatherXp").size(), p.gatherXp.size());
 			for (Map.Entry<String, JsonElement> a : s.getAsJsonObject("birdhouseXp").entrySet())
 			{
 				assertEquals(name + " bird house xp " + a.getKey(), a.getValue().getAsDouble(), p.birdhouseXp.getOrDefault(a.getKey(), 0.0), 1);

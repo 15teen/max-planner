@@ -2086,6 +2086,10 @@
      276000
     ]
    ],
+   "gatherXp": {
+    "Mining": 35000,
+    "Smithing": 10000
+   },
    "gph": [
     [
      15,
@@ -2215,6 +2219,9 @@
      330000
     ]
    ],
+   "gatherXp": {
+    "Fishing": 25000
+   },
    "gph": [
     [
      30,
@@ -2596,6 +2603,9 @@
      122500
     ]
    ],
+   "gatherXp": {
+    "Magic": 30000
+   },
    "gph": [
     [
      1,
@@ -3128,6 +3138,9 @@
      324900
     ]
    ],
+   "gatherXp": {
+    "Farming": 15000
+   },
    "gph": [
     [
      3,
@@ -3348,6 +3361,10 @@
    "lo": 1,
    "hi": 99,
    "xph": 643000,
+   "gatherXp": {
+    "Strength": 60000,
+    "Hitpoints": 20000
+   },
    "req": {
     "skills": {
      "Construction": 75
@@ -3398,6 +3415,10 @@
      571000
     ]
    ],
+   "gatherXp": {
+    "Strength": 60000,
+    "Hitpoints": 20000
+   },
    "req": {
     "quests": [
      "children_of_the_sun"
@@ -3491,6 +3512,10 @@
      860000
     ]
    ],
+   "gatherXp": {
+    "Strength": 60000,
+    "Hitpoints": 20000
+   },
    "tags": [
     "wildy"
    ],
@@ -4285,6 +4310,9 @@
      260000
     ]
    ],
+   "gatherXp": {
+    "Woodcutting": 35000
+   },
    "gph": [
     [
      1,
@@ -20220,5 +20248,5 @@
    "Varies by task: some tasks are very AFK, others are not."
   ]
  },
- "exportedAt": "2026-12-16T06:56:21.667Z"
+ "exportedAt": "2026-12-16T07:21:45.388Z"
 }
