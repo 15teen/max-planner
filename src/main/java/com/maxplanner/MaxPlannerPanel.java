@@ -397,6 +397,11 @@ class MaxPlannerPanel extends PluginPanel
 			{
 				b.append("<br>Measuring your pace: ").append(t.paceMs / 60000).append(" of ").append(MaxPlannerPlugin.MIN_PACE_MS / 60000).append(" min trained");
 			}
+			String have = haveAfter(t.step);
+			if (have != null)
+			{
+				b.append("<br>When done you'll have: ").append(esc(have));
+			}
 			c.add(text(b.toString(), MUTED));
 			if (t.paceMs >= MaxPlannerPlugin.MIN_PACE_MS && t.expectedXph > 0 && t.paceXph > 0)
 			{

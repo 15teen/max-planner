@@ -156,6 +156,20 @@ public class PanelPreview
 					throw new RuntimeException(e);
 				}
 			}
+			// the whole plan tab, tall, to show the step cards
+			tabs.setSelectedIndex(0);
+			p.setSize(242, 5000);
+			layout(p);
+			BufferedImage tall = new BufferedImage(242, 5000, BufferedImage.TYPE_INT_RGB);
+			p.paint(tall.getGraphics());
+			try
+			{
+				ImageIO.write(tall, "png", new File(args[0] + "/plan-tall.png"));
+			}
+			catch (Exception e)
+			{
+				throw new RuntimeException(e);
+			}
 		});
 		System.out.println("Plan " + plan.totalHours + " h, " + plan.steps.size() + " steps");
 
