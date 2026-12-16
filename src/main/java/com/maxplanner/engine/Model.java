@@ -154,6 +154,8 @@ public final class Model
 		public final Map<String, Integer> to = new LinkedHashMap<>();
 		public final Map<String, Double> used = new LinkedHashMap<>();
 		public final Map<String, Double> made = new LinkedHashMap<>();
+		/** Items used beyond the stockpile (gathered or bought separately). */
+		public final Map<String, Double> shortfall = new LinkedHashMap<>();
 		public List<String> tags = new ArrayList<>();
 		public boolean custom, required;
 	}
@@ -207,6 +209,8 @@ public final class Model
 		/** Main account hours when this is first needed. */
 		public double neededAt;
 		public final List<String> forSteps = new ArrayList<>();
+		/** Items to hand over (item id -> count), where the data knows them. */
+		public final Map<String, Double> items = new LinkedHashMap<>();
 	}
 
 	/** One helper account and its share of the jobs. */

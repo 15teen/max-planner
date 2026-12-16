@@ -572,6 +572,11 @@ class MaxPlannerPanel extends PluginPanel
 		}
 		top.add(text("Helpers do " + h(g.helperHours) + " of supplies and gear for the main."
 			+ (g.mainSupplyHours > 0.05 ? " The main still gathers " + h(g.mainSupplyHours) + " when they can't keep up." : ""), MUTED));
+		JButton copy = new JButton("Copy the helpers' jobs as text");
+		copy.addActionListener(e -> java.awt.Toolkit.getDefaultToolkit().getSystemClipboard()
+			.setContents(new java.awt.datatransfer.StringSelection(groupText()), null));
+		top.add(Box.createVerticalStrut(3));
+		top.add(copy);
 		planBox.add(top);
 		Map<String, Model.Job> jobs = new HashMap<>();
 		for (Model.Job j : g.jobs)
@@ -593,7 +598,13 @@ class MaxPlannerPanel extends PluginPanel
 				StringBuilder b = new StringBuilder("<font color='#b9a3ff'>" + esc(x.name) + "</font>: " + h(x.hours));
 				if (j != null)
 				{
-					b.append(" (from main hour ").append(Math.round(j.neededAt)).append(")<br>").append(esc(j.detail));
+					b.append(" (from main hour ").append(Math.round(j.neededAt)).append(")");
+					String items = handOver(j, x);
+					if (!items.isEmpty())
+					{
+						b.append("<br><font color='#8fb8e0'>Hand over about ").append(esc(items)).append("</font>");
+					}
+					b.append("<br>").append(esc(j.detail));
 					if (!j.helperSkills.isEmpty())
 					{
 						b.append(" Useful skills: ").append(esc(String.join(", ", j.helperSkills))).append('.');
@@ -603,6 +614,55 @@ class MaxPlannerPanel extends PluginPanel
 			}
 			planBox.add(c);
 		}
+	}
+
+	/** This helper's share of the items a job hands over, e.g. "9,200 Dragon bones". */
+	private String handOver(Model.Job j, Model.JobShare x)
+	{
+		double share = j.hours > 0 ? x.hours / j.hours : 0;
+		List<String> out = new ArrayList<>();
+		for (Map.Entry<String, Double> it : j.items.entrySet())
+		{
+			long n = Math.round(it.getValue() * share);
+			if (n >= 1)
+			{
+				out.add(n(n) + " " + itemName(it.getKey()));
+			}
+		}
+		return String.join(", ", out);
+	}
+
+	/** The helpers' jobs as plain text, for the group chat. */
+	private String groupText()
+	{
+		Model.Group g = plan.group;
+		StringBuilder b = new StringBuilder("Group plan: main to max in " + h(plan.totalHours)
+			+ (plan.soloHours >= 0 ? " (solo " + h(plan.soloHours) + ")" : "") + ", " + g.helpers + " helper" + (g.helpers > 1 ? "s" : "") + ".\n");
+		Map<String, Model.Job> jobs = new HashMap<>();
+		for (Model.Job j : g.jobs)
+		{
+			jobs.put(j.id, j);
+		}
+		for (Model.HelperAccount a : g.accounts)
+		{
+			b.append("\nHelper ").append(a.n).append(" (").append(h(a.hours)).append("):\n");
+			for (Model.JobShare x : a.jobs)
+			{
+				Model.Job j = jobs.get(x.id);
+				b.append("- ").append(x.name).append(": ").append(h(x.hours));
+				if (j != null)
+				{
+					b.append(", from main hour ").append(Math.round(j.neededAt));
+					String items = handOver(j, x);
+					if (!items.isEmpty())
+					{
+						b.append("; hand over about ").append(items);
+					}
+				}
+				b.append('\n');
+			}
+		}
+		return b.toString();
 	}
 
 	private JPanel stepRow(int i, Model.Step s, boolean next)

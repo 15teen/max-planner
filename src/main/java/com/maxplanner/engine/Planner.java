@@ -1089,6 +1089,8 @@ public final class Planner
 		final Map<String, Integer> to = new LinkedHashMap<>();
 		final Map<String, Double> used = new LinkedHashMap<>();
 		final Map<String, Double> made = new LinkedHashMap<>();
+		/** Items used beyond the stockpile (gathered or bought separately). */
+		final Map<String, Double> shortfall = new LinkedHashMap<>();
 	}
 
 	static final class Sim
@@ -1323,7 +1325,7 @@ public final class Planner
 			Bst bst = boostFor(m, gm);
 			double gph = gphAt(m, L, bst);
 			double refund = 0;
-			Map<String, Double> used = new LinkedHashMap<>(), got = new LinkedHashMap<>();
+			Map<String, Double> used = new LinkedHashMap<>(), got = new LinkedHashMap<>(), shortfall = new LinkedHashMap<>();
 			for (Flow c : m.consumes)
 			{
 				double need = Math.max(0, c.v.at(L)) * h;
@@ -1332,6 +1334,10 @@ public final class Planner
 					continue;
 				}
 				double take = Math.min(stock.getOrDefault(c.item, 0.0), need);
+				if (need - take > 0)
+				{
+					shortfall.put(c.item, need - take);
+				}
 				if (take > 0)
 				{
 					stock.put(c.item, stock.get(c.item) - take);
@@ -1432,6 +1438,7 @@ public final class Planner
 				le.helperHours = helpT;
 				le.gph = gph;
 				le.used.putAll(used);
+				le.shortfall.putAll(shortfall);
 				le.made.putAll(got);
 				for (String k : le.gains.keySet())
 				{
@@ -2407,6 +2414,7 @@ public final class Planner
 				last.helperHours += e.helperHours;
 				e.used.forEach((k, v) -> last.used.merge(k, v, Double::sum));
 				e.made.forEach((k, v) -> last.made.merge(k, v, Double::sum));
+				e.shortfall.forEach((k, v) -> last.shortfall.merge(k, v, Double::sum));
 				for (Map.Entry<String, Double> g : e.gains.entrySet())
 				{
 					last.gains.merge(g.getKey(), g.getValue(), Double::sum);
@@ -2435,6 +2443,7 @@ public final class Planner
 				s.src = m.src;
 				s.tags = new ArrayList<>(m.tags);
 				s.used.putAll(e.used);
+				s.shortfall.putAll(e.shortfall);
 				s.made.putAll(e.made);
 				s.custom = m.custom;
 			}
@@ -2588,6 +2597,13 @@ public final class Planner
 						jobs.put(t.id, j);
 					}
 					j.hours += s.helperHours;
+					// items the helpers hand over: what this step uses beyond the stockpile, in the
+					// helpers' share of its supply gathering
+					double f = s.helperHours / (s.helperHours + s.goldHours);
+					for (Map.Entry<String, Double> it : s.shortfall.entrySet())
+					{
+						j.items.merge(it.getKey(), it.getValue() * f, Double::sum);
+					}
 					if (!j.forSteps.contains(s.name))
 					{
 						j.forSteps.add(s.name);
@@ -2675,6 +2691,8 @@ public final class Planner
 		{
 			j.hours = round2(j.hours);
 			j.neededAt = round2(j.neededAt);
+			j.items.entrySet().removeIf(e -> e.getValue() < 1);
+			j.items.replaceAll((k, v) -> (double) Math.round(v));
 			g.jobs.add(j);
 		}
 		return g;
