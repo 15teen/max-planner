@@ -3787,8 +3787,30 @@
      -18000000
     ]
    ],
+   "ironGph": [
+    [
+     15,
+     -300000
+    ],
+    [
+     45,
+     -700000
+    ],
+    [
+     60,
+     -1800000
+    ],
+    [
+     75,
+     -4000000
+    ],
+    [
+     90,
+     -5500000
+    ]
+   ],
    "conf": "derived",
-   "note": "XP per ACTIVE hour (wiki: ~2.4M). Growth waiting time is not modelled, so this is optimistic in wall-clock terms. Cost from the wiki GP/XP per tree (magic 6.4, dragonfruit 9.4 gp/XP at the top).",
+   "note": "XP per ACTIVE hour (wiki: ~2.4M). Growth waiting time is not modelled, so this is optimistic in wall-clock terms. Cost from the wiki GP/XP per tree (magic 6.4, dragonfruit 9.4 gp/XP at the top). Ironman cost is an estimate (about a third of that: seeds from farming contracts, bird nests and Hespori, payments from your own crops).",
    "src": "https://oldschool.runescape.wiki/w/Pay_to_play_farming_training"
   },
   {
@@ -20286,5 +20308,5 @@
    "Varies by task: some tasks are very AFK, others are not."
   ]
  },
- "exportedAt": "2026-12-16T18:53:28.053Z"
+ "exportedAt": "2026-12-16T22:26:18.144Z"
 }
