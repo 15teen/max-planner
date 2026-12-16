@@ -470,6 +470,50 @@ class MaxPlannerPanel extends PluginPanel
 
 	// ------------------------------------------------------------ Plan tab
 
+	/** The next few days at the hours a day from Options (a step can run over several days). */
+	private void buildDays()
+	{
+		double perDay = prefs.hoursPerDay();
+		List<StringBuilder> days = new ArrayList<>();
+		StringBuilder day = new StringBuilder();
+		double left = perDay;
+		for (Model.Step st : plan.steps)
+		{
+			double whole = st.hours + st.goldHours, h = whole;
+			while (h > 1e-6 && days.size() < 3)
+			{
+				double take = Math.min(h, left);
+				day.append(day.length() > 0 ? " · " : "").append(esc(stepTitle(st))).append(" (").append(h(take))
+					.append(whole > take + 1e-6 ? " of " + h(whole) : "").append(")");
+				h -= take;
+				left -= take;
+				if (left <= 1e-6)
+				{
+					days.add(day);
+					day = new StringBuilder();
+					left = perDay;
+				}
+			}
+			if (days.size() >= 3)
+			{
+				break;
+			}
+		}
+		if (day.length() > 0 && days.size() < 3)
+		{
+			days.add(day);
+		}
+		if (days.isEmpty())
+		{
+			return;
+		}
+		planBox.add(heading("Next " + days.size() + (days.size() == 1 ? " day" : " days") + " (" + n(perDay) + " h a day)"));
+		for (int i = 0; i < days.size(); i++)
+		{
+			planBox.add(text("<b>Day " + (i + 1) + "</b>: " + days.get(i), MUTED));
+		}
+	}
+
 	private static String pct(Double v, double total)
 	{
 		return Math.round(100 * (v == null ? 0 : v) / Math.max(1e-9, total)) + "%";
@@ -542,6 +586,7 @@ class MaxPlannerPanel extends PluginPanel
 			planBox.add(text("Nothing left to do for this goal. Congratulations!", GOOD));
 			return;
 		}
+		buildDays();
 		planBox.add(heading("Route (" + plan.steps.size() + " steps)"));
 		int i = 0;
 		for (Model.Step s : plan.steps)
