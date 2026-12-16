@@ -2288,23 +2288,10 @@
      490000
     ]
    ],
-   "gph": [
-    [
-     35,
-     -900000
-    ],
-    [
-     68,
-     -1100000
-    ],
-    [
-     99,
-     -1100000
-    ]
-   ],
+   "gph": -195000,
    "ironOk": false,
    "conf": "derived",
-   "note": "Wiki: 470-490k/hr from 68. Lower levels and cost estimated (failed wines give no XP).",
+   "note": "Wiki: 470-490k/hr from 68; lower levels estimated (failed wines give no XP). Cost from the wiki item page: 77 gp lost per wine (grapes 58 + jug of water 23, wine sells for 4), about 2,500 wines an hour.",
    "src": "https://oldschool.runescape.wiki/w/Pay-to-play_Cooking_training"
   },
   {
@@ -3871,6 +3858,28 @@
      102100
     ]
    ],
+   "gph": [
+    [
+     23,
+     -140000
+    ],
+    [
+     50,
+     -171000
+    ],
+    [
+     75,
+     -195000
+    ],
+    [
+     85,
+     -225000
+    ],
+    [
+     99,
+     -228000
+    ]
+   ],
    "ironGph": -300000,
    "yields": {
     "lava_runes": [
@@ -3901,7 +3910,7 @@
     ]
    },
    "conf": "wiki",
-   "note": "Runes = XP / 10.5 (one lava rune per essence at the fire altar).",
+   "note": "Runes = XP / 10.5 (one lava rune per essence at the fire altar). Costs (essence, earth runes, binding necklaces, stamina potions) of about 23-34 gp per essence are worked out from the wiki GP/XP column, so selling the runes gives the wiki profit (about 3 to 4.2 gp per XP with Raiments of the Eye).",
    "src": "https://oldschool.runescape.wiki/w/Pay-to-play_Runecraft_training"
   },
   {
@@ -5777,14 +5786,14 @@
      ]
     ]
    },
-   "gph": -2000000,
+   "gph": -2150000,
    "req": {
     "quests": [
      "monkey_madness_2"
     ]
    },
    "conf": "wiki",
-   "note": "Cost estimated, wiki says \"quite expensive\".",
+   "note": "Grey chinchompa rates. Cost from the wiki: 1,970 chinchompas thrown an hour at about 1,088 gp each.",
    "src": "https://oldschool.runescape.wiki/w/Pay-to-play_Ranged_training"
   },
   {
@@ -20273,5 +20282,5 @@
    "Varies by task: some tasks are very AFK, others are not."
   ]
  },
- "exportedAt": "2026-12-16T18:29:21.373Z"
+ "exportedAt": "2026-12-16T18:39:30.920Z"
 }
