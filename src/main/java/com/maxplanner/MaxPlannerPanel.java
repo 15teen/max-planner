@@ -1503,6 +1503,27 @@ class MaxPlannerPanel extends PluginPanel
 
 		optionsBox.add(heading("My own levels"));
 		optionsBox.add(text("Your target per skill, used when \"My own levels\" is ticked above. Press Enter in a box to save.", MUTED));
+		JPanel presets = new JPanel(new GridLayout(1, 4, 3, 0));
+		presets.setBackground(ColorScheme.DARK_GRAY_COLOR);
+		presets.setAlignmentX(Component.LEFT_ALIGNMENT);
+		presets.setMaximumSize(new Dimension(Integer.MAX_VALUE, 24));
+		for (int lvl : new int[]{70, 80, 90, 99})
+		{
+			JButton b = new JButton(String.valueOf(lvl));
+			b.setToolTipText("Set every skill to " + lvl + " and plan for it");
+			b.addActionListener(e ->
+			{
+				int[] all = new int[Xp.N];
+				Arrays.fill(all, lvl);
+				prefs.customTargets(all);
+				prefs.goals(new ArrayList<>(Arrays.asList("custom")));
+				buildOptions();
+				plugin.replan();
+			});
+			presets.add(b);
+		}
+		optionsBox.add(text("Every skill to:", MUTED));
+		optionsBox.add(presets);
 		optionsBox.add(customTargetsGrid());
 
 		Map<String, Double> paces = prefs.paces();

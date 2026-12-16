@@ -8,7 +8,7 @@ const site = resolve(process.argv[2] || '../osrs-planner');
 const imp = (p) => import(pathToFileURL(resolve(site, p)).href);
 const { DATA } = await imp('data/index.js');
 const { planRoute, rankGear } = await imp('js/planner.js');
-const { freshLevels, levelsToXp } = await imp('js/xp.js');
+const { freshLevels, levelsToXp, SKILLS } = await imp('js/xp.js');
 
 const mid = { ...freshLevels() };
 for (const [k, v] of Object.entries({ Attack: 60, Strength: 62, Defence: 55, Hitpoints: 61, Ranged: 58, Magic: 64, Prayer: 43, Woodcutting: 60, Fishing: 62, Cooking: 65, Mining: 50, Smithing: 40, Agility: 48, Thieving: 53, Herblore: 38, Farming: 45, Crafting: 52, Fletching: 55, Firemaking: 50, Slayer: 55, Hunter: 40, Runecraft: 35, Construction: 50, Sailing: 20 })) mid[k] = v;
@@ -27,6 +27,8 @@ const scenarios = [
   { name: 'mid-normal-afk-chain', mode: 'normal', levels: mid, settings: { afkWeight: 0.3 }, chainSearch: true },
   { name: 'fresh-normal-bird', mode: 'normal', levels: freshLevels(), settings: { birdhouses: true } },
   { name: 'fresh-gim-bird', mode: 'gim', levels: freshLevels(), settings: { birdhouses: true, groupHelpers: 1, helperShare: 1 } },
+  { name: 'fresh-iron-base70', mode: 'iron', levels: freshLevels(), goals: ['custom'], customTargets: Object.fromEntries(SKILLS.map((sk) => [sk, 70])) },
+  { name: 'mid-normal-quest-plus80', mode: 'normal', levels: mid, goals: ['quest', 'custom'], customTargets: Object.fromEntries(SKILLS.map((sk) => [sk, sk === 'Slayer' ? 85 : 80])) },
   { name: 'mid-gim-chain', mode: 'gim', levels: mid, settings: { groupHelpers: 1, helperShare: 1 }, chainSearch: true },
 ];
 const out = [];

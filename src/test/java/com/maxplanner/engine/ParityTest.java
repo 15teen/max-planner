@@ -62,6 +62,15 @@ public class ParityTest
 			{
 				o.goals = list(s, "goals");
 			}
+			if (s.has("customTargets"))
+			{
+				JsonObject ct = s.getAsJsonObject("customTargets");
+				o.customTargets = new int[Xp.N];
+				for (int i = 0; i < Xp.N; i++)
+				{
+					o.customTargets[i] = ct.has(Xp.SKILLS[i]) ? ct.get(Xp.SKILLS[i]).getAsInt() : 1;
+				}
+			}
 			if (s.has("settings"))
 			{
 				JsonObject st = s.getAsJsonObject("settings");
