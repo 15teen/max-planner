@@ -891,6 +891,11 @@ class MaxPlannerPanel extends PluginPanel
 		{
 			line.append(" + ").append(h(s.goldHours)).append(" for supplies");
 		}
+		if ("normal".equals(plan.mode) && "train".equals(s.kind) && Math.abs(s.netGp) >= 1000)
+		{
+			line.append(s.netGp > 0 ? "<br><font color='#3fa66b'>Makes about " + gp(s.netGp) + " gp</font>"
+				: "<br><font color='#d08a3a'>Costs about " + gp(-s.netGp) + " gp</font>");
+		}
 		if (s.helperHours > 0.05 && plan.group != null)
 		{
 			List<String> who = new ArrayList<>();

@@ -130,6 +130,8 @@ public class ParityTest
 				// what you hold after the step: coins and the stockpile (rounding can differ by one)
 				double bank = st.get(2).getAsDouble();
 				assertEquals(name + " bank after step " + i, bank, p.steps.get(i).bankAfter, Math.max(2, Math.abs(bank) * 1e-6));
+				double net = st.get(4).getAsDouble();
+				assertEquals(name + " gp of step " + i, net, p.steps.get(i).netGp, Math.max(2, Math.abs(net) * 1e-6));
 				JsonObject held = st.get(3).getAsJsonObject();
 				for (Map.Entry<String, JsonElement> h : held.entrySet())
 				{

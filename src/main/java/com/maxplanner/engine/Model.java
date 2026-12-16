@@ -167,6 +167,8 @@ public final class Model
 		/** What you hold once this step is done: whole items in the stockpile, and coins in the bank. */
 		public Map<String, Long> stockAfter = new LinkedHashMap<>();
 		public long bankAfter;
+		/** gp the step made (positive) or cost (negative); Normal only means real coins. */
+		public double netGp;
 		public List<String> tags = new ArrayList<>();
 		public boolean custom, required;
 	}

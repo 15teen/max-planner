@@ -1127,6 +1127,8 @@ public final class Planner
 		/** What you hold after this step: whole items in the stockpile, and coins in the bank. */
 		Map<String, Long> stock = new LinkedHashMap<>();
 		long bank;
+		/** gp this step made (positive) or cost (negative), after using the stockpile and selling surplus. */
+		double net;
 	}
 
 	static final class Sim
@@ -1509,6 +1511,7 @@ public final class Planner
 					}
 				}
 				le.bank = Math.round(bank[0]);
+				le.net = gph * h + refund + sold;
 				for (String k : le.gains.keySet())
 				{
 					le.to.put(k, lv[Xp.idx(k)]);
@@ -2494,6 +2497,7 @@ public final class Planner
 				last.to.putAll(e.to);
 				last.stockAfter = e.stock;
 				last.bankAfter = e.bank;
+				last.netGp += e.net;
 				continue;
 			}
 			Step s = new Step();
@@ -2521,6 +2525,7 @@ public final class Planner
 				s.custom = m.custom;
 				s.stockAfter = e.stock;
 				s.bankAfter = e.bank;
+				s.netGp = e.net;
 			}
 			else
 			{
