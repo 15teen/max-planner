@@ -77,6 +77,7 @@ public class ParityTest
 						case "groupHelpers": o.settings.groupHelpers = x.getValue().getAsInt(); break;
 						case "helperShare": o.settings.helperShare = x.getValue().getAsDouble(); break;
 						case "afkWeight": o.settings.afkWeight = x.getValue().getAsDouble(); break;
+						case "birdhouses": o.birdhouses = x.getValue().getAsBoolean(); break;
 					}
 				}
 			}
@@ -88,6 +89,11 @@ public class ParityTest
 			assertEquals(name + " chosen", new HashSet<>(list(s, "chosen")), new HashSet<>(p.chosen));
 			assertEquals(name + " total", s.get("totalHours").getAsDouble(), p.totalHours, 0.02);
 			assertEquals(name + " score", s.get("score").getAsDouble(), p.score, 0.02);
+			assertEquals(name + " bird house runs", s.get("birdhouseRuns").getAsLong(), p.birdhouseRuns);
+			for (Map.Entry<String, JsonElement> a : s.getAsJsonObject("birdhouseXp").entrySet())
+			{
+				assertEquals(name + " bird house xp " + a.getKey(), a.getValue().getAsDouble(), p.birdhouseXp.getOrDefault(a.getKey(), 0.0), 1);
+			}
 			for (Map.Entry<String, JsonElement> a : s.getAsJsonObject("afk").entrySet())
 			{
 				assertEquals(name + " afk " + a.getKey(), a.getValue().getAsDouble(), p.afk.getOrDefault(a.getKey(), 0.0), 0.02);

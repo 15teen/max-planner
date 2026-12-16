@@ -2827,20 +2827,12 @@
      450000
     ],
     [
-     75,
-     562500
-    ],
-    [
      82,
      607500
     ],
     [
-     90,
-     675000
-    ],
-    [
      99,
-     675000
+     607500
     ]
    ],
    "gph": [
@@ -2849,21 +2841,33 @@
      -100000
     ],
     [
+     15,
+     -855000
+    ],
+    [
+     30,
+     -1170000
+    ],
+    [
      45,
-     -500000
+     -3100000
     ],
     [
-     75,
-     -900000
+     60,
+     -3650000
     ],
     [
-     90,
-     -1200000
+     82,
+     -3010000
+    ],
+    [
+     99,
+     -3010000
     ]
    ],
    "ironOk": false,
-   "conf": "derived",
-   "note": "45k XP/hr per 1 XP-per-arrow (3,000 actions x 15 arrows), as in the wiki. Cost estimated.",
+   "conf": "wiki",
+   "note": "Wiki table, 3,000 actions/hr: headless 1, iron 15, steel 30, mithril 45, adamant 60-81 (rune costs twice as much per XP), amethyst 82+. gp/XP 7.6 / 5.2 / 9.2 / 8.1 / 4.96.",
    "src": "https://oldschool.runescape.wiki/w/Pay-to-play_fletching"
   },
   {
@@ -3350,6 +3354,7 @@
     }
    },
    "gph": -9990000,
+   "ironGph": -4250000,
    "consumes": {
     "dragon_bones": 2552
    },
@@ -3360,33 +3365,37 @@
   {
    "id": "pr_libation",
    "skill": "Prayer",
-   "name": "Libation bowl (blessed bone shards)",
+   "name": "Libation bowl (blessed bone shards from dragon bones)",
    "lo": 30,
    "hi": 99,
    "xph": [
     [
      30,
-     740000
+     425000
+    ],
+    [
+     34,
+     452000
     ],
     [
      40,
-     900000
+     480000
     ],
     [
-     50,
-     1000000
+     48,
+     515000
     ],
     [
      62,
-     1080000
+     552000
     ],
     [
      88,
-     1250000
+     568000
     ],
     [
      99,
-     1350000
+     571000
     ]
    ],
    "req": {
@@ -3394,37 +3403,72 @@
      "children_of_the_sun"
     ]
    },
-   "gph": -3500000,
+   "gph": [
+    [
+     30,
+     -5790000
+    ],
+    [
+     48,
+     -7020000
+    ],
+    [
+     62,
+     -7520000
+    ],
+    [
+     99,
+     -7780000
+    ]
+   ],
+   "ironGph": [
+    [
+     30,
+     -2450000
+    ],
+    [
+     62,
+     -3180000
+    ],
+    [
+     99,
+     -3290000
+    ]
+   ],
    "consumes": {
     "blessed_bone_shards": [
      [
       30,
-      148000
+      85000
+     ],
+     [
+      34,
+      90400
      ],
      [
       40,
-      180000
+      96000
      ],
      [
-      50,
-      200000
+      48,
+      103000
      ],
      [
       62,
-      216000
+      110400
      ],
      [
       88,
-      250000
+      113600
      ],
      [
       99,
-      270000
+      114200
      ]
     ]
    },
    "conf": "wiki",
-   "note": "XP from the wiki; cost estimated.",
+   "note": "Wiki: sacrificing alone is ~670k-1.11M XP/hr with blessed wine (5 XP a shard), but making the shards from dragon bones (~232k shards/hr) about doubles the time; this rate includes it. 13.63 gp/XP with dragon bones (wiki Blessed bone shards table). Ironman: dragon bones from green dragons with a lance (~300/hr, wiki Ironman Prayer guide), 290 XP a bone.",
    "src": "https://oldschool.runescape.wiki/w/Pay-to-play_Prayer_training"
   },
   {
@@ -3450,8 +3494,36 @@
    "tags": [
     "wildy"
    ],
-   "gph": -3400000,
+   "gph": [
+    [
+     1,
+     -1400000
+    ],
+    [
+     40,
+     -6700000
+    ],
+    [
+     99,
+     -6700000
+    ]
+   ],
+   "ironGph": [
+    [
+     1,
+     -350000
+    ],
+    [
+     40,
+     -1670000
+    ],
+    [
+     99,
+     -1670000
+    ]
+   ],
    "conf": "derived",
+   "note": "Wiki: up to 860k XP/hr with dragon bones (~1,700 bones/hr with the 50% save) plus 50 gp a bone to unnote; ~6.7M gp/hr.",
    "src": "https://oldschool.runescape.wiki/w/Pay-to-play_Prayer_training"
   },
   {
@@ -7854,9 +7926,9 @@
   {
    "id": "blessed_bone_shards",
    "name": "Blessed bone shards",
-   "price": 18,
-   "conf": "est",
-   "note": "Untradeable. Valued from the libation bowl cost; feeds Prayer training."
+   "price": 68,
+   "conf": "wiki",
+   "note": "Untradeable. Valued at the dragon-bone cost per shard (13.63 gp/XP x 5 XP, wiki); feeds Prayer training."
   },
   {
    "id": "anima_bark",
@@ -20148,5 +20220,5 @@
    "Varies by task: some tasks are very AFK, others are not."
   ]
  },
- "exportedAt": "2026-12-16T06:27:41.810Z"
+ "exportedAt": "2026-12-16T06:43:57.545Z"
 }
