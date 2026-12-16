@@ -470,6 +470,11 @@ class MaxPlannerPanel extends PluginPanel
 
 	// ------------------------------------------------------------ Plan tab
 
+	private static String pct(Double v, double total)
+	{
+		return Math.round(100 * (v == null ? 0 : v) / Math.max(1e-9, total)) + "%";
+	}
+
 	private void buildPlan(Planner.Options o)
 	{
 		lastOptions = o;
@@ -484,6 +489,17 @@ class MaxPlannerPanel extends PluginPanel
 			+ ", around " + java.time.LocalDate.now().plusDays(Math.round(days)).format(DateTimeFormatter.ofPattern("MMM yyyy", Locale.US)), MUTED));
 		sum.add(text("Training " + h(plan.training) + " · Quests " + h(plan.quests) + " · Unlocks " + h(plan.unlocks)
 			+ " · Gear " + h(plan.gear) + " · " + ("normal".equals(o.mode) ? "Gold " : "Gathering supplies ") + h(plan.gold), MUTED));
+		if (plan.training > 0)
+		{
+			double t = plan.training;
+			String line = "Training time: " + pct(plan.afk.get("High"), t) + " very AFK, " + pct(plan.afk.get("Medium"), t) + " somewhat AFK, "
+				+ pct(plan.afk.get("Low"), t) + " click-intensive";
+			if (prefs.settings().afkWeight > 0)
+			{
+				line += ". Effort, counting AFK time as lighter: " + h(plan.score);
+			}
+			sum.add(text(line, MUTED));
+		}
 		if (plan.birdhouseRuns > 0)
 		{
 			Double hx = plan.birdhouseXp.get("Hunter");
@@ -1308,6 +1324,16 @@ class MaxPlannerPanel extends PluginPanel
 			plugin.replan();
 		});
 		optionsBox.add(mode);
+		optionsBox.add(text("Route style", Color.WHITE));
+		double[] weights = {0, 0.3, 0.5};
+		JComboBox<String> style = new JComboBox<>(new String[]{"Fastest (any method)", "Prefer AFK methods a little", "Prefer AFK methods a lot"});
+		Model.Settings st = prefs.settings();
+		style.setSelectedIndex(st.afkWeight >= 0.4 ? 2 : st.afkWeight > 0 ? 1 : 0);
+		style.setMaximumSize(new Dimension(Integer.MAX_VALUE, 26));
+		style.setAlignmentX(Component.LEFT_ALIGNMENT);
+		style.addActionListener(e -> saveSetting(x -> x.afkWeight = weights[style.getSelectedIndex()]));
+		optionsBox.add(style);
+		optionsBox.add(text("An AFK preference counts an hour of AFK training as lighter, so the route can take more hours but fewer of them click-intensive.", MUTED));
 		optionsBox.add(text("Group Ironman plans this account as the main. Helpers gather its supplies and get tradeable gear.", MUTED));
 		Model.Settings gs = prefs.settings();
 		JComboBox<String> helpers = new JComboBox<>(new String[]{"1 helper", "2 helpers", "3 helpers", "4 helpers"});

@@ -455,11 +455,11 @@ public class MaxPlannerPlugin extends Plugin
 		}
 		long ms = System.currentTimeMillis() - t;
 		plan.soloHours = quickPlan.soloHours;
-		if (plan.group != null && quickPlan.totalHours - plan.totalHours >= 0.05)
+		if (plan.group != null && quickPlan.score - plan.score >= 0.05)
 		{
 			saveGroup(plan);
 		}
-		double saved = quickPlan.totalHours - plan.totalHours;
+		double saved = quickPlan.score - plan.score;
 		if (saved < 0.05)
 		{
 			SwingUtilities.invokeLater(() -> panel.setStatus("Checked " + Math.round(ms / 1000.0) + " s more: no faster route found"));

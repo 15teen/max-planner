@@ -76,6 +76,7 @@ public class ParityTest
 						case "ironGpRate": o.settings.ironGpRate = x.getValue().getAsDouble(); break;
 						case "groupHelpers": o.settings.groupHelpers = x.getValue().getAsInt(); break;
 						case "helperShare": o.settings.helperShare = x.getValue().getAsDouble(); break;
+						case "afkWeight": o.settings.afkWeight = x.getValue().getAsDouble(); break;
 					}
 				}
 			}
@@ -86,6 +87,11 @@ public class ParityTest
 			System.out.println(name + ": java " + p.totalHours + " h, website " + s.get("totalHours").getAsDouble() + " h, " + (System.currentTimeMillis() - t) + " ms");
 			assertEquals(name + " chosen", new HashSet<>(list(s, "chosen")), new HashSet<>(p.chosen));
 			assertEquals(name + " total", s.get("totalHours").getAsDouble(), p.totalHours, 0.02);
+			assertEquals(name + " score", s.get("score").getAsDouble(), p.score, 0.02);
+			for (Map.Entry<String, JsonElement> a : s.getAsJsonObject("afk").entrySet())
+			{
+				assertEquals(name + " afk " + a.getKey(), a.getValue().getAsDouble(), p.afk.getOrDefault(a.getKey(), 0.0), 0.02);
+			}
 			JsonArray steps = s.getAsJsonArray("steps");
 			assertEquals(name + " step count", steps.size(), p.steps.size());
 			for (int i = 0; i < steps.size(); i++)

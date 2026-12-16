@@ -66,6 +66,9 @@ public final class Model
 		public final List<Flow> consumes = new ArrayList<>();
 		public final List<String> tags = new ArrayList<>();
 		public boolean slayer, yieldsInGph, custom;
+		/** Route style: AFK rating and how heavy an hour of it counts (1 = plain hours). */
+		public String afkLevel = "Unknown";
+		public double effort = 1;
 	}
 
 	/** A skilling/combat gear boost. */
@@ -124,6 +127,8 @@ public final class Model
 		public double helperShare = 1;
 		/** Group Ironman, internal: how much cheaper supplies look when ranking methods (null = all helpers). */
 		public Double gimRank;
+		/** Route style: 0 = fastest; 0.3 / 0.5 = an hour of High-AFK training counts 30% / 50% lighter. */
+		public double afkWeight = 0;
 
 		public Settings copy()
 		{
@@ -137,6 +142,7 @@ public final class Model
 			o.groupHelpers = groupHelpers;
 			o.helperShare = helperShare;
 			o.gimRank = gimRank;
+			o.afkWeight = afkWeight;
 			return o;
 		}
 	}
@@ -170,6 +176,10 @@ public final class Model
 	{
 		public String mode;
 		public double totalHours, training, quests, unlocks, gear, gold;
+		/** What the search minimises: effort hours with an AFK preference, else the same as totalHours. */
+		public double score;
+		/** Training hours by AFK rating: High, Medium, Low, Unknown. */
+		public final Map<String, Double> afk = new LinkedHashMap<>();
 		public final Map<String, ItemTotal> items = new LinkedHashMap<>();
 		public final List<String> gearIds = new ArrayList<>();
 		public final Map<String, Double> bySkill = new LinkedHashMap<>();

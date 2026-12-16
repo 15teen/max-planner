@@ -98,6 +98,7 @@ class Prefs
 		s.methodMult = paces();
 		s.groupHelpers = (int) Math.max(1, Math.min(4, num("groupHelpers", 1)));
 		s.helperShare = Math.max(0.25, Math.min(1, num("helperShare", 1)));
+		s.afkWeight = Math.max(0, Math.min(0.8, num("afkWeight", 0)));
 		return s;
 	}
 
@@ -110,6 +111,7 @@ class Prefs
 		set("autoQuests", String.valueOf(s.autoQuests));
 		set("groupHelpers", String.valueOf(s.groupHelpers));
 		set("helperShare", String.valueOf(s.helperShare));
+		set("afkWeight", String.valueOf(s.afkWeight));
 	}
 
 	private double num(String key, double def)

@@ -309,6 +309,28 @@ public final class Planner
 		return (int) Math.max(1, Math.min(99, Math.round(safeNum(o, k, d))));
 	}
 
+	static final Map<String, Double> AFK_SCORE = new HashMap<>();
+	static
+	{
+		AFK_SCORE.put("High", 1.0);
+		AFK_SCORE.put("Medium", 0.5);
+		AFK_SCORE.put("Low", 0.0);
+	}
+
+	/** How AFK a method is: its own rating (your methods), else data/afk.js. Same as the website. */
+	static String afkLevel(JsonObject m, PlannerData data)
+	{
+		if (has(m, "afk") && m.get("afk").isJsonObject())
+		{
+			String l = str(m.getAsJsonObject("afk"), "level");
+			if (AFK_SCORE.containsKey(l))
+			{
+				return l;
+			}
+		}
+		return data.afkFor(str(m, "id"))[0];
+	}
+
 	static Method prepMethod(JsonObject m, String mode, Settings s)
 	{
 		boolean iron = "iron".equals(mode);
@@ -496,6 +518,7 @@ public final class Planner
 		Set<String> off = new HashSet<>(disabledIds == null ? Collections.emptyList() : disabledIds);
 		Set<String> wantU = new HashSet<>(uniqueIds == null ? Collections.emptyList() : uniqueIds);
 		List<JsonObject> all = new ArrayList<>(data.methods);
+		double afkW = Math.max(0, Math.min(0.8, Double.isFinite(s.afkWeight) ? s.afkWeight : 0));
 		if (customMethods != null)
 		{
 			for (int i = 0; i < customMethods.size(); i++)
@@ -521,6 +544,8 @@ public final class Planner
 				{
 					scaleMethod(pm, k);
 				}
+				pm.afkLevel = afkLevel(m, data);
+				pm.effort = 1 - afkW * AFK_SCORE.getOrDefault(pm.afkLevel, 0.5);
 				ctx.methods.add(pm);
 			}
 		}
@@ -706,7 +731,7 @@ public final class Planner
 						{
 							continue;
 						}
-						best = Math.max(best, m.xph.at(L) / multFor(m.gph.at(L), m.gpRate));
+						best = Math.max(best, m.xph.at(L) / multFor(m.gph.at(L), m.gpRate) / m.effort);
 					}
 					if (best == 0)
 					{
@@ -1076,7 +1101,7 @@ public final class Planner
 		{
 			return null;
 		}
-		e.value = value / mult;
+		e.value = value / mult / e.m.effort;
 		return e;
 	}
 
@@ -1095,7 +1120,7 @@ public final class Planner
 
 	static final class Sim
 	{
-		double time, trainH, actionH, goldH, birdH, birdRuns, helperH, supplyH;
+		double time, hours, trainH, actionH, goldH, birdH, birdRuns, helperH, supplyH;
 		double[] birdXp = new double[Xp.N];
 		List<LogEntry> log;
 		double[] xp;
@@ -1117,7 +1142,7 @@ public final class Planner
 		double[] price = computePrices(ctx, xp);
 		double rate = ctx.rate;
 		double[] bank = {ctx.startGp};
-		double trainH = 0, actionH = 0, goldH = 0, birdH = 0, birdRuns = 0;
+		double trainH = 0, actionH = 0, goldH = 0, birdH = 0, birdRuns = 0, effortH = 0;
 		// Group Ironman: helpers gather supplies while the main plays (helpers x share x main hours
 		// so far); whatever they can't cover in time the main gathers itself
 		double helperH = 0, supplyH = 0;
@@ -1379,6 +1404,7 @@ public final class Planner
 				gh -= helpT;
 			}
 			trainH += h;
+			effortH += h * best.m.effort;
 			goldH += gh;
 			LogEntry le = collect ? new LogEntry() : null;
 			double[] gains = new double[best.n];
@@ -1465,7 +1491,8 @@ public final class Planner
 			goldH = Math.max(0, goldH - value / rate);
 		}
 		Sim r = new Sim();
-		r.time = trainH + actionH + goldH + birdH;
+		r.time = effortH + actionH + goldH + birdH;
+		r.hours = trainH + actionH + goldH + birdH;
 		r.birdH = birdH;
 		r.birdRuns = birdRuns;
 		r.birdXp = birdXp;
@@ -1512,7 +1539,7 @@ public final class Planner
 			{
 				if (hunterLevel >= m.lo && hunterLevel < m.hi)
 				{
-					best = Math.max(best, m.xph.at(hunterLevel) / multFor(m.gph.at(hunterLevel), m.gpRate));
+					best = Math.max(best, m.xph.at(hunterLevel) / multFor(m.gph.at(hunterLevel), m.gpRate) / m.effort);
 				}
 			}
 		}
@@ -1784,12 +1811,12 @@ public final class Planner
 			Options loose = o.copy();
 			loose.birdhouseOrder = false;
 			Model.Plan alt = planRouteOnce(loose);
-			if (alt.stuck.size() <= base.stuck.size() && alt.totalHours < base.totalHours)
+			if (alt.stuck.size() <= base.stuck.size() && alt.score < base.score)
 			{
 				base = alt;
 				o = loose;
 			}
-			if (plainPlan.stuck.size() <= base.stuck.size() && plainPlan.totalHours < base.totalHours)
+			if (plainPlan.stuck.size() <= base.stuck.size() && plainPlan.score < base.score)
 			{
 				// the planner found no way to make the runs pay on this route
 				base = plainPlan;
@@ -1875,7 +1902,7 @@ public final class Planner
 		for (int i = 0; i < plans.size(); i++)
 		{
 			Model.Plan p = plans.get(i);
-			if (p != null && p.stuck.size() <= best.stuck.size() && p.totalHours < best.totalHours - MIN_IMPROVEMENT)
+			if (p != null && p.stuck.size() <= best.stuck.size() && p.score < best.score - MIN_IMPROVEMENT)
 			{
 				best = p;
 				bestSkip = tops.get(i);
@@ -1891,7 +1918,7 @@ public final class Planner
 		off.add(bestSkip);
 		q.disabledIds = off;
 		Model.Plan p = planRouteOnce(q);
-		if (p.stuck.size() <= best.stuck.size() && p.totalHours < best.totalHours)
+		if (p.stuck.size() <= best.stuck.size() && p.score < best.score)
 		{
 			best = p;
 		}
@@ -1940,7 +1967,7 @@ public final class Planner
 		for (int i = 0; i < views.size(); i++)
 		{
 			Model.Plan r = views.get(i);
-			if (best == null || r.stuck.size() < best.stuck.size() || (r.stuck.size() == best.stuck.size() && r.totalHours < best.totalHours))
+			if (best == null || r.stuck.size() < best.stuck.size() || (r.stuck.size() == best.stuck.size() && r.score < best.score))
 			{
 				best = r;
 				bestK = ks.get(i);
@@ -1952,7 +1979,7 @@ public final class Planner
 			q.settings = o.settings.copy();
 			q.settings.gimRank = bestK;
 			Model.Plan r = planRouteCore(q);
-			if (r.stuck.size() <= best.stuck.size() && r.totalHours < best.totalHours)
+			if (r.stuck.size() <= best.stuck.size() && r.score < best.score)
 			{
 				best = r;
 			}
@@ -2479,12 +2506,18 @@ public final class Planner
 			}
 		}
 		double questH = 0, unlockH = 0, gearH = 0, gold = 0;
+		for (String l : new String[]{"High", "Medium", "Low", "Unknown"})
+		{
+			out.afk.put(l, 0.0);
+		}
 		for (Step s : steps)
 		{
 			gold += s.goldHours;
 			if ("train".equals(s.kind))
 			{
 				out.bySkill.merge(s.skill, s.hours, Double::sum);
+				Method am = methodById.get(s.id);
+				out.afk.merge(am != null ? am.afkLevel : "Unknown", s.hours, Double::sum);
 			}
 			else if ("quest".equals(s.kind))
 			{
@@ -2520,7 +2553,8 @@ public final class Planner
 			out.targets.put(Xp.SKILLS[i], ctx.target[i]);
 		}
 		out.mode = ctx.gim != null ? "gim" : ctx.mode;
-		out.totalHours = round2(run.time);
+		out.totalHours = round2(run.hours);
+		out.score = round2(run.time);
 		out.training = round2(run.trainH);
 		out.birdhouseHours = round2(run.birdH);
 		out.birdhouseRuns = Math.round(run.birdRuns);
@@ -2531,6 +2565,7 @@ public final class Planner
 				out.birdhouseXp.put(Xp.SKILLS[i], (double) Math.round(run.birdXp[i]));
 			}
 		}
+		out.afk.replaceAll((k, v) -> round2(v));
 		out.quests = round2(questH);
 		out.unlocks = round2(unlockH);
 		out.gear = round2(gearH);
