@@ -1124,6 +1124,9 @@ public final class Planner
 		final Map<String, Double> made = new LinkedHashMap<>();
 		/** Items used beyond the stockpile (gathered or bought separately). */
 		final Map<String, Double> shortfall = new LinkedHashMap<>();
+		/** What you hold after this step: whole items in the stockpile, and coins in the bank. */
+		Map<String, Long> stock = new LinkedHashMap<>();
+		long bank;
 	}
 
 	static final class Sim
@@ -1498,6 +1501,14 @@ public final class Planner
 				le.used.putAll(used);
 				le.shortfall.putAll(shortfall);
 				le.made.putAll(got);
+				for (Map.Entry<String, Double> e : stock.entrySet())
+				{
+					if (e.getValue() >= 0.5)
+					{
+						le.stock.put(e.getKey(), Math.round(e.getValue()));
+					}
+				}
+				le.bank = Math.round(bank[0]);
 				for (String k : le.gains.keySet())
 				{
 					le.to.put(k, lv[Xp.idx(k)]);
@@ -2481,6 +2492,8 @@ public final class Planner
 					last.from.putIfAbsent(g.getKey(), e.from.get(g.getKey()));
 				}
 				last.to.putAll(e.to);
+				last.stockAfter = e.stock;
+				last.bankAfter = e.bank;
 				continue;
 			}
 			Step s = new Step();
@@ -2506,6 +2519,8 @@ public final class Planner
 				s.shortfall.putAll(e.shortfall);
 				s.made.putAll(e.made);
 				s.custom = m.custom;
+				s.stockAfter = e.stock;
+				s.bankAfter = e.bank;
 			}
 			else
 			{
@@ -2519,6 +2534,22 @@ public final class Planner
 			steps.add(s);
 		}
 		reorderGear(ctx, steps, methodById);
+		// quests, unlocks and gear don't change the stockpile: they show what the last training step left
+		Map<String, Long> held = new LinkedHashMap<>();
+		long coins = 0;
+		for (Step s : steps)
+		{
+			if ("train".equals(s.kind))
+			{
+				held = s.stockAfter;
+				coins = s.bankAfter;
+			}
+			else
+			{
+				s.stockAfter = held;
+				s.bankAfter = coins;
+			}
+		}
 		out.group = ctx.gim != null ? groupPlan(ctx, steps, run) : null;
 		for (Step s : steps)
 		{

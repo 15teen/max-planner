@@ -127,6 +127,25 @@ public class ParityTest
 				JsonArray st = steps.get(i).getAsJsonArray();
 				assertEquals(name + " step " + i, st.get(0).getAsString(), p.steps.get(i).id);
 				assertEquals(name + " step hours " + i, st.get(1).getAsDouble(), p.steps.get(i).hours, 0.02);
+				// what you hold after the step: coins and the stockpile (rounding can differ by one)
+				double bank = st.get(2).getAsDouble();
+				assertEquals(name + " bank after step " + i, bank, p.steps.get(i).bankAfter, Math.max(2, Math.abs(bank) * 1e-6));
+				JsonObject held = st.get(3).getAsJsonObject();
+				for (Map.Entry<String, JsonElement> h : held.entrySet())
+				{
+					Long got = p.steps.get(i).stockAfter.get(h.getKey());
+					double want = h.getValue().getAsDouble();
+					if (got == null)
+					{
+						assertTrue(name + " stock " + h.getKey() + " after step " + i, want <= 1);
+						continue;
+					}
+					assertEquals(name + " stock " + h.getKey() + " after step " + i, want, got, Math.max(1, want * 1e-6));
+				}
+				for (Map.Entry<String, Long> h : p.steps.get(i).stockAfter.entrySet())
+				{
+					assertTrue(name + " extra stock " + h.getKey() + " after step " + i, held.has(h.getKey()) || h.getValue() <= 1);
+				}
 			}
 			List<Model.GearRank> g = Planner.rankGear(data, o.mode, o.settings, null, p.steps, o.doneIds, p.gearIds);
 			JsonArray rg = s.getAsJsonArray("gear");

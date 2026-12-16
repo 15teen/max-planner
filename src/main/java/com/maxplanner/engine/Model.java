@@ -164,6 +164,9 @@ public final class Model
 		public final Map<String, Double> made = new LinkedHashMap<>();
 		/** Items used beyond the stockpile (gathered or bought separately). */
 		public final Map<String, Double> shortfall = new LinkedHashMap<>();
+		/** What you hold once this step is done: whole items in the stockpile, and coins in the bank. */
+		public Map<String, Long> stockAfter = new LinkedHashMap<>();
+		public long bankAfter;
 		public List<String> tags = new ArrayList<>();
 		public boolean custom, required;
 	}

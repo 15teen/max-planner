@@ -452,7 +452,7 @@ class MaxPlannerPanel extends PluginPanel
 	/** The route as tab-separated rows for Excel or Google Sheets. Same columns as the website. */
 	private String planSheet()
 	{
-		StringBuilder b = new StringBuilder("Step\tTask\tMethod\tHours\tGold or gathering hours\tHours so far\tDone\n");
+		StringBuilder b = new StringBuilder("Step\tTask\tMethod\tHours\tGold or gathering hours\tHours so far\tYou'll have\tDone\n");
 		double clock = 0;
 		int i = 0;
 		for (Model.Step s : plan.steps)
@@ -461,7 +461,7 @@ class MaxPlannerPanel extends PluginPanel
 			b.append(++i).append('\t').append(stepTitle(s).replaceAll("[\t\r\n]+", " ")).append('\t')
 				.append("train".equals(s.kind) ? s.name.replaceAll("[\t\r\n]+", " ") : "").append('\t')
 				.append(s.hours).append('\t').append(s.goldHours).append('\t')
-				.append(Math.round(clock * 100) / 100.0).append("\t\n");
+				.append(Math.round(clock * 100) / 100.0).append('\t').append(heldText(s)).append("\t\n");
 		}
 		return b.toString();
 	}
@@ -934,6 +934,11 @@ class MaxPlannerPanel extends PluginPanel
 			s.used.forEach((k, v) -> m.add(n(v) + " " + itemName(k)));
 			line.append("<br>Uses ").append(esc(String.join(", ", m)));
 		}
+		String have = haveAfter(s);
+		if (have != null)
+		{
+			line.append("<br><font color='#c8c8c8'>You'll have: ").append(esc(have)).append("</font>");
+		}
 		c.add(text(line.toString(), MUTED));
 		JButton act = "train".equals(s.kind) ? new JButton("Skip method") : new JButton("I've done this");
 		act.setFont(FontManager.getRunescapeSmallFont());
@@ -968,6 +973,12 @@ class MaxPlannerPanel extends PluginPanel
 		{
 			tip.append("Data: ").append("est".equals(s.conf) ? "estimate, verify on the wiki" : esc(s.conf)).append("<br>");
 		}
+		if ("train".equals(s.kind) && s.stockAfter.size() > 3)
+		{
+			List<String> all = new ArrayList<>();
+			s.stockAfter.forEach((k, v) -> all.add(n(v) + " " + itemName(k)));
+			tip.append("You'll have: ").append(esc(String.join(", ", all))).append("<br>");
+		}
 		if (s.src != null)
 		{
 			tip.append(esc(s.src));
@@ -975,6 +986,48 @@ class MaxPlannerPanel extends PluginPanel
 		tip.append("</div></html>");
 		c.setToolTipText(tip.toString());
 		return c;
+	}
+
+	/** Everything you hold after a step, for the spreadsheet copy. */
+	private String heldText(Model.Step s)
+	{
+		List<String> parts = new ArrayList<>();
+		if ("normal".equals(plan.mode) && s.bankAfter >= 1000)
+		{
+			parts.add(gp(s.bankAfter) + " coins");
+		}
+		List<Map.Entry<String, Long>> items = new ArrayList<>(s.stockAfter.entrySet());
+		items.sort((a, b) -> Long.compare(b.getValue(), a.getValue()));
+		items.forEach(e -> parts.add(n(e.getValue()) + " " + itemName(e.getKey())));
+		return String.join(", ", parts).replaceAll("[\t\r\n]+", " ");
+	}
+
+	/** What you hold once a training step is done: coins (Normal) and the biggest stacks in the stockpile. */
+	private String haveAfter(Model.Step s)
+	{
+		if (!"train".equals(s.kind))
+		{
+			return null;
+		}
+		List<String> parts = new ArrayList<>();
+		if ("normal".equals(plan.mode) && s.bankAfter >= 1000)
+		{
+			parts.add(gp(s.bankAfter) + " coins");
+		}
+		List<Map.Entry<String, Long>> items = new ArrayList<>(s.stockAfter.entrySet());
+		items.sort((a, b) -> Long.compare(b.getValue(), a.getValue()));
+		int shown = 0;
+		for (Map.Entry<String, Long> e : items)
+		{
+			if (shown == 3)
+			{
+				parts.add("+" + (items.size() - 3) + " more");
+				break;
+			}
+			parts.add(n(e.getValue()) + " " + itemName(e.getKey()));
+			shown++;
+		}
+		return parts.isEmpty() ? null : String.join(", ", parts);
 	}
 
 	private String itemName(String id)
