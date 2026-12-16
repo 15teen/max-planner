@@ -2458,6 +2458,7 @@ public final class Planner
 			}
 			steps.add(s);
 		}
+		reorderGear(ctx, steps, methodById);
 		out.group = ctx.gim != null ? groupPlan(ctx, steps, run) : null;
 		for (Step s : steps)
 		{
@@ -2538,6 +2539,102 @@ public final class Planner
 		out.chosen.addAll(plan);
 		out.price = price;
 		return out;
+	}
+
+	/**
+	 * The simulation gets gear as soon as it can, but a fresh account buying an Amulet of torture
+	 * before anything else reads oddly. Gear gives no XP, so show each piece just before the first
+	 * step it speeds up (never after something that needs it). Totals don't change. Same as the website.
+	 */
+	static void reorderGear(Ctx ctx, List<Step> steps, Map<String, Method> methodById)
+	{
+		int n = steps.size();
+		double[] key = new double[n];
+		Map<String, Integer> pos = new HashMap<>();
+		for (int i = 0; i < n; i++)
+		{
+			key[i] = i;
+			pos.put(steps.get(i).id, i);
+		}
+		for (int i = 0; i < n; i++)
+		{
+			Step s = steps.get(i);
+			if (!"gear".equals(s.kind))
+			{
+				continue;
+			}
+			Action g = ctx.actionById.get(s.id);
+			if (g == null || (g.styles.isEmpty() && g.boosts.isEmpty()))
+			{
+				continue;
+			}
+			int t = -1;
+			for (int j = i + 1; j < n && t < 0; j++)
+			{
+				Step o = steps.get(j);
+				if (!"train".equals(o.kind))
+				{
+					if ("gear".equals(o.kind))
+					{
+						continue;
+					}
+					Action a = ctx.actionById.get(o.id);
+					if (a != null && (a.req.unlocks.contains(s.id) || a.req.quests.contains(s.id)))
+					{
+						t = j;
+					}
+					continue;
+				}
+				Method m = methodById.get(o.id);
+				if (m != null && gearHelps(g, m))
+				{
+					t = j;
+				}
+			}
+			if (t < 0)
+			{
+				continue;
+			}
+			double k = t - 0.5 + i * 1e-6;
+			for (String r : g.req.unlocks)
+			{
+				Integer p = pos.get(r);
+				if (p != null)
+				{
+					k = Math.max(k, key[p] + 1e-7);
+				}
+			}
+			key[i] = k;
+		}
+		List<Integer> idx = new ArrayList<>();
+		for (int i = 0; i < n; i++)
+		{
+			idx.add(i);
+		}
+		idx.sort((a, b) -> key[a] != key[b] ? Double.compare(key[a], key[b]) : Integer.compare(a, b));
+		List<Step> order = new ArrayList<>();
+		for (int i : idx)
+		{
+			order.add(steps.get(i));
+		}
+		steps.clear();
+		steps.addAll(order);
+	}
+
+	private static boolean gearHelps(Action g, Method m)
+	{
+		if (m.gear != null && g.styles.contains(m.gear) && (!g.slayerOnly || m.slayer))
+		{
+			return true;
+		}
+		for (Model.Boost b : g.boosts)
+		{
+			if (b.skills.contains(m.skill) || b.methods.contains(m.id))
+			{
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** Group Ironman: which helper job covers each step's supplies, and who does which job. */
