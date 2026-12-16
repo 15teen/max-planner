@@ -37,7 +37,7 @@ for (const s of scenarios) {
   const xp = levelsToXp(s.levels);
   const r = planRoute({ data: DATA, ...s });
   const gear = rankGear({ data: DATA, mode: s.mode, settings: s.settings || {}, steps: r.steps, owned: s.doneIds || [], chosen: r.gear });
-  out.push({ ...s, xp, totalHours: r.totalHours, score: r.score, afk: r.afk, birdhouseRuns: r.birdhouseRuns, birdhouseXp: r.birdhouseXp, milestones: r.milestones, gatherXp: r.gatherXp, breakdown: r.breakdown, chosen: r.chosen, stuck: r.stuck, steps: r.steps.map((x) => [x.id, x.hours]), gear: gear.map((g) => [g.id, g.saves, g.net]), group: r.group ? { helperHours: r.group.helperHours, mainSupplyHours: r.group.mainSupplyHours, accounts: r.group.accounts.map((a) => a.hours), jobs: r.group.jobs.map((j) => [j.id, j.hours, Object.fromEntries(Object.entries(j.items).map(([k, v]) => [k, v.n]))]) } : null });
+  out.push({ ...s, xp, totalHours: r.totalHours, score: r.score, afk: r.afk, birdhouseRuns: r.birdhouseRuns, birdhouseXp: r.birdhouseXp, milestones: r.milestones, gatherXp: r.gatherXp, breakdown: r.breakdown, chosen: r.chosen, stuck: r.stuck, steps: r.steps.map((x) => [x.id, x.hours]), gear: gear.map((g) => [g.id, g.saves, g.net]), group: r.group ? { helperHours: r.group.helperHours, mainSupplyHours: r.group.mainSupplyHours, accounts: r.group.accounts.map((a) => a.hours), jobs: r.group.jobs.map((j) => [j.id, j.hours, Object.fromEntries(Object.entries(j.items).map(([k, v]) => [k, v.n])), j.xp]) } : null });
   console.log(s.name, r.totalHours, `${Date.now() - t} ms`);
 }
 writeFileSync(resolve('src/test/resources/com/maxplanner/reference-plans.json'), JSON.stringify(out));

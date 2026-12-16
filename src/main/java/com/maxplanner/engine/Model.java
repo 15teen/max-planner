@@ -227,6 +227,8 @@ public final class Model
 		public final List<String> forSteps = new ArrayList<>();
 		/** Items to hand over (item id -> count), where the data knows them. */
 		public final Map<String, Double> items = new LinkedHashMap<>();
+		/** XP the helpers get from this gathering (method gatherXp, estimates): skill -> XP. */
+		public final Map<String, Double> xp = new LinkedHashMap<>();
 	}
 
 	/** One helper account and its share of the jobs. */

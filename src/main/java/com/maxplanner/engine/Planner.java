@@ -2875,6 +2875,11 @@ public final class Planner
 	static Model.Group groupPlan(Ctx ctx, List<Step> steps, Sim run)
 	{
 		int helpers = ctx.gim.helpers;
+		Map<String, Method> methodById = new HashMap<>();
+		for (Method m : ctx.methods)
+		{
+			methodById.put(m.id, m);
+		}
 		Map<String, Model.Job> jobs = new LinkedHashMap<>();
 		double clock = 0; // main account hours at the start of each step
 		for (Step s : steps)
@@ -2903,6 +2908,17 @@ public final class Planner
 					for (Map.Entry<String, Double> it : s.shortfall.entrySet())
 					{
 						j.items.merge(it.getKey(), it.getValue() * f, Double::sum);
+					}
+					Method gm = "train".equals(s.kind) ? methodById.get(s.id) : null;
+					if (gm != null)
+					{
+						for (Map.Entry<String, Double> e : gm.gatherXp.entrySet())
+						{
+							if (e.getValue() > 0)
+							{
+								j.xp.merge(e.getKey(), e.getValue() * s.helperHours, Double::sum);
+							}
+						}
 					}
 					if (!j.forSteps.contains(s.name))
 					{
@@ -2993,6 +3009,8 @@ public final class Planner
 			j.neededAt = round2(j.neededAt);
 			j.items.entrySet().removeIf(e -> e.getValue() < 1);
 			j.items.replaceAll((k, v) -> (double) Math.round(v));
+			j.xp.entrySet().removeIf(e -> e.getValue() < 1);
+			j.xp.replaceAll((k, v) -> (double) Math.round(v));
 			g.jobs.add(j);
 		}
 		return g;

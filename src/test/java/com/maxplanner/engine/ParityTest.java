@@ -161,6 +161,12 @@ public class ParityTest
 					{
 						assertEquals(name + " item " + it.getKey(), it.getValue().getAsDouble(), p.group.jobs.get(i).items.getOrDefault(it.getKey(), -9.0), 1.01);
 					}
+					JsonObject jx = jobs.get(i).getAsJsonArray().get(3).getAsJsonObject();
+					assertEquals(name + " job xp " + i, jx.size(), p.group.jobs.get(i).xp.size());
+					for (Map.Entry<String, com.google.gson.JsonElement> it : jx.entrySet())
+					{
+						assertEquals(name + " job xp " + it.getKey(), it.getValue().getAsDouble(), p.group.jobs.get(i).xp.getOrDefault(it.getKey(), -9.0), 1.01);
+					}
 				}
 			}
 		}

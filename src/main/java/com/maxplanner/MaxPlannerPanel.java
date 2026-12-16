@@ -714,6 +714,11 @@ class MaxPlannerPanel extends PluginPanel
 					{
 						b.append("<br><font color='#8fb8e0'>Hand over about ").append(esc(items)).append("</font>");
 					}
+					String xp = helperXp(j, x);
+					if (!xp.isEmpty())
+					{
+						b.append("<br>This helper gets about ").append(esc(xp)).append(" from it (estimate).");
+					}
 					b.append("<br>").append(esc(j.detail));
 					if (!j.helperSkills.isEmpty())
 					{
@@ -773,6 +778,11 @@ class MaxPlannerPanel extends PluginPanel
 				{
 					b.append("<br><font color='#8fb8e0'>Hand over about ").append(esc(items)).append("</font>");
 				}
+				String xp = helperXp(j, x);
+				if (!xp.isEmpty())
+				{
+					b.append("<br>You get about ").append(esc(xp)).append(" from it (estimate).");
+				}
 				b.append("<br>").append(esc(j.detail));
 			}
 			c.add(text(b.toString(), MUTED));
@@ -781,6 +791,24 @@ class MaxPlannerPanel extends PluginPanel
 	}
 
 	/** This helper's share of the items a job hands over, e.g. "9,200 Dragon bones". */
+	private String helperXp(Model.Job j, Model.JobShare x)
+	{
+		double share = j.hours > 0 ? x.hours / j.hours : 0;
+		List<String> out = new ArrayList<>();
+		if (j.xp != null)
+		{
+			for (Map.Entry<String, Double> e : j.xp.entrySet())
+			{
+				long n = Math.round(e.getValue() * share);
+				if (n >= 1)
+				{
+					out.add(e.getKey() + " " + n(n) + " XP");
+				}
+			}
+		}
+		return String.join(", ", out);
+	}
+
 	private String handOver(Model.Job j, Model.JobShare x)
 	{
 		double share = j.hours > 0 ? x.hours / j.hours : 0;
