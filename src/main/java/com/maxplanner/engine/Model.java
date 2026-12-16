@@ -197,6 +197,8 @@ public final class Model
 		public double[] price;
 		/** Group Ironman only (null otherwise): what the helpers do. */
 		public Group group;
+		/** Milestones along the route (first 99, total level, base level), in order. */
+		public final List<Milestone> milestones = new ArrayList<>();
 		/** Plugin, Group Ironman: the same account played solo as an Ironman (-1 = not worked out). */
 		public double soloHours = -1;
 	}
@@ -238,6 +240,18 @@ public final class Model
 	}
 
 	/** One row of the gear progression ranking. */
+	public static final class Milestone
+	{
+		public String label;
+		public double hours;
+
+		Milestone(String label, double hours)
+		{
+			this.label = label;
+			this.hours = hours;
+		}
+	}
+
 	public static final class GearRank
 	{
 		public String id, name, tier, conf, note, src;

@@ -16,6 +16,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -2555,6 +2556,7 @@ public final class Planner
 		out.mode = ctx.gim != null ? "gim" : ctx.mode;
 		out.totalHours = round2(run.hours);
 		out.score = round2(run.time);
+		out.milestones.addAll(milestones(initXp, steps, run.xp, out.totalHours));
 		out.training = round2(run.trainH);
 		out.birdhouseHours = round2(run.birdH);
 		out.birdhouseRuns = Math.round(run.birdRuns);
@@ -2574,6 +2576,112 @@ public final class Planner
 		out.chosen.addAll(plan);
 		out.price = price;
 		return out;
+	}
+
+	static final int[] TOTAL_MARKS = {1000, 1250, 1500, 1750, 2000, 2100, 2200};
+	static final int[] BASE_MARKS = {50, 60, 70, 80, 90};
+
+	/**
+	 * Milestones along the route: first 99, total level and base level marks. Hours are counted
+	 * step by step (training + gold); anything only reached by bird house XP counts at the end.
+	 * Same as the website.
+	 */
+	static List<Model.Milestone> milestones(double[] initXp, List<Step> steps, double[] finalXp, double totalHours)
+	{
+		int[] lv = new int[Xp.N];
+		int[] fin = new int[Xp.N];
+		for (int i = 0; i < Xp.N; i++)
+		{
+			lv[i] = Xp.levelForXp(initXp[i]);
+			fin[i] = Xp.levelForXp(finalXp[i]);
+		}
+		List<Object[]> todo = new ArrayList<>();
+		int t0 = sum(lv), b0 = min(lv), ft = sum(fin), fb = min(fin);
+		for (int m : TOTAL_MARKS)
+		{
+			if (m > t0 && m <= ft)
+			{
+				todo.add(new Object[]{"total", m, "Total level " + m});
+			}
+		}
+		for (int m : BASE_MARKS)
+		{
+			if (m > b0 && m <= fb)
+			{
+				todo.add(new Object[]{"base", m, "All skills " + m + "+"});
+			}
+		}
+		boolean got99 = !(first99(lv) < 0 && first99(fin) >= 0);
+		List<Model.Milestone> out = new ArrayList<>();
+		double clock = 0;
+		for (Step s : steps)
+		{
+			clock = Math.min(totalHours, clock + s.hours + s.goldHours);
+			for (Map.Entry<String, Integer> e : s.to.entrySet())
+			{
+				int k = Xp.idx(e.getKey());
+				if (k >= 0 && e.getValue() > lv[k])
+				{
+					lv[k] = e.getValue();
+				}
+			}
+			if (!got99 && first99(lv) >= 0)
+			{
+				got99 = true;
+				out.add(new Model.Milestone("First 99: " + Xp.SKILLS[first99(lv)], round2(clock)));
+			}
+			int t = sum(lv), b = min(lv);
+			for (Iterator<Object[]> it = todo.iterator(); it.hasNext(); )
+			{
+				Object[] m = it.next();
+				if (("total".equals(m[0]) ? t : b) >= (int) m[1])
+				{
+					out.add(new Model.Milestone((String) m[2], round2(clock)));
+					it.remove();
+				}
+			}
+		}
+		if (!got99)
+		{
+			out.add(new Model.Milestone("First 99: " + Xp.SKILLS[first99(fin)], totalHours));
+		}
+		for (Object[] m : todo)
+		{
+			out.add(new Model.Milestone((String) m[2], totalHours));
+		}
+		return out;
+	}
+
+	private static int first99(int[] lv)
+	{
+		for (int i = 0; i < lv.length; i++)
+		{
+			if (lv[i] >= 99)
+			{
+				return i;
+			}
+		}
+		return -1;
+	}
+
+	private static int sum(int[] a)
+	{
+		int t = 0;
+		for (int v : a)
+		{
+			t += v;
+		}
+		return t;
+	}
+
+	private static int min(int[] a)
+	{
+		int m = Integer.MAX_VALUE;
+		for (int v : a)
+		{
+			m = Math.min(m, v);
+		}
+		return m;
 	}
 
 	/**

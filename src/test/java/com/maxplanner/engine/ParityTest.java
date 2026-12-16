@@ -89,6 +89,14 @@ public class ParityTest
 			assertEquals(name + " chosen", new HashSet<>(list(s, "chosen")), new HashSet<>(p.chosen));
 			assertEquals(name + " total", s.get("totalHours").getAsDouble(), p.totalHours, 0.02);
 			assertEquals(name + " score", s.get("score").getAsDouble(), p.score, 0.02);
+			JsonArray ms = s.getAsJsonArray("milestones");
+			assertEquals(name + " milestones", ms.size(), p.milestones.size());
+			for (int i = 0; i < ms.size(); i++)
+			{
+				JsonObject m = ms.get(i).getAsJsonObject();
+				assertEquals(name + " milestone " + i, m.get("label").getAsString(), p.milestones.get(i).label);
+				assertEquals(name + " milestone hours " + i, m.get("hours").getAsDouble(), p.milestones.get(i).hours, 0.05);
+			}
 			assertEquals(name + " bird house runs", s.get("birdhouseRuns").getAsLong(), p.birdhouseRuns);
 			for (Map.Entry<String, JsonElement> a : s.getAsJsonObject("birdhouseXp").entrySet())
 			{

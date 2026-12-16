@@ -567,6 +567,16 @@ class MaxPlannerPanel extends PluginPanel
 			grid.add(l);
 		});
 		planBox.add(grid);
+		if (!plan.milestones.isEmpty())
+		{
+			planBox.add(heading("Milestones"));
+			DateTimeFormatter fmt = DateTimeFormatter.ofPattern("MMM yyyy", Locale.US);
+			for (Model.Milestone m : plan.milestones)
+			{
+				String when = java.time.LocalDate.now().plusDays(Math.round(m.hours / prefs.hoursPerDay())).format(fmt);
+				planBox.add(text(esc(m.label) + ": after " + h(m.hours) + ", around " + when, MUTED));
+			}
+		}
 		if (!plan.items.isEmpty())
 		{
 			planBox.add(heading("Resources"));
