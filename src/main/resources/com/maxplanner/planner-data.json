@@ -4176,76 +4176,113 @@
   {
    "id": "cn_mh",
    "skill": "Construction",
-   "name": "Mahogany Homes",
+   "name": "Mahogany Homes (with plank sack)",
    "lo": 1,
    "hi": 99,
    "xph": [
     [
      1,
-     42500
+     60000
+    ],
+    [
+     19.9,
+     60000
     ],
     [
      20,
-     87500
+     125000
+    ],
+    [
+     49.9,
+     125000
     ],
     [
      50,
-     140000
+     177500
+    ],
+    [
+     69.9,
+     177500
     ],
     [
      70,
-     197500
+     260000
     ],
     [
      99,
-     197500
+     260000
     ]
    ],
    "gph": [
     [
      1,
-     -55000
+     -78000
+    ],
+    [
+     19.9,
+     -78000
     ],
     [
      20,
-     -150000
+     -213000
+    ],
+    [
+     49.9,
+     -213000
     ],
     [
      50,
-     -380000
+     -482000
+    ],
+    [
+     69.9,
+     -482000
     ],
     [
      70,
-     -865000
+     -1139000
     ],
     [
      99,
-     -865000
+     -1139000
     ]
    ],
    "ironGph": [
     [
      1,
-     -40000
+     -56000
+    ],
+    [
+     19.9,
+     -56000
     ],
     [
      20,
-     -100000
+     -143000
+    ],
+    [
+     49.9,
+     -143000
     ],
     [
      50,
-     -250000
+     -317000
+    ],
+    [
+     69.9,
+     -317000
     ],
     [
      70,
-     -500000
+     -658000
     ],
     [
      99,
-     -500000
+     -658000
     ]
    ],
    "conf": "wiki",
+   "note": "Wiki midpoints with the plank sack (bought from the Mahogany Homes reward shop): beginner 50-70k, novice 110-140k, adept 155-200k, expert 240-280k. Plank cost scaled from the no-sack rates.",
    "src": "https://oldschool.runescape.wiki/w/Construction_training"
   },
   {
@@ -20111,5 +20148,5 @@
    "Varies by task: some tasks are very AFK, others are not."
   ]
  },
- "exportedAt": "2026-12-16T05:43:43.716Z"
+ "exportedAt": "2026-12-16T05:59:32.215Z"
 }
