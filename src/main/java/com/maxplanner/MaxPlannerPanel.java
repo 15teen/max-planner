@@ -449,6 +449,23 @@ class MaxPlannerPanel extends PluginPanel
 		plugin.replan();
 	}
 
+	/** The route as tab-separated rows for Excel or Google Sheets. Same columns as the website. */
+	private String planSheet()
+	{
+		StringBuilder b = new StringBuilder("Step\tTask\tMethod\tHours\tGold or gathering hours\tHours so far\tDone\n");
+		double clock = 0;
+		int i = 0;
+		for (Model.Step s : plan.steps)
+		{
+			clock += s.hours + s.goldHours;
+			b.append(++i).append('\t').append(stepTitle(s).replaceAll("[\t\r\n]+", " ")).append('\t')
+				.append("train".equals(s.kind) ? s.name.replaceAll("[\t\r\n]+", " ") : "").append('\t')
+				.append(s.hours).append('\t').append(s.goldHours).append('\t')
+				.append(Math.round(clock * 100) / 100.0).append("\t\n");
+		}
+		return b.toString();
+	}
+
 	/** The whole route as plain text, for notes or sharing. */
 	private String planText()
 	{
@@ -570,8 +587,14 @@ class MaxPlannerPanel extends PluginPanel
 		JButton copy = new JButton("Copy plan as text");
 		copy.addActionListener(e -> java.awt.Toolkit.getDefaultToolkit().getSystemClipboard()
 			.setContents(new java.awt.datatransfer.StringSelection(planText()), null));
+		JButton sheet = new JButton("Copy for a spreadsheet");
+		sheet.setToolTipText("Tab-separated rows: paste into cell A1 of Excel or Google Sheets");
+		sheet.addActionListener(e -> java.awt.Toolkit.getDefaultToolkit().getSystemClipboard()
+			.setContents(new java.awt.datatransfer.StringSelection(planSheet()), null));
 		sum.add(Box.createVerticalStrut(3));
 		sum.add(copy);
+		sum.add(Box.createVerticalStrut(3));
+		sum.add(sheet);
 		planBox.add(sum);
 		if (group)
 		{
