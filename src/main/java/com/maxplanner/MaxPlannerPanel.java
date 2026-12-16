@@ -939,6 +939,12 @@ class MaxPlannerPanel extends PluginPanel
 			s.used.forEach((k, v) -> m.add(n(v) + " " + itemName(k)));
 			line.append("<br>Uses ").append(esc(String.join(", ", m)));
 		}
+		if (!s.shortfall.isEmpty())
+		{
+			List<String> m = new ArrayList<>();
+			s.shortfall.forEach((k, v) -> m.add(n(v) + " " + itemName(k)));
+			line.append("<br>").append("normal".equals(plan.mode) ? "Buy " : "Gather ").append(esc(String.join(", ", m)));
+		}
 		String have = haveAfter(s);
 		if (have != null)
 		{
