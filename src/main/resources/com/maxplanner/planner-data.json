@@ -2405,7 +2405,15 @@
      139000
     ],
     [
+     26.9,
+     139000
+    ],
+    [
      27,
+     187650
+    ],
+    [
+     33.9,
      187650
     ],
     [
@@ -2413,7 +2421,15 @@
      236300
     ],
     [
+     42.9,
+     236300
+    ],
+    [
      43,
+     298850
+    ],
+    [
+     54.9,
      298850
     ],
     [
@@ -2425,25 +2441,206 @@
      382250
     ]
    ],
-   "gph": -500000,
-   "consumes": {
-    "uncut_gems": [
-     [
-      20,
-      1630
-     ],
-     [
-      55,
-      4500
-     ],
-     [
-      99,
-      4500
-     ]
+   "gph": [
+    [
+     20,
+     -3000
+    ],
+    [
+     26.9,
+     -3000
+    ],
+    [
+     27,
+     -220000
+    ],
+    [
+     33.9,
+     -220000
+    ],
+    [
+     34,
+     -572000
+    ],
+    [
+     42.9,
+     -572000
+    ],
+    [
+     43,
+     -1800000
+    ],
+    [
+     54.9,
+     -1800000
+    ],
+    [
+     55,
+     -5890000
+    ],
+    [
+     99,
+     -5890000
     ]
+   ],
+   "ironGph": [
+    [
+     20,
+     -517000
+    ],
+    [
+     26.9,
+     -517000
+    ],
+    [
+     27,
+     -1134000
+    ],
+    [
+     33.9,
+     -1134000
+    ],
+    [
+     34,
+     -2546000
+    ],
+    [
+     42.9,
+     -2546000
+    ],
+    [
+     43,
+     -6049000
+    ],
+    [
+     99,
+     -6049000
+    ]
+   ],
+   "consumes": {
+    "uncut_gems": 2780
    },
    "conf": "wiki",
-   "note": "XP/hr from the wiki to 55; flat afterwards. Cost estimated.",
+   "note": "Wiki: 2,780 gems/hr, best gem per level (sapphire to dragonstone). Ironman cost is the value of the uncut gems (diamonds from 43).",
+   "src": "https://oldschool.runescape.wiki/w/Pay-to-play_Crafting_training"
+  },
+  {
+   "id": "cr_glass",
+   "skill": "Crafting",
+   "name": "Glassblowing",
+   "lo": 1,
+   "hi": 99,
+   "xph": [
+    [
+     1,
+     30625
+    ],
+    [
+     3.9,
+     30625
+    ],
+    [
+     4,
+     33250
+    ],
+    [
+     11.9,
+     33250
+    ],
+    [
+     12,
+     43750
+    ],
+    [
+     32.9,
+     43750
+    ],
+    [
+     33,
+     61250
+    ],
+    [
+     41.9,
+     61250
+    ],
+    [
+     42,
+     74375
+    ],
+    [
+     45.9,
+     74375
+    ],
+    [
+     46,
+     91875
+    ],
+    [
+     48.9,
+     91875
+    ],
+    [
+     49,
+     96250
+    ],
+    [
+     86.9,
+     96250
+    ],
+    [
+     87,
+     122500
+    ],
+    [
+     99,
+     122500
+    ]
+   ],
+   "gph": [
+    [
+     1,
+     -144000
+    ],
+    [
+     32.9,
+     -144000
+    ],
+    [
+     33,
+     -178000
+    ],
+    [
+     45.9,
+     -173000
+    ],
+    [
+     46,
+     -100000
+    ],
+    [
+     48.9,
+     -100000
+    ],
+    [
+     49,
+     -177000
+    ],
+    [
+     86.9,
+     -177000
+    ],
+    [
+     87,
+     -184000
+    ],
+    [
+     99,
+     -184000
+    ]
+   ],
+   "ironGph": -260000,
+   "conf": "wiki",
+   "note": "Wiki: 1,750 items/hr, best item per level. Ironman cost estimated (molten glass from Superglass Make or sand and soda ash).",
    "src": "https://oldschool.runescape.wiki/w/Pay-to-play_Crafting_training"
   },
   {
@@ -2458,11 +2655,23 @@
      245000
     ],
     [
+     57.9,
+     245000
+    ],
+    [
      58,
      275625
     ],
     [
+     61.9,
+     275625
+    ],
+    [
      62,
+     306250
+    ],
+    [
+     65.9,
      306250
     ],
     [
@@ -2474,7 +2683,40 @@
      336875
     ]
    ],
-   "gph": -600000,
+   "gph": [
+    [
+     54,
+     -137000
+    ],
+    [
+     57.9,
+     -137000
+    ],
+    [
+     58,
+     -135000
+    ],
+    [
+     61.9,
+     -135000
+    ],
+    [
+     62,
+     -1930000
+    ],
+    [
+     65.9,
+     -1930000
+    ],
+    [
+     66,
+     -2610000
+    ],
+    [
+     99,
+     -2610000
+    ]
+   ],
    "ironOk": false,
    "conf": "wiki",
    "src": "https://oldschool.runescape.wiki/w/Pay-to-play_Crafting_training"
@@ -2488,28 +2730,73 @@
    "xph": [
     [
      63,
-     313000
+     317130
+    ],
+    [
+     70.9,
+     317130
     ],
     [
      71,
-     364000
+     358050
+    ],
+    [
+     76.9,
+     358050
     ],
     [
      77,
-     394000
+     398970
+    ],
+    [
+     83.9,
+     398970
     ],
     [
      84,
-     435000
+     439890
     ],
     [
      99,
-     435000
+     439890
     ]
    ],
-   "gph": -1400000,
+   "gph": [
+    [
+     63,
+     -1690000
+    ],
+    [
+     70.9,
+     -1690000
+    ],
+    [
+     71,
+     -3120000
+    ],
+    [
+     76.9,
+     -3120000
+    ],
+    [
+     77,
+     -3590000
+    ],
+    [
+     83.9,
+     -3590000
+    ],
+    [
+     84,
+     -7770000
+    ],
+    [
+     99,
+     -7770000
+    ]
+   ],
    "conf": "wiki",
-   "note": "Cost estimated.",
+   "note": "Wiki XP/hr and GP/XP (costume needle), best hide per level.",
    "src": "https://oldschool.runescape.wiki/w/Pay-to-play_Crafting_training"
   },
   {
@@ -19177,15 +19464,16 @@
   },
   {
    "id": "crafting",
-   "name": "Hides and gems for Crafting",
+   "name": "Hides, gems and glass for Crafting",
    "match": "^cr_",
    "skills": [
     "Crafting"
    ],
-   "detail": "Kill green and blue dragons for hides and tan them, and mine gem rocks for uncut gems.",
+   "detail": "Kill dragons for hides and tan them, mine gem rocks for uncut gems, and make molten glass (giant seaweed and sand) for glassblowing.",
    "helperSkills": [
     "Mining",
-    "Ranged"
+    "Ranged",
+    "Farming"
    ]
   },
   {
@@ -19584,6 +19872,11 @@
    "Medium",
    15
   ],
+  "cr_glass": [
+   "Medium",
+   50,
+   "An inventory of 27 takes ~50 s."
+  ],
   "fl_arrows": [
    "Low",
    2
@@ -19818,5 +20111,5 @@
    "Varies by task: some tasks are very AFK, others are not."
   ]
  },
- "exportedAt": "2026-12-16T05:32:06.038Z"
+ "exportedAt": "2026-12-16T05:43:43.716Z"
 }
