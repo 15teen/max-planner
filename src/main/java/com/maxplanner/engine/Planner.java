@@ -2631,23 +2631,47 @@ public final class Planner
 				out.add(new Model.Milestone("First 99: " + Xp.SKILLS[first99(lv)], round2(clock)));
 			}
 			int t = sum(lv), b = min(lv);
+			Object[] baseHit = null; // several base marks in one step: keep only the highest
 			for (Iterator<Object[]> it = todo.iterator(); it.hasNext(); )
 			{
 				Object[] m = it.next();
-				if (("total".equals(m[0]) ? t : b) >= (int) m[1])
+				if (("total".equals(m[0]) ? t : b) < (int) m[1])
+				{
+					continue;
+				}
+				if ("base".equals(m[0]))
+				{
+					baseHit = m;
+				}
+				else
 				{
 					out.add(new Model.Milestone((String) m[2], round2(clock)));
-					it.remove();
 				}
+				it.remove();
+			}
+			if (baseHit != null)
+			{
+				out.add(new Model.Milestone((String) baseHit[2], round2(clock)));
 			}
 		}
 		if (!got99)
 		{
 			out.add(new Model.Milestone("First 99: " + Xp.SKILLS[first99(fin)], totalHours));
 		}
+		Object[] lastBase = null;
 		for (Object[] m : todo)
 		{
-			out.add(new Model.Milestone((String) m[2], totalHours));
+			if ("base".equals(m[0]))
+			{
+				lastBase = m;
+			}
+		}
+		for (Object[] m : todo)
+		{
+			if ("total".equals(m[0]) || m == lastBase)
+			{
+				out.add(new Model.Milestone((String) m[2], totalHours));
+			}
 		}
 		return out;
 	}
