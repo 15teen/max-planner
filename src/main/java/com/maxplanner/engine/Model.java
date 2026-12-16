@@ -100,6 +100,8 @@ public final class Model
 	{
 		public String id, name;
 		public double price;
+		/** Can't be bought on the GE (made from something else). */
+		public boolean untradeable;
 	}
 
 	public static final class Goal

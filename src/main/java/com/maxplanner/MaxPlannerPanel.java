@@ -942,8 +942,11 @@ class MaxPlannerPanel extends PluginPanel
 		if (!s.shortfall.isEmpty())
 		{
 			List<String> m = new ArrayList<>();
-			s.shortfall.forEach((k, v) -> m.add(n(v) + " " + itemName(k)));
-			line.append("<br>").append("normal".equals(plan.mode) ? "Buy " : "Gather ").append(esc(String.join(", ", m)));
+			boolean normal = "normal".equals(plan.mode);
+			s.shortfall.forEach((k, v) -> m.add((!normal ? "gather " : untradeable(k) ? "make " : "buy ") + n(v) + " " + itemName(k)
+				+ (normal && untradeable(k) ? " from bought bones" : "")));
+			String all = String.join(", ", m);
+			line.append("<br>").append(esc(Character.toUpperCase(all.charAt(0)) + all.substring(1)));
 		}
 		String have = haveAfter(s);
 		if (have != null)
@@ -1039,6 +1042,11 @@ class MaxPlannerPanel extends PluginPanel
 			shown++;
 		}
 		return parts.isEmpty() ? null : String.join(", ", parts);
+	}
+
+	private boolean untradeable(String id)
+	{
+		return data.items.stream().anyMatch(it -> it.id.equals(id) && it.untradeable);
 	}
 
 	private String itemName(String id)

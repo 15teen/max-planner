@@ -64,6 +64,7 @@ public final class PlannerData
 				it.id = str(o, "id");
 				it.name = str(o, "name");
 				it.price = num(o, "price", 0);
+				it.untradeable = o.has("untradeable") && o.get("untradeable").getAsBoolean();
 				d.items.add(it);
 			}
 		}

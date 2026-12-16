@@ -7955,6 +7955,7 @@
    "id": "blessed_bone_shards",
    "name": "Blessed bone shards",
    "price": 68,
+   "untradeable": true,
    "conf": "wiki",
    "note": "Untradeable. Valued at the dragon-bone cost per shard (13.63 gp/XP x 5 XP, wiki); feeds Prayer training."
   },
@@ -20248,5 +20249,5 @@
    "Varies by task: some tasks are very AFK, others are not."
   ]
  },
- "exportedAt": "2026-12-16T18:03:33.032Z"
+ "exportedAt": "2026-12-16T18:20:55.907Z"
 }
