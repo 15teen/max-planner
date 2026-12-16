@@ -63,6 +63,14 @@ public class PanelPreview
 		void customTargets(int[] t) { }
 		java.util.Map<String, Double> paces() { java.util.Map<String, Double> m = new java.util.LinkedHashMap<>(); m.put("fi_barb", 0.85); return m; }
 		void paces(java.util.Map<String, Double> m) { }
+		String role = "main";
+		SavedGroup saved;
+		String groupRole() { return role; }
+		void groupRole(String v) { role = v; }
+		SavedGroup lastGroup() { return saved; }
+		void lastGroup(SavedGroup g) { saved = g; }
+		double hoursPerDay() { return 3; }
+		void hoursPerDay(double v) { }
 	}
 
 	public static void main(String[] args) throws Exception
@@ -183,6 +191,38 @@ public class PanelPreview
 			}
 		});
 		System.out.println("Group plan " + gp.totalHours + " h (solo " + gp.soloHours + " h)");
+
+		// the same group, seen from Helper 2's account
+		Prefs.SavedGroup sg = new Prefs.SavedGroup();
+		sg.savedAt = System.currentTimeMillis();
+		sg.totalHours = gp.totalHours;
+		sg.soloHours = gp.soloHours;
+		sg.goal = "max";
+		sg.group = gp.group;
+		prefs.saved = new Gson().fromJson(new Gson().toJson(sg), Prefs.SavedGroup.class);
+		prefs.role = "h2";
+		Planner.Options hg = new Planner.Options();
+		hg.data = data;
+		hg.mode = "iron";
+		Model.Plan hp = Planner.planRoute(hg);
+		SwingUtilities.invokeAndWait(() ->
+		{
+			MaxPlannerPanel p = new MaxPlannerPanel(null, data, prefs);
+			p.setAccount(gsnap, false);
+			p.showPlan(hp, new ArrayList<>(), hg, 1500);
+			p.setSize(242, 1200);
+			layout(p);
+			BufferedImage img = new BufferedImage(242, 1200, BufferedImage.TYPE_INT_RGB);
+			p.paint(img.getGraphics());
+			try
+			{
+				ImageIO.write(img, "png", new File(args[0] + "/helper.png"));
+			}
+			catch (Exception e)
+			{
+				throw new RuntimeException(e);
+			}
+		});
 	}
 
 	static void layout(Component c)

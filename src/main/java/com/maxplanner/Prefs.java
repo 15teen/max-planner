@@ -227,6 +227,60 @@ class Prefs
 		setAcc("bankNames", b.toString());
 	}
 
+	/** Group Ironman, per account: "main", or "h1".."h4" for a helper account. */
+	String groupRole()
+	{
+		String v = getAcc("groupRole");
+		return v.isEmpty() ? "main" : v;
+	}
+
+	void groupRole(String v)
+	{
+		setAcc("groupRole", v);
+	}
+
+	/** Group Ironman: the main's last group plan (shared by all accounts on this computer). */
+	static final class SavedGroup
+	{
+		long savedAt;
+		double totalHours, soloHours;
+		String goal;
+		Model.Group group;
+	}
+
+	SavedGroup lastGroup()
+	{
+		String v = get("lastGroup", "");
+		if (v.isEmpty())
+		{
+			return null;
+		}
+		try
+		{
+			return gson.fromJson(v, SavedGroup.class);
+		}
+		catch (RuntimeException e)
+		{
+			return null;
+		}
+	}
+
+	void lastGroup(SavedGroup g)
+	{
+		set("lastGroup", gson.toJson(g));
+	}
+
+	/** Hours played per day, for the finish date. */
+	double hoursPerDay()
+	{
+		return Math.max(0.5, Math.min(24, num("hoursPerDay", 3)));
+	}
+
+	void hoursPerDay(double v)
+	{
+		set("hoursPerDay", String.valueOf(v));
+	}
+
 	/** After planning, search harder for better quest/unlock choices in the background. */
 	boolean deepSearch()
 	{

@@ -16,6 +16,7 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -478,6 +479,9 @@ class MaxPlannerPanel extends PluginPanel
 		boolean group = plan.group != null;
 		sum.add(text("<b>" + esc(goal) + "</b> · " + modeName(o.mode) + " mode", Color.WHITE));
 		sum.add(text("<font size='5'>" + h(plan.totalHours) + "</font> to go" + (group ? " on the main" : ""), Color.WHITE));
+		double days = plan.totalHours / prefs.hoursPerDay();
+		sum.add(text("At " + n(prefs.hoursPerDay()) + " h a day: about " + (days >= 365 ? String.format(Locale.US, "%.1f years", days / 365) : Math.round(days) + " days")
+			+ ", around " + java.time.LocalDate.now().plusDays(Math.round(days)).format(DateTimeFormatter.ofPattern("MMM yyyy", Locale.US)), MUTED));
 		sum.add(text("Training " + h(plan.training) + " · Quests " + h(plan.quests) + " · Unlocks " + h(plan.unlocks)
 			+ " · Gear " + h(plan.gear) + " · " + ("normal".equals(o.mode) ? "Gold " : "Gathering supplies ") + h(plan.gold), MUTED));
 		if (plan.birdhouseRuns > 0)
@@ -505,6 +509,11 @@ class MaxPlannerPanel extends PluginPanel
 		if (group)
 		{
 			buildGroup();
+		}
+		String role = prefs.groupRole();
+		if (!"main".equals(role) && ((snapshot != null && snapshot.group()) || "gim".equals(prefs.mode())))
+		{
+			buildHelperJobs(role);
 		}
 		if (!plan.stuck.isEmpty())
 		{
@@ -614,6 +623,60 @@ class MaxPlannerPanel extends PluginPanel
 			}
 			planBox.add(c);
 		}
+	}
+
+	/** A helper account: its jobs from the main's last group plan on this computer. */
+	private void buildHelperJobs(String role)
+	{
+		int n = role.length() > 1 ? role.charAt(1) - '0' : 1;
+		Prefs.SavedGroup sg = prefs.lastGroup();
+		planBox.add(heading("Your jobs as Helper " + n));
+		JPanel c = card();
+		if (sg == null || sg.group == null)
+		{
+			c.add(text("No group plan yet. Log in on the main account once with Group Ironman mode, then come back.", MUTED));
+			planBox.add(c);
+			return;
+		}
+		Model.HelperAccount mine = null;
+		for (Model.HelperAccount a : sg.group.accounts)
+		{
+			if (a.n == n)
+			{
+				mine = a;
+			}
+		}
+		String when = java.time.Instant.ofEpochMilli(sg.savedAt).atZone(java.time.ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("d MMM, HH:mm", Locale.US));
+		c.add(text("From the main's plan (" + h(sg.totalHours) + " to " + esc(sg.goal == null ? "max" : sg.goal) + ", planned " + when + ").", MUTED));
+		if (mine == null)
+		{
+			c.add(text("The main's plan has " + sg.group.accounts.size() + " helper(s), so there is nothing for Helper " + n + ". Train your own skills.", MUTED));
+			planBox.add(c);
+			return;
+		}
+		Map<String, Model.Job> jobs = new HashMap<>();
+		for (Model.Job j : sg.group.jobs)
+		{
+			jobs.put(j.id, j);
+		}
+		c.add(text("<b>" + h(mine.hours) + " of work</b>, in the order the main needs it:", Color.WHITE));
+		for (Model.JobShare x : mine.jobs)
+		{
+			Model.Job j = jobs.get(x.id);
+			StringBuilder b = new StringBuilder("<font color='#b9a3ff'>" + esc(x.name) + "</font>: " + h(x.hours));
+			if (j != null)
+			{
+				b.append(" (from main hour ").append(Math.round(j.neededAt)).append(")");
+				String items = handOver(j, x);
+				if (!items.isEmpty())
+				{
+					b.append("<br><font color='#8fb8e0'>Hand over about ").append(esc(items)).append("</font>");
+				}
+				b.append("<br>").append(esc(j.detail));
+			}
+			c.add(text(b.toString(), MUTED));
+		}
+		planBox.add(c);
 	}
 
 	/** This helper's share of the items a job hands over, e.g. "9,200 Dragon bones". */
@@ -1269,6 +1332,19 @@ class MaxPlannerPanel extends PluginPanel
 		share.setAlignmentX(Component.LEFT_ALIGNMENT);
 		share.addActionListener(e -> saveSetting(x -> x.helperShare = shares[share.getSelectedIndex()]));
 		optionsBox.add(share);
+		optionsBox.add(text("This account in the group", Color.WHITE));
+		String[] roles = {"main", "h1", "h2", "h3", "h4"};
+		JComboBox<String> role = new JComboBox<>(new String[]{"The main account", "Helper 1", "Helper 2", "Helper 3", "Helper 4"});
+		role.setSelectedIndex(Math.max(0, Arrays.asList(roles).indexOf(prefs.groupRole())));
+		role.setMaximumSize(new Dimension(Integer.MAX_VALUE, 26));
+		role.setAlignmentX(Component.LEFT_ALIGNMENT);
+		role.addActionListener(e ->
+		{
+			prefs.groupRole(roles[role.getSelectedIndex()]);
+			plugin.replan();
+		});
+		optionsBox.add(role);
+		optionsBox.add(text("A helper shows its jobs from the main's last plan on this computer, and plans its own levels as an Ironman.", MUTED));
 
 		optionsBox.add(heading("Your goal"));
 		for (Model.Goal g : data.goals.values())
@@ -1304,6 +1380,11 @@ class MaxPlannerPanel extends PluginPanel
 		optionsBox.add(check("Count logs, fish, runes, bones and coins I already have", prefs.countBank(), true, on ->
 		{
 			prefs.countBank(on);
+			plugin.replan();
+		}));
+		optionsBox.add(numberField("Hours you play per day (for the finish date)", prefs.hoursPerDay(), v ->
+		{
+			prefs.hoursPerDay(v);
 			plugin.replan();
 		}));
 		optionsBox.add(numberField("Normal: gp/hr you can earn", s.gpRate, v -> saveSetting(x -> x.gpRate = v)));

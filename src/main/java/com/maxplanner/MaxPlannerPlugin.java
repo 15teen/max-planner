@@ -324,6 +324,11 @@ public class MaxPlannerPlugin extends Plugin
 		o.data = data;
 		String mode = prefs.mode();
 		o.mode = "auto".equals(mode) ? (s != null && s.group() ? "gim" : s != null && s.iron() ? "iron" : "normal") : mode;
+		if ("gim".equals(o.mode) && !"main".equals(prefs.groupRole()))
+		{
+			// a helper account plans its own levels as an Ironman; its jobs come from the main's plan
+			o.mode = "iron";
+		}
 		o.xp = s != null ? s.xp.clone() : null;
 		Set<String> done = new LinkedHashSet<>(prefs.manualDone());
 		if (s != null)
@@ -381,6 +386,7 @@ public class MaxPlannerPlugin extends Plugin
 					Planner.Options solo = o.copy();
 					solo.mode = "iron";
 					plan.soloHours = Planner.planRoute(solo).totalHours;
+					saveGroup(plan);
 				}
 				List<Model.GearRank> gear = Planner.rankGear(data, o.mode, o.settings, o.customMethods, plan.steps,
 					o.doneIds, plan.gearIds);
@@ -432,6 +438,10 @@ public class MaxPlannerPlugin extends Plugin
 		}
 		long ms = System.currentTimeMillis() - t;
 		plan.soloHours = quickPlan.soloHours;
+		if (plan.group != null && quickPlan.totalHours - plan.totalHours >= 0.05)
+		{
+			saveGroup(plan);
+		}
 		double saved = quickPlan.totalHours - plan.totalHours;
 		if (saved < 0.05)
 		{
@@ -457,6 +467,18 @@ public class MaxPlannerPlugin extends Plugin
 			panel.setStatus(String.format(Locale.US, "Found a route %.1f h faster%s", saved, why));
 		});
 		clientThread.invokeLater(this::pushTracker);
+	}
+
+	/** Group Ironman: keep the main's helper jobs so helper accounts on this computer can show theirs. */
+	private void saveGroup(Model.Plan plan)
+	{
+		Prefs.SavedGroup g = new Prefs.SavedGroup();
+		g.savedAt = System.currentTimeMillis();
+		g.totalHours = plan.totalHours;
+		g.soloHours = plan.soloHours;
+		g.goal = String.join(" + ", prefs.goals());
+		g.group = plan.group;
+		prefs.lastGroup(g);
 	}
 
 	private static String key(Model.Step s)
