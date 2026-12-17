@@ -1270,18 +1270,103 @@ class MaxPlannerPanel extends PluginPanel
 	private String setupChoice;
 	private final JPanel setupBody = column();
 
-	/** Gear list or boss unique id for an item name, or null when the planner has no data for it. */
-	private String setupId(String name)
+	/** Wish ids for a setup item ("id*3" = three of that drop), empty when the planner has no data for it. */
+	private List<String> setupLinks(String name)
 	{
+		List<String> out = new ArrayList<>();
+		if (data.setupLinks.has(name))
+		{
+			for (com.google.gson.JsonElement e : data.setupLinks.getAsJsonArray(name))
+			{
+				out.add(e.getAsString());
+			}
+			return out;
+		}
 		String n = name.toLowerCase(Locale.ROOT);
 		for (Model.Action a : lists().actions())
 		{
 			if (a.name != null && a.name.toLowerCase(Locale.ROOT).equals(n) && ("gear".equals(a.kind) || a.bossName != null))
 			{
-				return a.linkId != null ? a.linkId : a.id;
+				out.add(a.linkId != null ? a.linkId : a.id);
+				return out;
+			}
+		}
+		return out;
+	}
+
+	private List<String> setupIds(String name)
+	{
+		List<String> out = new ArrayList<>();
+		for (String x : setupLinks(name))
+		{
+			out.add(x.split("\\*")[0]);
+		}
+		return out;
+	}
+
+	private JsonObject dataById(List<JsonObject> list, String id)
+	{
+		for (JsonObject o : list)
+		{
+			if (id.equals(PlannerData.str(o, "id")))
+			{
+				return o;
 			}
 		}
 		return null;
+	}
+
+	/** Rough time (Ironman, or untradeable) and gp (Normal) to get a setup item: drop rate x kills per hour. */
+	private String[] setupCost(String name)
+	{
+		boolean iron = plan != null && !"normal".equals(plan.mode);
+		double h = 0, gpSum = 0;
+		StringBuilder why = new StringBuilder();
+		for (String x : setupLinks(name))
+		{
+			String[] p = x.split("\\*");
+			int cnt = p.length > 1 ? Integer.parseInt(p[1]) : 1;
+			JsonObject u = dataById(data.uniques, p[0]);
+			JsonObject g = u == null ? dataById(data.gear, p[0]) : null;
+			if (u != null)
+			{
+				double uh = PlannerData.num(u, "ironHours", 0), ugp = PlannerData.num(u, "gp", 0);
+				if (iron || ugp == 0)
+				{
+					h += cnt * uh;
+				}
+				else
+				{
+					gpSum += cnt * ugp;
+				}
+				why.append(cnt > 1 ? cnt + " x " : "").append(PlannerData.str(u, "name")).append(": 1/").append(n(PlannerData.num(u, "rate", 0)))
+					.append(" from ").append(PlannerData.str(u, "bossName")).append(" at ~").append(n(PlannerData.num(u, "kph", 0))).append("/hr = ~")
+					.append(String.format(Locale.US, "%.1f", cnt * uh)).append(" h").append(ugp > 0 ? ", or buy ~" + gp(cnt * ugp) : " (untradeable)").append("<br>");
+			}
+			else if (g != null)
+			{
+				if (iron)
+				{
+					h += PlannerData.num(g, "ironHours", PlannerData.num(g, "hours", 0));
+				}
+				else
+				{
+					gpSum += PlannerData.num(g, "gp", 0);
+					h += PlannerData.num(g, "hours", 0);
+				}
+				why.append(esc(PlannerData.str(g, "name"))).append("<br>");
+			}
+		}
+		List<String> parts = new ArrayList<>();
+		if (h > 0)
+		{
+			parts.add(String.format(Locale.US, "~%.1f h", h));
+		}
+		if (gpSum > 0)
+		{
+			parts.add("~" + gp(gpSum));
+		}
+		return new String[]{parts.isEmpty() ? "planned" : String.join(" + ", parts), why.toString()};
 	}
 
 	private void buildSetups()
@@ -1367,20 +1452,32 @@ class MaxPlannerPanel extends PluginPanel
 
 	private JCheckBox setupCheck(String name, boolean best)
 	{
-		String id = setupId(name);
-		boolean ticked = id != null ? prefs.wishlist().contains(id) : prefs.itemWish().contains(name);
+		List<String> ids = setupIds(name);
+		Set<String> wish = prefs.wishlist();
+		boolean ticked = !ids.isEmpty() ? wish.containsAll(ids) : prefs.itemWish().contains(name);
+		String[] cost = ids.isEmpty() ? null : setupCost(name);
 		JCheckBox cb = new JCheckBox("<html>" + (best ? "<b>" + esc(name) + "</b>" : esc(name))
-			+ (id != null ? " <font color='#6ec86e'>planned</font>" : "") + "</html>", ticked);
+			+ (cost != null ? " <font color='#6ec86e'>" + esc(cost[0]) + "</font>" : "") + "</html>", ticked);
 		cb.setBackground(ColorScheme.DARKER_GRAY_COLOR);
 		cb.setForeground(Color.LIGHT_GRAY);
 		cb.setFont(FontManager.getRunescapeSmallFont());
 		cb.setAlignmentX(Component.LEFT_ALIGNMENT);
-		cb.setToolTipText(id != null ? "The plan includes the time to get it" : "Kept as a gear goal on your wishlist (no drop or price data)");
+		cb.setToolTipText(cost != null ? "<html>The plan includes the time to get it.<br>" + cost[1] + "</html>" : "Kept as a gear goal on your wishlist (no drop or price data)");
 		cb.addActionListener(e ->
 		{
-			if (id != null)
+			if (!ids.isEmpty())
 			{
-				toggleWish(id, cb.isSelected());
+				Set<String> w = prefs.wishlist();
+				if (cb.isSelected())
+				{
+					w.addAll(ids);
+				}
+				else
+				{
+					w.removeAll(ids);
+				}
+				prefs.wishlist(w);
+				plugin.replan();
 			}
 			else
 			{

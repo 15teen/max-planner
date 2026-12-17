@@ -9273,7 +9273,7 @@
    "reqSkills": {
     "Prayer": 43
    },
-   "note": "Rates are for a whole 4-piece set from full-run chests.",
+   "note": "Set rates are for a whole 4-piece set from full-run chests; single pieces are about 1/350 per chest (wiki).",
    "items": [
     [
      "Ahrim's set",
@@ -9304,6 +9304,108 @@
      "Verac's set",
      830,
      1200000
+    ],
+    [
+     "Ahrim's hood",
+     350,
+     100000
+    ],
+    [
+     "Ahrim's robetop",
+     350,
+     1300000
+    ],
+    [
+     "Ahrim's robeskirt",
+     350,
+     1500000
+    ],
+    [
+     "Ahrim's staff",
+     350,
+     80000
+    ],
+    [
+     "Karil's coif",
+     350,
+     50000
+    ],
+    [
+     "Karil's leathertop",
+     350,
+     1000000
+    ],
+    [
+     "Karil's leatherskirt",
+     350,
+     300000
+    ],
+    [
+     "Karil's crossbow",
+     350,
+     100000
+    ],
+    [
+     "Torag's platelegs",
+     350,
+     100000
+    ]
+   ]
+  },
+  {
+   "id": "spiritual_mages",
+   "name": "Spiritual mages (God Wars Dungeon)",
+   "hp": 75,
+   "style": "melee",
+   "tier": "early",
+   "kph": 180,
+   "reqSkills": {
+    "Slayer": 83
+   },
+   "note": "Wiki money making guide: 180 kills an hour in the Saradomin room. Needs 83 Slayer (no task needed).",
+   "items": [
+    [
+     "Dragon boots",
+     128,
+     180000
+    ]
+   ]
+  },
+  {
+   "id": "basilisk_knights",
+   "name": "Basilisk knights",
+   "hp": 300,
+   "style": "melee",
+   "tier": "mid",
+   "kph": 60,
+   "reqSkills": {
+    "Slayer": 60
+   },
+   "note": "Needs The Fremennik Exiles. Jaw is 1/1,000 on a basilisk task (1/5,000 off task). Kills per hour is an estimate.",
+   "items": [
+    [
+     "Basilisk jaw",
+     1000,
+     40000000
+    ]
+   ]
+  },
+  {
+   "id": "vyrewatch",
+   "name": "Vyrewatch Sentinels",
+   "hp": 150,
+   "style": "melee",
+   "tier": "mid",
+   "kph": 60,
+   "reqQuests": [
+    "sins_of_the_father"
+   ],
+   "note": "Blood shard 1/1,500 (wiki). Kills per hour is an estimate.",
+   "items": [
+    [
+     "Blood shard",
+     1500,
+     8000000
     ]
    ]
   },
@@ -9941,7 +10043,7 @@
    "hp": 500,
    "style": "ranged",
    "tier": "mid",
-   "kph": 30,
+   "kph": 20,
    "items": [
     [
      "Tanzanite fang",
@@ -9966,12 +10068,12 @@
     ],
     [
      "Tanzanite mutagen",
-     13106,
+     6554,
      3000000
     ],
     [
      "Magma mutagen",
-     13106,
+     6554,
      3000000
     ],
     [
@@ -10434,22 +10536,22 @@
    "items": [
     [
      "Primordial crystal",
-     512,
+     520,
      25000000
     ],
     [
      "Pegasian crystal",
-     512,
+     520,
      20000000
     ],
     [
      "Eternal crystal",
-     512,
+     520,
      3000000
     ],
     [
      "Smouldering stone",
-     512,
+     520,
      8000000
     ],
     [
@@ -10532,7 +10634,7 @@
     ],
     [
      "Hydra tail",
-     514,
+     513,
      500000
     ],
     [
@@ -11453,7 +11555,7 @@
    },
    "conf": "est",
    "src": "https://oldschool.runescape.wiki/w/Ahrim's_set",
-   "note": "Barrows (chests): about 1/830 at ~10/hr, so ~83 h on average. Rates are for a whole 4-piece set from full-run chests."
+   "note": "Barrows (chests): about 1/830 at ~10/hr, so ~83 h on average. Set rates are for a whole 4-piece set from full-run chests; single pieces are about 1/350 per chest (wiki)."
   },
   {
    "xph": {
@@ -11482,7 +11584,7 @@
    },
    "conf": "est",
    "src": "https://oldschool.runescape.wiki/w/Dharok's_set",
-   "note": "Barrows (chests): about 1/830 at ~10/hr, so ~83 h on average. Rates are for a whole 4-piece set from full-run chests."
+   "note": "Barrows (chests): about 1/830 at ~10/hr, so ~83 h on average. Set rates are for a whole 4-piece set from full-run chests; single pieces are about 1/350 per chest (wiki)."
   },
   {
    "xph": {
@@ -11511,7 +11613,7 @@
    },
    "conf": "est",
    "src": "https://oldschool.runescape.wiki/w/Guthan's_set",
-   "note": "Barrows (chests): about 1/830 at ~10/hr, so ~83 h on average. Rates are for a whole 4-piece set from full-run chests."
+   "note": "Barrows (chests): about 1/830 at ~10/hr, so ~83 h on average. Set rates are for a whole 4-piece set from full-run chests; single pieces are about 1/350 per chest (wiki)."
   },
   {
    "xph": {
@@ -11540,7 +11642,7 @@
    },
    "conf": "est",
    "src": "https://oldschool.runescape.wiki/w/Karil's_set",
-   "note": "Barrows (chests): about 1/830 at ~10/hr, so ~83 h on average. Rates are for a whole 4-piece set from full-run chests."
+   "note": "Barrows (chests): about 1/830 at ~10/hr, so ~83 h on average. Set rates are for a whole 4-piece set from full-run chests; single pieces are about 1/350 per chest (wiki)."
   },
   {
    "xph": {
@@ -11569,7 +11671,7 @@
    },
    "conf": "est",
    "src": "https://oldschool.runescape.wiki/w/Torag's_set",
-   "note": "Barrows (chests): about 1/830 at ~10/hr, so ~83 h on average. Rates are for a whole 4-piece set from full-run chests."
+   "note": "Barrows (chests): about 1/830 at ~10/hr, so ~83 h on average. Set rates are for a whole 4-piece set from full-run chests; single pieces are about 1/350 per chest (wiki)."
   },
   {
    "xph": {
@@ -11598,7 +11700,367 @@
    },
    "conf": "est",
    "src": "https://oldschool.runescape.wiki/w/Verac's_set",
-   "note": "Barrows (chests): about 1/830 at ~10/hr, so ~83 h on average. Rates are for a whole 4-piece set from full-run chests."
+   "note": "Barrows (chests): about 1/830 at ~10/hr, so ~83 h on average. Set rates are for a whole 4-piece set from full-run chests; single pieces are about 1/350 per chest (wiki)."
+  },
+  {
+   "xph": {
+    "Hitpoints": 8000,
+    "Magic": 12000
+   },
+   "ironXp": {
+    "Hitpoints": 280000,
+    "Magic": 420000
+   },
+   "xp": {},
+   "id": "u_barrows_ahrim_s_hood",
+   "name": "Ahrim's hood",
+   "boss": "barrows",
+   "bossName": "Barrows (chests)",
+   "tier": "early",
+   "trophy": true,
+   "linkId": null,
+   "rate": 350,
+   "kph": 10,
+   "gp": 100000,
+   "hours": 0.2,
+   "ironHours": 35,
+   "reqSkills": {
+    "Prayer": 43
+   },
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Ahrim's_hood",
+   "note": "Barrows (chests): about 1/350 at ~10/hr, so ~35 h on average. Set rates are for a whole 4-piece set from full-run chests; single pieces are about 1/350 per chest (wiki)."
+  },
+  {
+   "xph": {
+    "Hitpoints": 8000,
+    "Magic": 12000
+   },
+   "ironXp": {
+    "Hitpoints": 280000,
+    "Magic": 420000
+   },
+   "xp": {},
+   "id": "u_barrows_ahrim_s_robetop",
+   "name": "Ahrim's robetop",
+   "boss": "barrows",
+   "bossName": "Barrows (chests)",
+   "tier": "early",
+   "trophy": true,
+   "linkId": null,
+   "rate": 350,
+   "kph": 10,
+   "gp": 1300000,
+   "hours": 0.2,
+   "ironHours": 35,
+   "reqSkills": {
+    "Prayer": 43
+   },
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Ahrim's_robetop",
+   "note": "Barrows (chests): about 1/350 at ~10/hr, so ~35 h on average. Set rates are for a whole 4-piece set from full-run chests; single pieces are about 1/350 per chest (wiki)."
+  },
+  {
+   "xph": {
+    "Hitpoints": 8000,
+    "Magic": 12000
+   },
+   "ironXp": {
+    "Hitpoints": 280000,
+    "Magic": 420000
+   },
+   "xp": {},
+   "id": "u_barrows_ahrim_s_robeskirt",
+   "name": "Ahrim's robeskirt",
+   "boss": "barrows",
+   "bossName": "Barrows (chests)",
+   "tier": "early",
+   "trophy": true,
+   "linkId": null,
+   "rate": 350,
+   "kph": 10,
+   "gp": 1500000,
+   "hours": 0.2,
+   "ironHours": 35,
+   "reqSkills": {
+    "Prayer": 43
+   },
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Ahrim's_robeskirt",
+   "note": "Barrows (chests): about 1/350 at ~10/hr, so ~35 h on average. Set rates are for a whole 4-piece set from full-run chests; single pieces are about 1/350 per chest (wiki)."
+  },
+  {
+   "xph": {
+    "Hitpoints": 8000,
+    "Magic": 12000
+   },
+   "ironXp": {
+    "Hitpoints": 280000,
+    "Magic": 420000
+   },
+   "xp": {},
+   "id": "u_barrows_ahrim_s_staff",
+   "name": "Ahrim's staff",
+   "boss": "barrows",
+   "bossName": "Barrows (chests)",
+   "tier": "early",
+   "trophy": true,
+   "linkId": null,
+   "rate": 350,
+   "kph": 10,
+   "gp": 80000,
+   "hours": 0.2,
+   "ironHours": 35,
+   "reqSkills": {
+    "Prayer": 43
+   },
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Ahrim's_staff",
+   "note": "Barrows (chests): about 1/350 at ~10/hr, so ~35 h on average. Set rates are for a whole 4-piece set from full-run chests; single pieces are about 1/350 per chest (wiki)."
+  },
+  {
+   "xph": {
+    "Hitpoints": 8000,
+    "Magic": 12000
+   },
+   "ironXp": {
+    "Hitpoints": 280000,
+    "Magic": 420000
+   },
+   "xp": {},
+   "id": "u_barrows_karil_s_coif",
+   "name": "Karil's coif",
+   "boss": "barrows",
+   "bossName": "Barrows (chests)",
+   "tier": "early",
+   "trophy": true,
+   "linkId": null,
+   "rate": 350,
+   "kph": 10,
+   "gp": 50000,
+   "hours": 0.2,
+   "ironHours": 35,
+   "reqSkills": {
+    "Prayer": 43
+   },
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Karil's_coif",
+   "note": "Barrows (chests): about 1/350 at ~10/hr, so ~35 h on average. Set rates are for a whole 4-piece set from full-run chests; single pieces are about 1/350 per chest (wiki)."
+  },
+  {
+   "xph": {
+    "Hitpoints": 8000,
+    "Magic": 12000
+   },
+   "ironXp": {
+    "Hitpoints": 280000,
+    "Magic": 420000
+   },
+   "xp": {},
+   "id": "u_barrows_karil_s_leathertop",
+   "name": "Karil's leathertop",
+   "boss": "barrows",
+   "bossName": "Barrows (chests)",
+   "tier": "early",
+   "trophy": true,
+   "linkId": null,
+   "rate": 350,
+   "kph": 10,
+   "gp": 1000000,
+   "hours": 0.2,
+   "ironHours": 35,
+   "reqSkills": {
+    "Prayer": 43
+   },
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Karil's_leathertop",
+   "note": "Barrows (chests): about 1/350 at ~10/hr, so ~35 h on average. Set rates are for a whole 4-piece set from full-run chests; single pieces are about 1/350 per chest (wiki)."
+  },
+  {
+   "xph": {
+    "Hitpoints": 8000,
+    "Magic": 12000
+   },
+   "ironXp": {
+    "Hitpoints": 280000,
+    "Magic": 420000
+   },
+   "xp": {},
+   "id": "u_barrows_karil_s_leatherskirt",
+   "name": "Karil's leatherskirt",
+   "boss": "barrows",
+   "bossName": "Barrows (chests)",
+   "tier": "early",
+   "trophy": true,
+   "linkId": null,
+   "rate": 350,
+   "kph": 10,
+   "gp": 300000,
+   "hours": 0.2,
+   "ironHours": 35,
+   "reqSkills": {
+    "Prayer": 43
+   },
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Karil's_leatherskirt",
+   "note": "Barrows (chests): about 1/350 at ~10/hr, so ~35 h on average. Set rates are for a whole 4-piece set from full-run chests; single pieces are about 1/350 per chest (wiki)."
+  },
+  {
+   "xph": {
+    "Hitpoints": 8000,
+    "Magic": 12000
+   },
+   "ironXp": {
+    "Hitpoints": 280000,
+    "Magic": 420000
+   },
+   "xp": {},
+   "id": "u_barrows_karil_s_crossbow",
+   "name": "Karil's crossbow",
+   "boss": "barrows",
+   "bossName": "Barrows (chests)",
+   "tier": "early",
+   "trophy": true,
+   "linkId": null,
+   "rate": 350,
+   "kph": 10,
+   "gp": 100000,
+   "hours": 0.2,
+   "ironHours": 35,
+   "reqSkills": {
+    "Prayer": 43
+   },
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Karil's_crossbow",
+   "note": "Barrows (chests): about 1/350 at ~10/hr, so ~35 h on average. Set rates are for a whole 4-piece set from full-run chests; single pieces are about 1/350 per chest (wiki)."
+  },
+  {
+   "xph": {
+    "Hitpoints": 8000,
+    "Magic": 12000
+   },
+   "ironXp": {
+    "Hitpoints": 280000,
+    "Magic": 420000
+   },
+   "xp": {},
+   "id": "u_barrows_torag_s_platelegs",
+   "name": "Torag's platelegs",
+   "boss": "barrows",
+   "bossName": "Barrows (chests)",
+   "tier": "early",
+   "trophy": true,
+   "linkId": null,
+   "rate": 350,
+   "kph": 10,
+   "gp": 100000,
+   "hours": 0.2,
+   "ironHours": 35,
+   "reqSkills": {
+    "Prayer": 43
+   },
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Torag's_platelegs",
+   "note": "Barrows (chests): about 1/350 at ~10/hr, so ~35 h on average. Set rates are for a whole 4-piece set from full-run chests; single pieces are about 1/350 per chest (wiki)."
+  },
+  {
+   "xph": {
+    "Hitpoints": 18000,
+    "Attack": 18000,
+    "Strength": 18000,
+    "Defence": 18000
+   },
+   "ironXp": {
+    "Hitpoints": 12600,
+    "Attack": 12600,
+    "Strength": 12600,
+    "Defence": 12600
+   },
+   "xp": {},
+   "id": "u_spiritual_mages_dragon_boots",
+   "name": "Dragon boots",
+   "boss": "spiritual_mages",
+   "bossName": "Spiritual mages (God Wars Dungeon)",
+   "tier": "early",
+   "trophy": true,
+   "linkId": null,
+   "rate": 128,
+   "kph": 180,
+   "gp": 180000,
+   "hours": 0.2,
+   "ironHours": 0.7,
+   "reqSkills": {
+    "Slayer": 83
+   },
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Dragon_boots",
+   "note": "Spiritual mages (God Wars Dungeon): about 1/128 at ~180/hr, so ~0.7 h on average. Wiki money making guide: 180 kills an hour in the Saradomin room. Needs 83 Slayer (no task needed)."
+  },
+  {
+   "xph": {
+    "Hitpoints": 24000,
+    "Attack": 24000,
+    "Strength": 24000,
+    "Defence": 24000
+   },
+   "ironXp": {
+    "Hitpoints": 400800,
+    "Attack": 400800,
+    "Strength": 400800,
+    "Defence": 400800
+   },
+   "xp": {},
+   "id": "u_basilisk_knights_basilisk_jaw",
+   "name": "Basilisk jaw",
+   "boss": "basilisk_knights",
+   "bossName": "Basilisk knights",
+   "tier": "mid",
+   "trophy": true,
+   "linkId": null,
+   "rate": 1000,
+   "kph": 60,
+   "gp": 40000000,
+   "hours": 0.2,
+   "ironHours": 16.7,
+   "reqSkills": {
+    "Slayer": 60
+   },
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Basilisk_jaw",
+   "note": "Basilisk knights: about 1/1,000 at ~60/hr, so ~16.7 h on average. Needs The Fremennik Exiles. Jaw is 1/1,000 on a basilisk task (1/5,000 off task). Kills per hour is an estimate."
+  },
+  {
+   "xph": {
+    "Hitpoints": 12000,
+    "Attack": 12000,
+    "Strength": 12000,
+    "Defence": 12000
+   },
+   "ironXp": {
+    "Hitpoints": 300000,
+    "Attack": 300000,
+    "Strength": 300000,
+    "Defence": 300000
+   },
+   "xp": {},
+   "id": "u_vyrewatch_blood_shard",
+   "name": "Blood shard",
+   "boss": "vyrewatch",
+   "bossName": "Vyrewatch Sentinels",
+   "tier": "mid",
+   "trophy": true,
+   "linkId": null,
+   "rate": 1500,
+   "kph": 60,
+   "gp": 8000000,
+   "hours": 0.2,
+   "ironHours": 25,
+   "reqQuests": [
+    "sins_of_the_father"
+   ],
+   "conf": "est",
+   "src": "https://oldschool.runescape.wiki/w/Blood_shard",
+   "note": "Vyrewatch Sentinels: about 1/1,500 at ~60/hr, so ~25 h on average. Blood shard 1/1,500 (wiki). Kills per hour is an estimate."
   },
   {
    "xph": {
@@ -13924,12 +14386,12 @@
   },
   {
    "xph": {
-    "Hitpoints": 20000,
-    "Ranged": 60000
+    "Hitpoints": 13333,
+    "Ranged": 40000
    },
    "ironXp": {
-    "Hitpoints": 342000,
-    "Ranged": 1026000
+    "Hitpoints": 341325,
+    "Ranged": 1024000
    },
    "xp": {},
    "id": "u_zulrah_tanzanite_fang",
@@ -13940,22 +14402,22 @@
    "trophy": true,
    "linkId": "g_toxic_blowpipe",
    "rate": 512,
-   "kph": 30,
+   "kph": 20,
    "gp": 2000000,
    "hours": 0.2,
-   "ironHours": 17.1,
+   "ironHours": 25.6,
    "conf": "est",
    "src": "https://oldschool.runescape.wiki/w/Tanzanite_fang",
-   "note": "Zulrah: about 1/512 at ~30/hr, so ~17.1 h on average."
+   "note": "Zulrah: about 1/512 at ~20/hr, so ~25.6 h on average."
   },
   {
    "xph": {
-    "Hitpoints": 20000,
-    "Ranged": 60000
+    "Hitpoints": 13333,
+    "Ranged": 40000
    },
    "ironXp": {
-    "Hitpoints": 342000,
-    "Ranged": 1026000
+    "Hitpoints": 341325,
+    "Ranged": 1024000
    },
    "xp": {},
    "id": "u_zulrah_magic_fang",
@@ -13966,22 +14428,22 @@
    "trophy": true,
    "linkId": null,
    "rate": 512,
-   "kph": 30,
+   "kph": 20,
    "gp": 1500000,
    "hours": 0.2,
-   "ironHours": 17.1,
+   "ironHours": 25.6,
    "conf": "est",
    "src": "https://oldschool.runescape.wiki/w/Magic_fang",
-   "note": "Zulrah: about 1/512 at ~30/hr, so ~17.1 h on average."
+   "note": "Zulrah: about 1/512 at ~20/hr, so ~25.6 h on average."
   },
   {
    "xph": {
-    "Hitpoints": 20000,
-    "Ranged": 60000
+    "Hitpoints": 13333,
+    "Ranged": 40000
    },
    "ironXp": {
-    "Hitpoints": 342000,
-    "Ranged": 1026000
+    "Hitpoints": 341325,
+    "Ranged": 1024000
    },
    "xp": {},
    "id": "u_zulrah_serpentine_visage",
@@ -13992,22 +14454,22 @@
    "trophy": true,
    "linkId": null,
    "rate": 512,
-   "kph": 30,
+   "kph": 20,
    "gp": 2000000,
    "hours": 0.2,
-   "ironHours": 17.1,
+   "ironHours": 25.6,
    "conf": "est",
    "src": "https://oldschool.runescape.wiki/w/Serpentine_visage",
-   "note": "Zulrah: about 1/512 at ~30/hr, so ~17.1 h on average."
+   "note": "Zulrah: about 1/512 at ~20/hr, so ~25.6 h on average."
   },
   {
    "xph": {
-    "Hitpoints": 20000,
-    "Ranged": 60000
+    "Hitpoints": 13333,
+    "Ranged": 40000
    },
    "ironXp": {
-    "Hitpoints": 342000,
-    "Ranged": 1026000
+    "Hitpoints": 341325,
+    "Ranged": 1024000
    },
    "xp": {},
    "id": "u_zulrah_uncut_onyx",
@@ -14018,22 +14480,22 @@
    "trophy": true,
    "linkId": null,
    "rate": 512,
-   "kph": 30,
+   "kph": 20,
    "gp": 2700000,
    "hours": 0.2,
-   "ironHours": 17.1,
+   "ironHours": 25.6,
    "conf": "est",
    "src": "https://oldschool.runescape.wiki/w/Uncut_onyx",
-   "note": "Zulrah: about 1/512 at ~30/hr, so ~17.1 h on average."
+   "note": "Zulrah: about 1/512 at ~20/hr, so ~25.6 h on average."
   },
   {
    "xph": {
-    "Hitpoints": 20000,
-    "Ranged": 60000
+    "Hitpoints": 13333,
+    "Ranged": 40000
    },
    "ironXp": {
-    "Hitpoints": 8738000,
-    "Ranged": 26214000
+    "Hitpoints": 4369224,
+    "Ranged": 13108000
    },
    "xp": {},
    "id": "u_zulrah_tanzanite_mutagen",
@@ -14043,23 +14505,23 @@
    "tier": "mid",
    "trophy": true,
    "linkId": null,
-   "rate": 13106,
-   "kph": 30,
+   "rate": 6554,
+   "kph": 20,
    "gp": 3000000,
    "hours": 0.2,
-   "ironHours": 436.9,
+   "ironHours": 327.7,
    "conf": "est",
    "src": "https://oldschool.runescape.wiki/w/Tanzanite_mutagen",
-   "note": "Zulrah: about 1/13,106 at ~30/hr, so ~436.9 h on average."
+   "note": "Zulrah: about 1/6,554 at ~20/hr, so ~327.7 h on average."
   },
   {
    "xph": {
-    "Hitpoints": 20000,
-    "Ranged": 60000
+    "Hitpoints": 13333,
+    "Ranged": 40000
    },
    "ironXp": {
-    "Hitpoints": 8738000,
-    "Ranged": 26214000
+    "Hitpoints": 4369224,
+    "Ranged": 13108000
    },
    "xp": {},
    "id": "u_zulrah_magma_mutagen",
@@ -14069,26 +14531,26 @@
    "tier": "mid",
    "trophy": true,
    "linkId": null,
-   "rate": 13106,
-   "kph": 30,
+   "rate": 6554,
+   "kph": 20,
    "gp": 3000000,
    "hours": 0.2,
-   "ironHours": 436.9,
+   "ironHours": 327.7,
    "conf": "est",
    "src": "https://oldschool.runescape.wiki/w/Magma_mutagen",
-   "note": "Zulrah: about 1/13,106 at ~30/hr, so ~436.9 h on average."
+   "note": "Zulrah: about 1/6,554 at ~20/hr, so ~327.7 h on average."
   },
   {
    "xph": {
-    "Hitpoints": 20000,
-    "Ranged": 60000
+    "Hitpoints": 13333,
+    "Ranged": 40000
    },
    "ironXp": {
-    "Hitpoints": 2000000,
+    "Hitpoints": 1999950,
     "Ranged": 6000000
    },
    "xp": {
-    "Hitpoints": 2000000,
+    "Hitpoints": 1999950,
     "Ranged": 6000000
    },
    "id": "u_zulrah_jar_of_swamp",
@@ -14099,26 +14561,26 @@
    "trophy": true,
    "linkId": null,
    "rate": 3000,
-   "kph": 30,
+   "kph": 20,
    "gp": 0,
-   "hours": 100,
-   "ironHours": 100,
+   "hours": 150,
+   "ironHours": 150,
    "conf": "est",
    "src": "https://oldschool.runescape.wiki/w/Jar_of_swamp",
-   "note": "Zulrah: about 1/3,000 at ~30/hr, so ~100 h on average. Untradeable."
+   "note": "Zulrah: about 1/3,000 at ~20/hr, so ~150 h on average. Untradeable."
   },
   {
    "xph": {
-    "Hitpoints": 20000,
-    "Ranged": 60000
+    "Hitpoints": 13333,
+    "Ranged": 40000
    },
    "ironXp": {
-    "Hitpoints": 2666000,
-    "Ranged": 7998000
+    "Hitpoints": 2666600,
+    "Ranged": 8000000
    },
    "xp": {
-    "Hitpoints": 2666000,
-    "Ranged": 7998000
+    "Hitpoints": 2666600,
+    "Ranged": 8000000
    },
    "id": "u_zulrah_pet_snakeling",
    "name": "Pet snakeling",
@@ -14128,13 +14590,13 @@
    "trophy": true,
    "linkId": null,
    "rate": 4000,
-   "kph": 30,
+   "kph": 20,
    "gp": 0,
-   "hours": 133.3,
-   "ironHours": 133.3,
+   "hours": 200,
+   "ironHours": 200,
    "conf": "est",
    "src": "https://oldschool.runescape.wiki/w/Pet_snakeling",
-   "note": "Zulrah: about 1/4,000 at ~30/hr, so ~133.3 h on average. Untradeable."
+   "note": "Zulrah: about 1/4,000 at ~20/hr, so ~200 h on average. Untradeable."
   },
   {
    "xph": {
@@ -15870,10 +16332,10 @@
     "Defence": 36000
    },
    "ironXp": {
-    "Hitpoints": 410400,
-    "Attack": 410400,
-    "Strength": 410400,
-    "Defence": 410400
+    "Hitpoints": 417600,
+    "Attack": 417600,
+    "Strength": 417600,
+    "Defence": 417600
    },
    "xp": {},
    "id": "u_cerberus_primordial_crystal",
@@ -15883,17 +16345,17 @@
    "tier": "mid",
    "trophy": true,
    "linkId": null,
-   "rate": 512,
+   "rate": 520,
    "kph": 45,
    "gp": 25000000,
    "hours": 0.2,
-   "ironHours": 11.4,
+   "ironHours": 11.6,
    "reqSkills": {
     "Slayer": 91
    },
    "conf": "est",
    "src": "https://oldschool.runescape.wiki/w/Primordial_crystal",
-   "note": "Cerberus: about 1/512 at ~45/hr, so ~11.4 h on average."
+   "note": "Cerberus: about 1/520 at ~45/hr, so ~11.6 h on average."
   },
   {
    "xph": {
@@ -15903,10 +16365,10 @@
     "Defence": 36000
    },
    "ironXp": {
-    "Hitpoints": 410400,
-    "Attack": 410400,
-    "Strength": 410400,
-    "Defence": 410400
+    "Hitpoints": 417600,
+    "Attack": 417600,
+    "Strength": 417600,
+    "Defence": 417600
    },
    "xp": {},
    "id": "u_cerberus_pegasian_crystal",
@@ -15916,17 +16378,17 @@
    "tier": "mid",
    "trophy": true,
    "linkId": null,
-   "rate": 512,
+   "rate": 520,
    "kph": 45,
    "gp": 20000000,
    "hours": 0.2,
-   "ironHours": 11.4,
+   "ironHours": 11.6,
    "reqSkills": {
     "Slayer": 91
    },
    "conf": "est",
    "src": "https://oldschool.runescape.wiki/w/Pegasian_crystal",
-   "note": "Cerberus: about 1/512 at ~45/hr, so ~11.4 h on average."
+   "note": "Cerberus: about 1/520 at ~45/hr, so ~11.6 h on average."
   },
   {
    "xph": {
@@ -15936,10 +16398,10 @@
     "Defence": 36000
    },
    "ironXp": {
-    "Hitpoints": 410400,
-    "Attack": 410400,
-    "Strength": 410400,
-    "Defence": 410400
+    "Hitpoints": 417600,
+    "Attack": 417600,
+    "Strength": 417600,
+    "Defence": 417600
    },
    "xp": {},
    "id": "u_cerberus_eternal_crystal",
@@ -15949,17 +16411,17 @@
    "tier": "mid",
    "trophy": true,
    "linkId": null,
-   "rate": 512,
+   "rate": 520,
    "kph": 45,
    "gp": 3000000,
    "hours": 0.2,
-   "ironHours": 11.4,
+   "ironHours": 11.6,
    "reqSkills": {
     "Slayer": 91
    },
    "conf": "est",
    "src": "https://oldschool.runescape.wiki/w/Eternal_crystal",
-   "note": "Cerberus: about 1/512 at ~45/hr, so ~11.4 h on average."
+   "note": "Cerberus: about 1/520 at ~45/hr, so ~11.6 h on average."
   },
   {
    "xph": {
@@ -15969,10 +16431,10 @@
     "Defence": 36000
    },
    "ironXp": {
-    "Hitpoints": 410400,
-    "Attack": 410400,
-    "Strength": 410400,
-    "Defence": 410400
+    "Hitpoints": 417600,
+    "Attack": 417600,
+    "Strength": 417600,
+    "Defence": 417600
    },
    "xp": {},
    "id": "u_cerberus_smouldering_stone",
@@ -15982,17 +16444,17 @@
    "tier": "mid",
    "trophy": true,
    "linkId": null,
-   "rate": 512,
+   "rate": 520,
    "kph": 45,
    "gp": 8000000,
    "hours": 0.2,
-   "ironHours": 11.4,
+   "ironHours": 11.6,
    "reqSkills": {
     "Slayer": 91
    },
    "conf": "est",
    "src": "https://oldschool.runescape.wiki/w/Smouldering_stone",
-   "note": "Cerberus: about 1/512 at ~45/hr, so ~11.4 h on average."
+   "note": "Cerberus: about 1/520 at ~45/hr, so ~11.6 h on average."
   },
   {
    "xph": {
@@ -16338,8 +16800,8 @@
     "Ranged": 110000
    },
    "ironXp": {
-    "Hitpoints": 755340,
-    "Ranged": 2266000
+    "Hitpoints": 751674,
+    "Ranged": 2255000
    },
    "xp": {},
    "id": "u_hydra_hydra_tail",
@@ -16349,17 +16811,17 @@
    "tier": "end",
    "trophy": true,
    "linkId": null,
-   "rate": 514,
+   "rate": 513,
    "kph": 25,
    "gp": 500000,
    "hours": 0.2,
-   "ironHours": 20.6,
+   "ironHours": 20.5,
    "reqSkills": {
     "Slayer": 95
    },
    "conf": "est",
    "src": "https://oldschool.runescape.wiki/w/Hydra_tail",
-   "note": "Alchemical Hydra: about 1/514 at ~25/hr, so ~20.6 h on average."
+   "note": "Alchemical Hydra: about 1/513 at ~25/hr, so ~20.5 h on average."
   },
   {
    "xph": {
@@ -21230,5 +21692,232 @@
    ]
   }
  ],
- "exportedAt": "2026-12-17T19:14:38.576Z"
+ "setupLinks": {
+  "Dragon boots": [
+   "u_spiritual_mages_dragon_boots"
+  ],
+  "Serpentine helm": [
+   "u_zulrah_serpentine_visage"
+  ],
+  "Trident of the swamp": [
+   "g_trident_seas",
+   "u_zulrah_magic_fang"
+  ],
+  "Ferocious gloves": [
+   "u_hydra_hydra_leather"
+  ],
+  "Neitiznot faceguard": [
+   "u_basilisk_knights_basilisk_jaw"
+  ],
+  "Amulet of blood fury": [
+   "g_amulet_fury",
+   "u_vyrewatch_blood_shard"
+  ],
+  "Amulet of rancour": [
+   "g_amulet_torture",
+   "u_araxxor_araxyte_fang"
+  ],
+  "Primordial boots": [
+   "u_cerberus_primordial_crystal"
+  ],
+  "Pegasian boots": [
+   "u_cerberus_pegasian_crystal"
+  ],
+  "Eternal boots": [
+   "u_cerberus_eternal_crystal"
+  ],
+  "Ultor ring": [
+   "u_vardorvis_ultor_vestige",
+   "u_vardorvis_chromium_ingot*3"
+  ],
+  "Venator ring": [
+   "u_leviathan_venator_vestige",
+   "u_leviathan_chromium_ingot*3"
+  ],
+  "Magus ring": [
+   "u_duke_magus_vestige",
+   "u_duke_chromium_ingot*3"
+  ],
+  "Bellator ring": [
+   "u_whisperer_bellator_vestige",
+   "u_whisperer_chromium_ingot*3"
+  ],
+  "Soulreaper axe": [
+   "u_vardorvis_executioner_s_axe_head",
+   "u_leviathan_leviathan_s_lure",
+   "u_whisperer_siren_s_staff",
+   "u_duke_eye_of_the_duke"
+  ],
+  "Avernic defender": [
+   "g_dragon_defender",
+   "u_tob_avernic_defender_hilt"
+  ],
+  "Masori mask (f)": [
+   "u_toa_masori_mask",
+   "u_kreearra_armadyl_helmet"
+  ],
+  "Masori body (f)": [
+   "u_toa_masori_body",
+   "u_kreearra_armadyl_chestplate"
+  ],
+  "Masori chaps (f)": [
+   "u_toa_masori_chaps",
+   "u_kreearra_armadyl_chainskirt"
+  ],
+  "Elidinis' ward (f)": [
+   "u_toa_elidinis_ward",
+   "u_corp_arcane_sigil"
+  ],
+  "Crystal helm": [
+   "g_crystal_armour"
+  ],
+  "Crystal body": [
+   "g_crystal_armour"
+  ],
+  "Crystal legs": [
+   "g_crystal_armour"
+  ],
+  "Blade of Saeldor": [
+   "u_gauntlet_enhanced_crystal_weapon_seed"
+  ],
+  "Harmonised Nightmare staff": [
+   "u_nightmare_nightmare_staff",
+   "u_nightmare_harmonised_orb"
+  ],
+  "Dragonfire ward": [
+   "u_vorkath_skeletal_visage"
+  ],
+  "Dragonfire shield": [
+   "u_vorkath_draconic_visage"
+  ],
+  "Arcane spirit shield": [
+   "u_corp_spirit_shield",
+   "u_corp_arcane_sigil"
+  ],
+  "Spectral spirit shield": [
+   "u_corp_spirit_shield",
+   "u_corp_spectral_sigil"
+  ],
+  "Elysian spirit shield": [
+   "u_corp_spirit_shield",
+   "u_corp_elysian_sigil"
+  ],
+  "Odium ward": [
+   "u_chaos_fanatic_odium_shard_1",
+   "u_crazy_arch_odium_shard_2",
+   "u_scorpia_odium_shard_3"
+  ],
+  "Malediction ward": [
+   "u_chaos_fanatic_malediction_shard_1",
+   "u_crazy_arch_malediction_shard_2",
+   "u_scorpia_malediction_shard_3"
+  ],
+  "Ring of the gods (i)": [
+   "u_vetion_ring_of_the_gods"
+  ],
+  "Archers ring (i)": [
+   "u_dk_supreme_archers_ring"
+  ],
+  "Seers ring (i)": [
+   "u_dk_prime_seers_ring"
+  ],
+  "Ring of suffering (i)": [
+   "g_suffering"
+  ],
+  "Abyssal bludgeon": [
+   "u_sire_abyssal_bludgeon"
+  ],
+  "Zamorakian hasta": [
+   "u_kril_zamorakian_spear"
+  ],
+  "Bandos chestplate": [
+   "g_bandos"
+  ],
+  "Bandos tassets": [
+   "g_bandos"
+  ],
+  "Guardian boots": [
+   "u_graardor_bandos_boots",
+   "u_grotesque_black_tourmaline_core"
+  ],
+  "Blood Moon tassets": [
+   "g_blood_moon"
+  ],
+  "Blood Moon chestplate": [
+   "g_blood_moon"
+  ],
+  "Eclipse atlatl": [
+   "g_eclipse_moon"
+  ],
+  "Eye of Ayak": [
+   "u_doom_eye_of_ayak"
+  ],
+  "Confliction gauntlets": [
+   "g_tormented",
+   "u_doom_mokhaiotl_cloth"
+  ],
+  "Twinflame staff": [
+   "u_royal_titans_fire_element_staff_crown",
+   "u_royal_titans_ice_element_staff_crown"
+  ],
+  "Ava's assembler": [
+   "g_avas_accumulator",
+   "u_vorkath_vorkath_s_head"
+  ],
+  "Bow of Faerdhinen": [
+   "g_bowfa"
+  ],
+  "Slayer helmet (i)": [
+   "g_black_mask_i"
+  ],
+  "Black mask (i)": [
+   "g_black_mask_i"
+  ],
+  "Black d'hide chaps": [
+   "g_black_dhide"
+  ],
+  "Black d'hide vambraces": [
+   "g_black_dhide"
+  ],
+  "Amulet of torture": [
+   "g_amulet_torture"
+  ],
+  "Hueycoatl hide coif": [
+   "u_hueycoatl_hueycoatl_hide"
+  ],
+  "Hueycoatl hide body": [
+   "u_hueycoatl_hueycoatl_hide"
+  ],
+  "Hueycoatl hide chaps": [
+   "u_hueycoatl_hueycoatl_hide"
+  ],
+  "Ahrim's hood": [
+   "u_barrows_ahrim_s_hood"
+  ],
+  "Ahrim's robetop": [
+   "u_barrows_ahrim_s_robetop"
+  ],
+  "Ahrim's robeskirt": [
+   "u_barrows_ahrim_s_robeskirt"
+  ],
+  "Ahrim's staff": [
+   "u_barrows_ahrim_s_staff"
+  ],
+  "Karil's coif": [
+   "u_barrows_karil_s_coif"
+  ],
+  "Karil's leathertop": [
+   "u_barrows_karil_s_leathertop"
+  ],
+  "Karil's leatherskirt": [
+   "u_barrows_karil_s_leatherskirt"
+  ],
+  "Karil's crossbow": [
+   "u_barrows_karil_s_crossbow"
+  ],
+  "Torag's platelegs": [
+   "u_barrows_torag_s_platelegs"
+  ]
+ },
+ "exportedAt": "2026-12-17T22:29:25.507Z"
 }

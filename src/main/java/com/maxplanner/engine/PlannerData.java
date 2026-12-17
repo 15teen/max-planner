@@ -31,6 +31,8 @@ public final class PlannerData
 	/** Gear setups (display only): Slayer progression by style, recommended gear per boss. */
 	public final List<JsonObject> slayerSetups = new ArrayList<>();
 	public final List<JsonObject> bossSetups = new ArrayList<>();
+	/** Setup item name -> the drops/gear ids it needs ("id*3" = three of that drop). */
+	public JsonObject setupLinks = new JsonObject();
 	public final List<Model.Item> items = new ArrayList<>();
 	public final Map<String, Model.Goal> goals = new LinkedHashMap<>();
 	/** method id -> [rating, seconds or null, note] */
@@ -60,6 +62,10 @@ public final class PlannerData
 		addAll(root, "groupTasks", d.groupTasks);
 		addAll(root, "slayerSetups", d.slayerSetups);
 		addAll(root, "bossSetups", d.bossSetups);
+		if (root.has("setupLinks"))
+		{
+			d.setupLinks = root.getAsJsonObject("setupLinks");
+		}
 		if (root.has("items"))
 		{
 			for (JsonElement e : root.getAsJsonArray("items"))
@@ -145,7 +151,7 @@ public final class PlannerData
 		return has(o, k) ? o.get(k).getAsString() : null;
 	}
 
-	static double num(JsonObject o, String k, double d)
+	public static double num(JsonObject o, String k, double d)
 	{
 		return has(o, k) ? o.get(k).getAsDouble() : d;
 	}
