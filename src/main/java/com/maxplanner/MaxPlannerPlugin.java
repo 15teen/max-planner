@@ -26,6 +26,8 @@ import net.runelite.api.Item;
 import net.runelite.api.ItemComposition;
 import net.runelite.api.ItemContainer;
 import net.runelite.api.Skill;
+import net.runelite.api.ChatMessageType;
+import net.runelite.api.events.ChatMessage;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.GameTick;
 import net.runelite.api.events.ItemContainerChanged;
@@ -199,7 +201,36 @@ public class MaxPlannerPlugin extends Plugin
 			pushTracker();
 		}
 		Integer lvBefore = levels.put(name, e.getLevel());
-		if (lvBefore != null && e.getLevel() > lvBefore && snapshot != null && prefs.replanOnLevelUp())
+		if (lvBefore != null && e.getLevel() > lvBefore && snapshot != null && (prefs.replanOnLevelUp() || finishesNowStep(name, e.getLevel())))
+		{
+			readPending = true;
+			levelUpPending = true;
+		}
+	}
+
+	/** Auto-advance: the level that ends the step you're on always moves the plan on. */
+	private boolean finishesNowStep(String skill, int level)
+	{
+		Model.Plan p = lastPlan;
+		if (p == null || p.steps.isEmpty())
+		{
+			return false;
+		}
+		Model.Step s = p.steps.get(0);
+		Integer to = s.to.get(skill);
+		return "train".equals(s.kind) && skill.equals(s.skill) && to != null && level >= to;
+	}
+
+	/** Auto-advance for quests and diaries: re-read the account when one is completed. */
+	@Subscribe
+	public void onChatMessage(ChatMessage e)
+	{
+		if (snapshot == null || (e.getType() != ChatMessageType.GAMEMESSAGE && e.getType() != ChatMessageType.SPAM))
+		{
+			return;
+		}
+		String m = e.getMessage().toLowerCase(Locale.ROOT);
+		if (m.contains("quest complete") || m.contains("completed a quest") || m.contains("achievement diary"))
 		{
 			readPending = true;
 			levelUpPending = true;
@@ -419,14 +450,25 @@ public class MaxPlannerPlugin extends Plugin
 				lastPlan = plan;
 				lastMode = o.mode;
 				expectedNow = expected;
-				if (notifyNextStep && before != null && first != null && !before.steps.isEmpty()
-					&& !key(before.steps.get(0)).equals(key(first)))
+				boolean moved = before != null && first != null && !before.steps.isEmpty()
+					&& !key(before.steps.get(0)).equals(key(first));
+				String doneMsg = moved ? "Done: " + MaxPlannerPanel.stepTitle(before.steps.get(0)) + ". Now: " + MaxPlannerPanel.stepTitle(first) : null;
+				if (notifyNextStep && moved)
 				{
 					notifier.notify("Max Planner: next step is " + MaxPlannerPanel.stepTitle(first)
 						+ ("train".equals(first.kind) ? " (" + first.name + ")" : ""));
 				}
 				long ms = System.currentTimeMillis() - t;
-				SwingUtilities.invokeLater(() -> panel.showPlan(plan, gear, o, ms));
+				Map<String, Long> held = supplies();
+				panel.setOwned(AccountReader.resources(held), AccountReader.coins(held));
+				SwingUtilities.invokeLater(() ->
+				{
+					panel.showPlan(plan, gear, o, ms);
+					if (doneMsg != null)
+					{
+						panel.setStatus(doneMsg);
+					}
+				});
 				clientThread.invokeLater(this::pushTracker);
 				if (prefs.deepSearch() && o.settings.autoQuests)
 				{
@@ -448,10 +490,27 @@ public class MaxPlannerPlugin extends Plugin
 		long t = System.currentTimeMillis();
 		Planner.Options o = quick.copy();
 		o.deepSearch = true;
-		Model.Plan plan = Planner.planRoute(o);
+		Model.Plan deep = Planner.planRoute(o);
 		if (generation.get() != gen)
 		{
 			return;
+		}
+		// then re-weigh each skill by what it really cost in that route and plan again
+		SwingUtilities.invokeLater(() -> panel.setStatus("Re-weighing skills by what they really cost…"));
+		Planner.Options lo = o.copy();
+		lo.deepSearch = false;
+		lo.disabledIds = new ArrayList<>(o.disabledIds);
+		lo.disabledIds.addAll(deep.skipped);
+		Model.Plan learned = Planner.learnPrices(lo, deep, 2);
+		if (generation.get() != gen)
+		{
+			return;
+		}
+		boolean relearned = learned != deep;
+		Model.Plan plan = relearned ? learned : deep;
+		if (relearned)
+		{
+			plan.skipped.addAll(deep.skipped);
 		}
 		long ms = System.currentTimeMillis() - t;
 		plan.soloHours = quickPlan.soloHours;
@@ -481,7 +540,7 @@ public class MaxPlannerPlugin extends Plugin
 					}
 				}
 			}
-			panel.setStatus(String.format(Locale.US, "Found a route %.1f h faster%s", saved, why));
+			panel.setStatus(String.format(Locale.US, "Found a route %.1f h faster%s%s", saved, why, relearned ? " (skills re-weighed)" : ""));
 		});
 		clientThread.invokeLater(this::pushTracker);
 	}

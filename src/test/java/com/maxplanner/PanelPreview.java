@@ -51,6 +51,9 @@ public class PanelPreview
 		void customMethods(List<JsonObject> v) { custom = v; }
 		Set<String> manualDone() { return new LinkedHashSet<>(done); }
 		void manualDone(Set<String> v) { done = v; }
+		Set<String> items = new LinkedHashSet<>(Arrays.asList("Abyssal whip"));
+		Set<String> itemWish() { return new LinkedHashSet<>(items); }
+		void itemWish(Set<String> v) { items = v; }
 		boolean countBank() { return true; }
 		boolean deepSearch() { return true; }
 		boolean birdhouses() { return true; }
@@ -103,6 +106,7 @@ public class PanelPreview
 		{
 			MaxPlannerPanel p = new MaxPlannerPanel(null, data, prefs);
 			p.setAccount(snap, false);
+			p.setOwned(o.startStock, 0);
 			p.showPlan(plan, gear, o, 1234);
 			MaxPlannerPlugin.Tracker tr = new MaxPlannerPlugin.Tracker();
 			for (Model.Step st : plan.steps)
@@ -155,6 +159,20 @@ public class PanelPreview
 				{
 					throw new RuntimeException(e);
 				}
+			}
+			// the whole Gear tab, tall, to show the gear setups
+			tabs.setSelectedIndex(1);
+			p.setSize(242, 4000);
+			layout(p);
+			BufferedImage gt = new BufferedImage(242, 4000, BufferedImage.TYPE_INT_RGB);
+			p.paint(gt.getGraphics());
+			try
+			{
+				ImageIO.write(gt, "png", new File(args[0] + "/gear-tall.png"));
+			}
+			catch (Exception e)
+			{
+				throw new RuntimeException(e);
 			}
 			// the whole plan tab, tall, to show the step cards
 			tabs.setSelectedIndex(0);

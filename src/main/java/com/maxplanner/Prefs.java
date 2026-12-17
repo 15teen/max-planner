@@ -147,6 +147,18 @@ class Prefs
 		set("wishlist", join(v));
 	}
 
+	/** Gear goals ticked in Gear setups that the planner has no data for (names, '|' separated). */
+	Set<String> itemWish()
+	{
+		String s = get("itemWish", "");
+		return s.isEmpty() ? new LinkedHashSet<>() : new LinkedHashSet<>(Arrays.asList(s.split("\\|")));
+	}
+
+	void itemWish(Set<String> v)
+	{
+		set("itemWish", String.join("|", v));
+	}
+
 	Set<String> disabled()
 	{
 		return split(get("disabledMethods", ""));

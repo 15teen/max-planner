@@ -1133,7 +1133,7 @@ public final class Planner
 
 	static final class Sim
 	{
-		double time, hours, trainH, actionH, goldH, birdH, birdRuns, helperH, supplyH;
+		double time, hours, trainH, actionH, goldH, birdH, birdRuns, herbRuns, helperH, supplyH;
 		double[] birdXp = new double[Xp.N];
 		double[] gatherXp = new double[Xp.N];
 		List<LogEntry> log;
@@ -1154,9 +1154,16 @@ public final class Planner
 		}
 		Set<String> have = new HashSet<>(initHave);
 		double[] price = computePrices(ctx, xp);
+		if (!ctx.s.priceMult.isEmpty())
+		{
+			for (int i = 0; i < Xp.N; i++)
+			{
+				price[i] *= ctx.s.priceMult.getOrDefault(Xp.SKILLS[i], 1.0);
+			}
+		}
 		double rate = ctx.rate;
 		double[] bank = {ctx.startGp};
-		double trainH = 0, actionH = 0, goldH = 0, birdH = 0, birdRuns = 0, effortH = 0;
+		double trainH = 0, actionH = 0, goldH = 0, birdH = 0, birdRuns = 0, herbRuns = 0, effortH = 0;
 		// Group Ironman: helpers gather supplies while the main plays (helpers x share x main hours
 		// so far); whatever they can't cover in time the main gathers itself
 		double helperH = 0, supplyH = 0;
@@ -1492,6 +1499,39 @@ public final class Planner
 					}
 				}
 			}
+			// 5b. herb runs in the same daily loop: Farming XP, and herbs for Herblore
+			if (ctx.birdhouses)
+			{
+				int fa = Xp.idx("Farming");
+				int[] ht = null;
+				for (int[] t : HERB_TIERS)
+				{
+					if (lv[fa] >= t[0])
+					{
+						ht = t;
+						break;
+					}
+				}
+				if (ht != null && (lv[fa] < ctx.target[fa] || demand.getOrDefault("herbs", 0.0) > stock.getOrDefault("herbs", 0.0)))
+				{
+					double runs = h * HERB_RUNS_PER_HOUR;
+					herbRuns += runs;
+					birdH += runs * HERB_RUN_HOURS;
+					if (!ctx.iron())
+					{
+						goldH += spend(bank, runs * HERB_RUN_GP, rate);
+					}
+					stock.merge("herbs", runs * HERBS_PER_RUN, Double::sum);
+					made.merge("herbs", runs * HERBS_PER_RUN, Double::sum);
+					if (lv[fa] < ctx.target[fa])
+					{
+						double fx = runs * ht[1];
+						xp[fa] += fx;
+						birdXp[fa] += fx;
+						lv[fa] = Xp.levelForXp(xp[fa]);
+					}
+				}
+			}
 			if (le != null)
 			{
 				le.type = "train";
@@ -1541,6 +1581,7 @@ public final class Planner
 		r.hours = trainH + actionH + goldH + birdH;
 		r.birdH = birdH;
 		r.birdRuns = birdRuns;
+		r.herbRuns = herbRuns;
 		r.birdXp = birdXp;
 		r.gatherXp = gatherXp;
 		r.trainH = trainH;
@@ -1562,6 +1603,12 @@ public final class Planner
 	/** One run an hour (houses fill in about 50 minutes), about 80 seconds each (wiki). */
 	static final double BIRD_RUNS_PER_HOUR = 1.0;
 	static final double BIRD_RUN_HOURS = 80 / 3600.0;
+	/** Herb runs (daily loop): [Farming level, Farming XP per run], best first. Same as the website. */
+	static final int[][] HERB_TIERS = {{62, 5250}, {38, 2290}, {32, 1630}};
+	static final double HERB_RUNS_PER_HOUR = 1 / 1.5;
+	static final double HERB_RUN_HOURS = 5 / 60.0;
+	static final double HERBS_PER_RUN = 48;
+	static final double HERB_RUN_GP = 25000;
 	/**
 	 * Bird houses from the wiki (after the 19 August 2026 change): Hunter level to place, Crafting
 	 * level to build, Hunter XP and Crafting XP per house.
@@ -1836,6 +1883,54 @@ public final class Planner
 	{
 		Set<String> plan;
 		Sim best;
+	}
+
+	/**
+	 * Learned skill prices: compare the hours each skill really took in a plan (training plus the
+	 * gold or gathering for it) with what the starting prices assumed, and plan again with prices
+	 * scaled by that ratio. Keeps the best plan. Same as the website's learnPrices.
+	 */
+	public static Model.Plan learnPrices(Options o, Model.Plan base, int rounds)
+	{
+		Ctx ctx = buildContext(o.data, o.mode, o.settings, o.customMethods, o.disabledIds, null, new ArrayList<>());
+		double[] init = o.xp.clone();
+		double[] p0 = computePrices(ctx, init);
+		Model.Plan best = base, cur = base;
+		Map<String, Double> mult = new LinkedHashMap<>(o.settings.priceMult);
+		for (int r = 0; r < rounds; r++)
+		{
+			Map<String, Double> actual = new HashMap<>();
+			for (Model.Step s : cur.steps)
+			{
+				if ("train".equals(s.kind))
+				{
+					actual.merge(s.skill, s.hours + s.goldHours + s.helperHours - s.bonusHours, Double::sum);
+				}
+			}
+			Map<String, Double> next = new LinkedHashMap<>();
+			for (int i = 0; i < Xp.N; i++)
+			{
+				String sk = Xp.SKILLS[i];
+				double m = mult.getOrDefault(sk, 1.0);
+				double assumed = p0[i] * Math.max(0, Xp.xpForLevel(ctx.target[i]) - init[i]) * m;
+				Double a = actual.get(sk);
+				if (!(assumed > 0) || a == null || !(a > 0))
+				{
+					continue;
+				}
+				next.put(sk, Math.max(0.5, Math.min(2, m * Math.sqrt(a / assumed))));
+			}
+			mult = next;
+			Options q = o.copy();
+			q.settings = o.settings.copy();
+			q.settings.priceMult = mult;
+			cur = planRoute(q);
+			if (cur.stuck.size() <= best.stuck.size() && cur.score < best.score)
+			{
+				best = cur;
+			}
+		}
+		return best;
 	}
 
 	public static Model.Plan planRoute(Options o)
@@ -2628,6 +2723,7 @@ public final class Planner
 		out.training = round2(run.trainH);
 		out.birdhouseHours = round2(run.birdH);
 		out.birdhouseRuns = Math.round(run.birdRuns);
+		out.herbRuns = Math.round(run.herbRuns);
 		for (int i = 0; i < Xp.N; i++)
 		{
 			if (run.gatherXp[i] > 0)

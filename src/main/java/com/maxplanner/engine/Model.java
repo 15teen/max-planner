@@ -133,6 +133,8 @@ public final class Model
 		public Double gimRank;
 		/** Route style: 0 = fastest; 0.3 / 0.5 = an hour of High-AFK training counts 30% / 50% lighter. */
 		public double afkWeight = 0;
+		/** Learned skill prices (internal): scales the planner's value of an XP in each skill. */
+		public Map<String, Double> priceMult = new LinkedHashMap<>();
 
 		public Settings copy()
 		{
@@ -147,6 +149,7 @@ public final class Model
 			o.helperShare = helperShare;
 			o.gimRank = gimRank;
 			o.afkWeight = afkWeight;
+			o.priceMult = priceMult;
 			return o;
 		}
 	}
@@ -202,6 +205,8 @@ public final class Model
 		/** Bird house runs done in the background (plugin option): hours, runs and XP by skill. */
 		public double birdhouseHours;
 		public long birdhouseRuns;
+		/** Herb runs in the daily loop (with bird houses). */
+		public long herbRuns;
 		public final Map<String, Double> birdhouseXp = new LinkedHashMap<>();
 		/** Ironman: XP from gathering supplies yourself (method gatherXp), by skill. */
 		public final Map<String, Double> gatherXp = new LinkedHashMap<>();

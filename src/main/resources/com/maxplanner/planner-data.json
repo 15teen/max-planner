@@ -3203,16 +3203,40 @@
     ],
     [
      90,
-     -230000
+     -960000
     ]
    ],
+   "consumes": {
+    "herbs": [
+     [
+      3,
+      1000
+     ],
+     [
+      38,
+      2500
+     ],
+     [
+      66,
+      3000
+     ],
+     [
+      81,
+      2500
+     ],
+     [
+      90,
+      2166
+     ]
+    ]
+   },
    "req": {
     "quests": [
      "druidic_ritual"
     ]
    },
    "conf": "derived",
-   "note": "Picks the cheaper potion per level band from the wiki table (gp/XP x XP/hr).",
+   "note": "Picks the cheaper potion per level band from the wiki table (gp/XP x XP/hr). From 90: super combat potions, 150 XP each and about 442 gp lost per potion after tax (wiki item page, 17 Dec).",
    "src": "https://oldschool.runescape.wiki/w/Herblore_training"
   },
   {
@@ -3284,6 +3308,61 @@
    },
    "conf": "derived",
    "src": "https://oldschool.runescape.wiki/w/Herblore_training"
+  },
+  {
+   "id": "he_mixology",
+   "skill": "Herblore",
+   "name": "Mastering Mixology",
+   "lo": 60,
+   "hi": 99,
+   "xph": [
+    [
+     60,
+     30000
+    ],
+    [
+     77.9,
+     38000
+    ],
+    [
+     78,
+     42000
+    ],
+    [
+     80.9,
+     42000
+    ],
+    [
+     81,
+     45000
+    ],
+    [
+     99,
+     45000
+    ]
+   ],
+   "gph": -120000,
+   "ironGph": -60000,
+   "consumes": {
+    "herbs": [
+     [
+      60,
+      300
+     ],
+     [
+      81,
+      400
+     ]
+    ]
+   },
+   "req": {
+    "quests": [
+     "children_of_the_sun"
+    ]
+   },
+   "conf": "derived",
+   "note": "Wiki: about 45k XP an hour passively at 81 (70k with every speedup), far more XP per herb than potions because cheap herbs work (guam paste 74-132 XP per herb). Lower levels and costs are estimates; for Ironmen herbs are the bottleneck, which is why it is worth it.",
+   "src": "https://oldschool.runescape.wiki/w/Mastering_Mixology"
   },
   {
    "id": "pr_altar",
@@ -7933,6 +8012,13 @@
    "conf": "est",
    "src": "https://oldschool.runescape.wiki/w/Module:GEPrices/data.json",
    "note": "Blend of sapphire 186, emerald 408, ruby 916, diamond 2,176 gp, weighted to what you cut while training."
+  },
+  {
+   "id": "herbs",
+   "name": "Herbs (from herb runs)",
+   "price": 1000,
+   "conf": "est",
+   "note": "Mixed ranarr, toadflax and snapdragon from your own herb runs, valued at about 1,000 gp each."
   },
   {
    "id": "dragon_bones",
@@ -20098,6 +20184,10 @@
    "Medium",
    15
   ],
+  "he_mixology": [
+   "Low",
+   3
+  ],
   "pr_altar": [
    "Medium",
    30
@@ -20308,5 +20398,837 @@
    "Varies by task: some tasks are very AFK, others are not."
   ]
  },
- "exportedAt": "2026-12-16T22:26:18.144Z"
+ "slayerSetups": [
+  {
+   "style": "Melee",
+   "src": "https://oldschool.runescape.wiki/w/Guide:Melee_Gear_Progression",
+   "stages": [
+    {
+     "name": "Combat 40+ (members)",
+     "items": [
+      "Rune full helm",
+      "Ardougne cloak 1",
+      "Amulet of strength",
+      "Rune scimitar",
+      "Rune platebody",
+      "Rune platelegs",
+      "Combat bracelet",
+      "Rune boots",
+      "Explorer's ring 1"
+     ]
+    },
+    {
+     "name": "Before Recipe for Disaster",
+     "items": [
+      "Berserker helm",
+      "Ardougne cloak 2",
+      "Dragon scimitar",
+      "Fighter torso",
+      "Rune platelegs",
+      "Combat bracelet",
+      "Rune boots"
+     ]
+    },
+    {
+     "name": "After Recipe for Disaster",
+     "items": [
+      "Helm of Neitiznot",
+      "Dragon scimitar",
+      "Fighter torso",
+      "Barrows gloves",
+      "Explorer's ring 2"
+     ]
+    },
+    {
+     "name": "Combat 65+",
+     "items": [
+      "Helm of Neitiznot",
+      "Mixed hide cape",
+      "Dragon scimitar",
+      "Dragon defender",
+      "Dragon platelegs",
+      "Barrows gloves",
+      "Dragon boots",
+      "Berserker ring (i)"
+     ]
+    },
+    {
+     "name": "Combat 70+",
+     "items": [
+      "Fire cape",
+      "Amulet of fury",
+      "Abyssal whip",
+      "Dragon defender",
+      "Torag's platelegs",
+      "Dragon boots",
+      "Berserker ring (i)"
+     ]
+    },
+    {
+     "name": "Combat 75+",
+     "items": [
+      "Serpentine helm",
+      "Fire cape",
+      "Amulet of fury",
+      "Abyssal tentacle"
+     ]
+    },
+    {
+     "name": "Combat 80+",
+     "items": [
+      "Amulet of torture",
+      "Blood Moon tassets",
+      "Ferocious gloves"
+     ]
+    },
+    {
+     "name": "Combat 90+",
+     "items": [
+      "Neitiznot faceguard",
+      "Amulet of rancour",
+      "Rada's blessing 4"
+     ]
+    },
+    {
+     "name": "Combat 95+",
+     "items": [
+      "Infernal cape",
+      "Ghrazi rapier",
+      "Primordial boots",
+      "Ultor ring"
+     ]
+    },
+    {
+     "name": "End game",
+     "items": [
+      "Torva full helm",
+      "Torva platebody",
+      "Torva platelegs",
+      "Osmumten's fang",
+      "Scythe of Vitur",
+      "Avernic defender",
+      "Avernic treads",
+      "Bellator ring"
+     ]
+    }
+   ]
+  },
+  {
+   "style": "Ranged",
+   "src": "https://oldschool.runescape.wiki/w/Guide:Ranged_Gear_Progression",
+   "stages": [
+    {
+     "name": "Level 40 (before Recipe for Disaster)",
+     "items": [
+      "Snakeskin bandana",
+      "Ava's attractor",
+      "Amulet of power",
+      "Dorgeshuun crossbow",
+      "Green d'hide body",
+      "Green d'hide chaps",
+      "Green d'hide vambraces",
+      "Snakeskin boots"
+     ]
+    },
+    {
+     "name": "Level 50 (after Recipe for Disaster)",
+     "items": [
+      "Archer helm",
+      "Ava's accumulator",
+      "Amulet of glory",
+      "Rune arrow",
+      "Magic shortbow",
+      "Blue d'hide body",
+      "Blue d'hide chaps",
+      "Barrows gloves"
+     ]
+    },
+    {
+     "name": "Level 60",
+     "items": [
+      "Amethyst arrow",
+      "Magic shortbow (i)",
+      "Mixed hide top",
+      "Mixed hide legs",
+      "Mixed hide boots"
+     ]
+    },
+    {
+     "name": "Level 70",
+     "items": [
+      "Necklace of Fangs",
+      "Moonlight antler bolts",
+      "Hunters' sunlight crossbow",
+      "Black d'hide body",
+      "Book of Law",
+      "Black d'hide chaps",
+      "Explorer's ring 3"
+     ]
+    },
+    {
+     "name": "Level 70 (dragonhide)",
+     "items": [
+      "Guthix coif",
+      "Ruby dragon bolts (e)",
+      "Dragon crossbow",
+      "Guthix d'hide body",
+      "Guthix chaps",
+      "Guthix d'hide boots",
+      "Antler guard"
+     ]
+    },
+    {
+     "name": "Level 75",
+     "items": [
+      "Hueycoatl hide coif",
+      "Ava's assembler",
+      "Necklace of anguish",
+      "Toxic blowpipe",
+      "Hueycoatl hide body",
+      "Hueycoatl hide chaps"
+     ]
+    },
+    {
+     "name": "Level 80",
+     "items": [
+      "Masori mask",
+      "Masori body",
+      "Masori chaps"
+     ]
+    },
+    {
+     "name": "Level 85+",
+     "items": [
+      "Crystal helm",
+      "Dizana's quiver",
+      "Bow of Faerdhinen",
+      "Crystal body",
+      "Crystal legs",
+      "Explorer's ring 4"
+     ]
+    },
+    {
+     "name": "End game",
+     "items": [
+      "Masori mask (f)",
+      "Masori body (f)",
+      "Masori chaps (f)",
+      "Necklace of rupture",
+      "Zaryte vambraces",
+      "Venator ring",
+      "Twisted bow",
+      "Ascension crossbows"
+     ]
+    }
+   ]
+  },
+  {
+   "style": "Magic",
+   "src": "https://oldschool.runescape.wiki/w/Guide:Magic_Gear_Progression",
+   "stages": [
+    {
+     "name": "Level 40",
+     "items": [
+      "Mystic hat",
+      "Mystic robe top",
+      "Mystic robe bottom",
+      "Book of Darkness",
+      "Mystic boots",
+      "Combat bracelet"
+     ]
+    },
+    {
+     "name": "Level 60 (after Recipe for Disaster)",
+     "items": [
+      "Bloodbark helm",
+      "Ardougne cloak 2",
+      "Amulet of glory",
+      "Iban's staff (u)",
+      "Bloodbark body",
+      "Bloodbark legs",
+      "Barrows gloves",
+      "Bloodbark boots"
+     ]
+    },
+    {
+     "name": "Level 70+ (Ancient Magicks)",
+     "items": [
+      "Saradomin cape",
+      "Occult necklace",
+      "Ancient staff",
+      "Malediction ward"
+     ]
+    },
+    {
+     "name": "Level 75+",
+     "items": [
+      "Imbued Saradomin cape",
+      "Ancient sceptre",
+      "Elidinis' ward",
+      "Infinity boots",
+      "Explorer's ring 3"
+     ]
+    },
+    {
+     "name": "Level 78+ (powered staff)",
+     "items": [
+      "Trident of the swamp"
+     ]
+    },
+    {
+     "name": "Level 80+",
+     "items": [
+      "Ahrim's hood",
+      "Nightmare staff",
+      "Ahrim's robetop",
+      "Ahrim's robeskirt",
+      "Tormented bracelet"
+     ]
+    },
+    {
+     "name": "Level 85+",
+     "items": [
+      "Eye of Ayak",
+      "Confliction gauntlets",
+      "Eternal boots",
+      "Seers ring (i)"
+     ]
+    },
+    {
+     "name": "End game",
+     "items": [
+      "Ancestral hat",
+      "Ancestral robe top",
+      "Ancestral robe bottom",
+      "Virtus mask",
+      "Tumeken's shadow",
+      "Harmonised Nightmare staff",
+      "Magus ring",
+      "Avernic treads"
+     ]
+    }
+   ]
+  }
+ ],
+ "bossSetups": [
+  {
+   "id": "vorkath",
+   "name": "Vorkath",
+   "src": "https://oldschool.runescape.wiki/w/Vorkath/Strategies",
+   "setups": [
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Masori mask (f)",
+       "Masori mask",
+       "Serpentine helm",
+       "Crystal helm",
+       "Karil's coif",
+       "Blessed coif",
+       "Archer helm"
+      ],
+      "Neck": [
+       "Salve amulet(ei)"
+      ],
+      "Back": [
+       "Dizana's quiver",
+       "Ava's assembler",
+       "Ava's accumulator"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Elite void top",
+       "Masori body",
+       "Crystal body",
+       "Karil's leathertop",
+       "Blessed body",
+       "Black d'hide body"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Elite void robe",
+       "Masori chaps",
+       "Crystal legs",
+       "Karil's leatherskirt",
+       "Blessed chaps",
+       "Black d'hide chaps"
+      ],
+      "Weapon": [
+       "Ascension crossbows",
+       "Dragon hunter crossbow",
+       "Toxic blowpipe",
+       "Bow of Faerdhinen",
+       "Armadyl crossbow",
+       "Dragon crossbow",
+       "Rune crossbow"
+      ],
+      "Shield": [
+       "Twisted buckler",
+       "Dragonfire ward",
+       "Anti-dragon shield"
+      ],
+      "Ammo": [
+       "Diamond ascension bolts (e)",
+       "Ruby dragon bolts (e)",
+       "Diamond dragon bolts (e)",
+       "Ruby bolts (e)",
+       "Diamond bolts (e)"
+      ],
+      "Hands": [
+       "Zaryte vambraces",
+       "Void knight gloves",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads",
+       "Pegasian boots",
+       "Ranger boots",
+       "Blessed boots",
+       "Mixed hide boots"
+      ],
+      "Ring": [
+       "Venator ring",
+       "Lightbearer",
+       "Archers ring (i)",
+       "Ring of suffering (i)",
+       "Ring of shadows"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "zulrah",
+   "name": "Zulrah",
+   "src": "https://oldschool.runescape.wiki/w/Zulrah/Strategies",
+   "setups": [
+    {
+     "style": "Magic",
+     "slots": {
+      "Head": [
+       "Ancestral hat",
+       "Virtus mask",
+       "Serpentine helm",
+       "Ahrim's hood",
+       "Infinity hat",
+       "Bloodbark helm",
+       "Mystic hat"
+      ],
+      "Neck": [
+       "Occult necklace",
+       "Amulet of fury",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Imbued god cape",
+       "God cape",
+       "Ardougne cloak 4"
+      ],
+      "Body": [
+       "Ancestral robe top",
+       "Virtus robe top",
+       "Ahrim's robetop",
+       "Infinity top",
+       "Bloodbark body",
+       "Mystic robe top"
+      ],
+      "Legs": [
+       "Ancestral robe bottom",
+       "Virtus robe bottom",
+       "Ahrim's robeskirt",
+       "Infinity bottoms",
+       "Bloodbark legs",
+       "Mystic robe bottom"
+      ],
+      "Weapon": [
+       "Tumeken's shadow",
+       "Eye of Ayak",
+       "Harmonised Nightmare staff",
+       "Sanguinesti staff",
+       "Twinflame staff",
+       "Trident of the swamp"
+      ],
+      "Shield": [
+       "Tome of fire",
+       "Elidinis' ward (f)",
+       "Arcane spirit shield",
+       "Elidinis' ward",
+       "Malediction ward",
+       "Book of Darkness"
+      ],
+      "Hands": [
+       "Confliction gauntlets",
+       "Tormented bracelet",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads",
+       "Eternal boots",
+       "Infinity boots"
+      ],
+      "Ring": [
+       "Magus ring",
+       "Ring of suffering (i)",
+       "Ring of recoil"
+      ]
+     }
+    },
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Masori mask (f)",
+       "Crystal helm",
+       "Masori mask",
+       "Serpentine helm",
+       "Blessed coif",
+       "Karil's coif"
+      ],
+      "Neck": [
+       "Necklace of rupture",
+       "Necklace of anguish",
+       "Amulet of fury",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Dizana's quiver",
+       "Ava's assembler",
+       "Ava's accumulator"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Crystal body",
+       "Masori body",
+       "Hueycoatl hide body",
+       "Blessed body",
+       "Black d'hide body"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Crystal legs",
+       "Masori chaps",
+       "Hueycoatl hide chaps",
+       "Blessed chaps",
+       "Black d'hide chaps"
+      ],
+      "Weapon": [
+       "Twisted bow",
+       "Toxic blowpipe",
+       "Bow of Faerdhinen",
+       "Hunters' sunlight crossbow",
+       "Karil's crossbow",
+       "Magic shortbow (i)"
+      ],
+      "Hands": [
+       "Zaryte vambraces",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads",
+       "Pegasian boots",
+       "Blessed boots"
+      ],
+      "Ring": [
+       "Venator ring",
+       "Ring of suffering (i)",
+       "Ring of recoil"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "hydra",
+   "name": "Alchemical Hydra",
+   "src": "https://oldschool.runescape.wiki/w/Alchemical_Hydra/Strategies",
+   "setups": [
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Black mask (i)"
+      ],
+      "Neck": [
+       "Necklace of rupture",
+       "Necklace of anguish",
+       "Necklace of Fangs",
+       "Amulet of fury",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Dizana's quiver",
+       "Ava's assembler",
+       "Ava's accumulator"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Crystal body",
+       "Hueycoatl hide body",
+       "Blessed body"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Crystal legs",
+       "Hueycoatl hide chaps",
+       "Blessed chaps"
+      ],
+      "Weapon": [
+       "Twisted bow",
+       "Ascension crossbows",
+       "Toxic blowpipe",
+       "Dragon hunter crossbow",
+       "Bow of Faerdhinen",
+       "Eclipse atlatl"
+      ],
+      "Shield": [
+       "Twisted buckler",
+       "Dragonfire ward",
+       "Odium ward",
+       "Antler guard"
+      ],
+      "Hands": [
+       "Zaryte vambraces",
+       "Barrows gloves",
+       "Black d'hide vambraces"
+      ],
+      "Feet": [
+       "Avernic treads",
+       "Pegasian boots",
+       "Blessed boots"
+      ],
+      "Ring": [
+       "Lightbearer",
+       "Venator ring",
+       "Ring of the gods (i)",
+       "Ring of suffering (i)",
+       "Archers ring (i)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cerberus",
+   "name": "Cerberus",
+   "src": "https://oldschool.runescape.wiki/w/Cerberus/Strategies",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Black mask (i)"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of torture",
+       "Amulet of blood fury",
+       "Amulet of fury",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape"
+      ],
+      "Body": [
+       "Inquisitor's hauberk",
+       "Torva platebody",
+       "Bandos chestplate",
+       "Blood Moon chestplate",
+       "Fighter torso",
+       "Barrows body"
+      ],
+      "Legs": [
+       "Torva platelegs",
+       "Inquisitor's plateskirt",
+       "Bandos tassets",
+       "Blood Moon tassets",
+       "Justiciar legguards"
+      ],
+      "Weapon": [
+       "Scythe of Vitur",
+       "Emberlight",
+       "Soulreaper axe",
+       "Inquisitor's mace",
+       "Arclight",
+       "Ghrazi rapier",
+       "Osmumten's fang",
+       "Abyssal bludgeon"
+      ],
+      "Shield": [
+       "Avernic defender",
+       "Spectral spirit shield",
+       "Dragon defender",
+       "Dragonfire shield"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads",
+       "Primordial boots",
+       "Guardian boots",
+       "Dragon boots"
+      ],
+      "Ring": [
+       "Ultor ring",
+       "Berserker ring (i)",
+       "Lightbearer",
+       "Ring of suffering (i)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "barrows",
+   "name": "Barrows",
+   "src": "https://oldschool.runescape.wiki/w/Barrows/Strategies",
+   "setups": [
+    {
+     "style": "Magic (low level)",
+     "slots": {
+      "Head": [
+       "Barrows helm",
+       "Helm of Neitiznot",
+       "Berserker helm",
+       "Rune full helm"
+      ],
+      "Neck": [
+       "Amulet of air",
+       "Occult necklace",
+       "Amulet of fury",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Imbued god cape",
+       "God cape",
+       "Fire cape",
+       "Ardougne cloak 4"
+      ],
+      "Body": [
+       "Mystic robe top",
+       "Dragon chainbody",
+       "Rune platebody",
+       "Black d'hide body"
+      ],
+      "Legs": [
+       "Mystic robe bottom",
+       "Black d'hide chaps",
+       "Dragon platelegs",
+       "Rune platelegs"
+      ],
+      "Weapon": [
+       "Twinflame staff",
+       "Smoke battlestaff",
+       "Ahrim's staff",
+       "Ancient sceptre",
+       "Staff of air",
+       "Iban's staff (u)"
+      ],
+      "Shield": [
+       "Ghommal's hilt 2",
+       "Dragon defender",
+       "Rune defender",
+       "Rune kiteshield"
+      ],
+      "Hands": [
+       "Barrows gloves",
+       "Rune gloves",
+       "Combat bracelet"
+      ],
+      "Feet": [
+       "Dragon boots",
+       "Rune boots",
+       "Climbing boots"
+      ],
+      "Ring": [
+       "Berserker ring (i)",
+       "Ring of dueling"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "graardor",
+   "name": "General Graardor",
+   "src": "https://oldschool.runescape.wiki/w/General_Graardor/Strategies",
+   "setups": [
+    {
+     "style": "Melee (solo)",
+     "slots": {
+      "Head": [
+       "Torva full helm",
+       "Justiciar faceguard",
+       "Serpentine helm",
+       "Neitiznot faceguard",
+       "Helm of Neitiznot"
+      ],
+      "Neck": [
+       "Amulet of blood fury",
+       "Amulet of rancour",
+       "Amulet of torture",
+       "Amulet of fury",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape",
+       "Obsidian cape"
+      ],
+      "Body": [
+       "Torva platebody",
+       "Justiciar chestguard",
+       "Bandos chestplate",
+       "Karil's leathertop"
+      ],
+      "Legs": [
+       "Torva platelegs",
+       "Justiciar legguards",
+       "Bandos tassets"
+      ],
+      "Weapon": [
+       "Osmumten's fang",
+       "Inquisitor's mace",
+       "Ghrazi rapier",
+       "Blade of Saeldor",
+       "Abyssal tentacle",
+       "Zamorakian hasta",
+       "Abyssal whip"
+      ],
+      "Shield": [
+       "Elysian spirit shield",
+       "Dragonfire shield",
+       "Avernic defender",
+       "Spectral spirit shield",
+       "Toktz-ket-xil"
+      ],
+      "Hands": [
+       "Barrows gloves",
+       "Ferocious gloves",
+       "Regen bracelet"
+      ],
+      "Feet": [
+       "Avernic treads",
+       "Echo boots",
+       "Guardian boots",
+       "Primordial boots",
+       "Dragon boots"
+      ],
+      "Ring": [
+       "Lightbearer",
+       "Ring of suffering (i)",
+       "Berserker ring (i)",
+       "Ring of the gods (i)"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "exportedAt": "2026-12-17T19:14:38.576Z"
 }

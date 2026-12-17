@@ -7,7 +7,7 @@ import { resolve } from 'node:path';
 const site = resolve(process.argv[2] || '../osrs-planner');
 const imp = (p) => import(pathToFileURL(resolve(site, p)).href);
 const { DATA } = await imp('data/index.js');
-const { planRoute, rankGear } = await imp('js/planner.js');
+const { planRoute, rankGear, learnPrices } = await imp('js/planner.js');
 const { freshLevels, levelsToXp, SKILLS } = await imp('js/xp.js');
 
 const mid = { ...freshLevels() };
@@ -29,15 +29,18 @@ const scenarios = [
   { name: 'fresh-gim-bird', mode: 'gim', levels: freshLevels(), settings: { birdhouses: true, groupHelpers: 1, helperShare: 1 } },
   { name: 'fresh-iron-base70', mode: 'iron', levels: freshLevels(), goals: ['custom'], customTargets: Object.fromEntries(SKILLS.map((sk) => [sk, 70])) },
   { name: 'mid-normal-quest-plus80', mode: 'normal', levels: mid, goals: ['quest', 'custom'], customTargets: Object.fromEntries(SKILLS.map((sk) => [sk, sk === 'Slayer' ? 85 : 80])) },
+  { name: 'fresh-normal-learn', mode: 'normal', levels: freshLevels(), learn: 2 },
+  { name: 'mid-iron-pricemult', mode: 'iron', levels: mid, settings: { priceMult: { Runecraft: 1.6, Agility: 0.7, Slayer: 1.2 } } },
   { name: 'mid-gim-chain', mode: 'gim', levels: mid, settings: { groupHelpers: 1, helperShare: 1 }, chainSearch: true },
 ];
 const out = [];
 for (const s of scenarios) {
   const t = Date.now();
   const xp = levelsToXp(s.levels);
-  const r = planRoute({ data: DATA, ...s });
+  let r = planRoute({ data: DATA, ...s });
+  if (s.learn) r = learnPrices({ data: DATA, ...s }, r, s.learn);
   const gear = rankGear({ data: DATA, mode: s.mode, settings: s.settings || {}, steps: r.steps, owned: s.doneIds || [], chosen: r.gear });
-  out.push({ ...s, xp, totalHours: r.totalHours, score: r.score, afk: r.afk, birdhouseRuns: r.birdhouseRuns, birdhouseXp: r.birdhouseXp, milestones: r.milestones, gatherXp: r.gatherXp, breakdown: r.breakdown, chosen: r.chosen, stuck: r.stuck, steps: r.steps.map((x) => [x.id, x.hours, x.bankAfter, x.stockAfter, x.netGp || 0]), gear: gear.map((g) => [g.id, g.saves, g.net]), group: r.group ? { helperHours: r.group.helperHours, mainSupplyHours: r.group.mainSupplyHours, accounts: r.group.accounts.map((a) => a.hours), jobs: r.group.jobs.map((j) => [j.id, j.hours, Object.fromEntries(Object.entries(j.items).map(([k, v]) => [k, v.n])), j.xp]) } : null });
+  out.push({ ...s, xp, totalHours: r.totalHours, score: r.score, afk: r.afk, birdhouseRuns: r.birdhouseRuns, herbRuns: r.herbRuns || 0, birdhouseXp: r.birdhouseXp, milestones: r.milestones, gatherXp: r.gatherXp, breakdown: r.breakdown, chosen: r.chosen, stuck: r.stuck, steps: r.steps.map((x) => [x.id, x.hours, x.bankAfter, x.stockAfter, x.netGp || 0]), gear: gear.map((g) => [g.id, g.saves, g.net]), group: r.group ? { helperHours: r.group.helperHours, mainSupplyHours: r.group.mainSupplyHours, accounts: r.group.accounts.map((a) => a.hours), jobs: r.group.jobs.map((j) => [j.id, j.hours, Object.fromEntries(Object.entries(j.items).map(([k, v]) => [k, v.n])), j.xp]) } : null });
   console.log(s.name, r.totalHours, `${Date.now() - t} ms`);
 }
 writeFileSync(resolve('src/test/resources/com/maxplanner/reference-plans.json'), JSON.stringify(out));

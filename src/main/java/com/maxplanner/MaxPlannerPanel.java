@@ -76,6 +76,9 @@ class MaxPlannerPanel extends PluginPanel
 
 	private AccountReader.Snapshot snapshot;
 	private Model.Plan plan;
+	/** What the account holds right now (bank, inventory, group storage), for "you have / you need". */
+	private volatile Map<String, Double> owned = new LinkedHashMap<>();
+	private volatile long ownedCoins;
 	private List<Model.GearRank> gearRanks = new ArrayList<>();
 	private Planner.Ctx lists;
 	private String wishFilter = "";
@@ -306,6 +309,70 @@ class MaxPlannerPanel extends PluginPanel
 		revalidate();
 	}
 
+	void setOwned(Map<String, Double> items, long coins)
+	{
+		owned = items == null ? new LinkedHashMap<>() : new LinkedHashMap<>(items);
+		ownedCoins = coins;
+	}
+
+	/**
+	 * "You have / you need" for one of the next steps: walks the route from the start with what
+	 * you hold now, taking each step's supplies and adding what it makes. Null past the first few
+	 * steps (the bank will have changed by then) or when a step needs nothing.
+	 */
+	String haveNeed(Model.Step target)
+	{
+		if (plan == null || !"train".equals(target.kind))
+		{
+			return null;
+		}
+		Map<String, Double> left = new LinkedHashMap<>(owned);
+		double coins = ownedCoins;
+		int seen = 0;
+		for (Model.Step s : plan.steps)
+		{
+			if (!"train".equals(s.kind))
+			{
+				continue;
+			}
+			if (++seen > 6)
+			{
+				return null;
+			}
+			Map<String, Double> need = new LinkedHashMap<>(s.used);
+			s.shortfall.forEach((k, v) -> need.merge(k, v, Double::sum));
+			if (s == target || (s.id.equals(target.id) && s.from.equals(target.from)))
+			{
+				List<String> parts = new ArrayList<>();
+				boolean normal = "normal".equals(plan.mode);
+				for (Map.Entry<String, Double> e : need.entrySet())
+				{
+					if (e.getValue() < 1)
+					{
+						continue;
+					}
+					double have = Math.min(left.getOrDefault(e.getKey(), 0.0), e.getValue());
+					boolean ok = have >= e.getValue() - 0.5;
+					parts.add("<font color='" + (ok ? "#3fa66b" : "#d08a3a") + "'>" + esc(itemName(e.getKey())) + ": " + n(have) + " / " + n(e.getValue())
+						+ (ok ? "" : " (" + (normal && !untradeable(e.getKey()) ? "buy " : "get ") + n(e.getValue() - have) + ")") + "</font>");
+				}
+				if (normal && s.netGp < -1000)
+				{
+					boolean ok = coins >= -s.netGp;
+					parts.add("<font color='" + (ok ? "#3fa66b" : "#d08a3a") + "'>Coins: " + gp(Math.max(0, coins)) + " / " + gp(-s.netGp) + "</font>");
+				}
+				return parts.isEmpty() ? null : String.join("<br>", parts);
+			}
+			for (Map.Entry<String, Double> e : need.entrySet())
+			{
+				left.computeIfPresent(e.getKey(), (k, v) -> Math.max(0, v - e.getValue()));
+			}
+			s.made.forEach((k, v) -> left.merge(k, v, Double::sum));
+			coins += s.netGp;
+		}
+		return null;
+	}
+
 	void showPlan(Model.Plan p, List<Model.GearRank> gear, Planner.Options o, long ms)
 	{
 		plan = p;
@@ -396,6 +463,11 @@ class MaxPlannerPanel extends PluginPanel
 			else
 			{
 				b.append("<br>Measuring your pace: ").append(t.paceMs / 60000).append(" of ").append(MaxPlannerPlugin.MIN_PACE_MS / 60000).append(" min trained");
+			}
+			String hn = haveNeed(t.step);
+			if (hn != null)
+			{
+				b.append("<br><b>You have / you need:</b><br>").append(hn);
 			}
 			String have = haveAfter(t.step);
 			if (have != null)
@@ -990,6 +1062,11 @@ class MaxPlannerPanel extends PluginPanel
 			String all = String.join(", ", m);
 			line.append("<br>").append(esc(Character.toUpperCase(all.charAt(0)) + all.substring(1)));
 		}
+		String hn = haveNeed(s);
+		if (hn != null)
+		{
+			line.append("<br><b>You have / you need:</b><br>").append(hn);
+		}
 		String have = haveAfter(s);
 		if (have != null)
 		{
@@ -1133,6 +1210,7 @@ class MaxPlannerPanel extends PluginPanel
 		compareLabel.setForeground(Color.WHITE);
 		compareLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
 		gearBox.add(compareLabel);
+		buildSetups();
 		Set<String> wish = prefs.wishlist();
 		String[][] tiers = {{"early", "Early game"}, {"mid", "Mid game"}, {"end", "End game"}};
 		for (String[] t : tiers)
@@ -1187,6 +1265,141 @@ class MaxPlannerPanel extends PluginPanel
 		}
 	}
 
+	// ------------------------------------------------------------ Gear setups
+
+	private String setupChoice;
+	private final JPanel setupBody = column();
+
+	/** Gear list or boss unique id for an item name, or null when the planner has no data for it. */
+	private String setupId(String name)
+	{
+		String n = name.toLowerCase(Locale.ROOT);
+		for (Model.Action a : lists().actions())
+		{
+			if (a.name != null && a.name.toLowerCase(Locale.ROOT).equals(n) && ("gear".equals(a.kind) || a.bossName != null))
+			{
+				return a.linkId != null ? a.linkId : a.id;
+			}
+		}
+		return null;
+	}
+
+	private void buildSetups()
+	{
+		if (data.slayerSetups.isEmpty() && data.bossSetups.isEmpty())
+		{
+			return;
+		}
+		gearBox.add(heading("Gear setups"));
+		gearBox.add(text("Slayer progression by style and gear for each boss (OSRS Wiki guides). Tick items to add them to your wishlist.", MUTED));
+		List<String> choices = new ArrayList<>();
+		for (JsonObject s : data.slayerSetups)
+		{
+			choices.add("Slayer: " + PlannerData.str(s, "style"));
+		}
+		for (JsonObject b : data.bossSetups)
+		{
+			choices.add("Boss: " + PlannerData.str(b, "name"));
+		}
+		JComboBox<String> pick = new JComboBox<>(choices.toArray(new String[0]));
+		pick.setAlignmentX(Component.LEFT_ALIGNMENT);
+		pick.setMaximumSize(new Dimension(Integer.MAX_VALUE, 26));
+		if (setupChoice != null && choices.contains(setupChoice))
+		{
+			pick.setSelectedItem(setupChoice);
+		}
+		pick.addActionListener(e ->
+		{
+			setupChoice = (String) pick.getSelectedItem();
+			fillSetup();
+		});
+		setupChoice = (String) pick.getSelectedItem();
+		gearBox.add(pick);
+		setupBody.setAlignmentX(Component.LEFT_ALIGNMENT);
+		gearBox.add(setupBody);
+		fillSetup();
+		gap(gearBox);
+	}
+
+	private void fillSetup()
+	{
+		setupBody.removeAll();
+		String c = setupChoice == null ? "" : setupChoice;
+		for (JsonObject s : data.slayerSetups)
+		{
+			if (c.equals("Slayer: " + PlannerData.str(s, "style")))
+			{
+				for (com.google.gson.JsonElement st : s.getAsJsonArray("stages"))
+				{
+					JsonObject o = st.getAsJsonObject();
+					setupBody.add(text("<b>" + esc(PlannerData.str(o, "name")) + "</b>", Color.WHITE));
+					for (com.google.gson.JsonElement it : o.getAsJsonArray("items"))
+					{
+						setupBody.add(setupCheck(it.getAsString(), false));
+					}
+				}
+			}
+		}
+		for (JsonObject b : data.bossSetups)
+		{
+			if (c.equals("Boss: " + PlannerData.str(b, "name")))
+			{
+				for (com.google.gson.JsonElement su : b.getAsJsonArray("setups"))
+				{
+					JsonObject o = su.getAsJsonObject();
+					setupBody.add(text("<b>" + esc(PlannerData.str(o, "style")) + "</b> (best first)", Color.WHITE));
+					for (Map.Entry<String, com.google.gson.JsonElement> slot : o.getAsJsonObject("slots").entrySet())
+					{
+						setupBody.add(text(esc(slot.getKey()), MUTED));
+						boolean first = true;
+						for (com.google.gson.JsonElement it : slot.getValue().getAsJsonArray())
+						{
+							setupBody.add(setupCheck(it.getAsString(), first));
+							first = false;
+						}
+					}
+				}
+			}
+		}
+		setupBody.revalidate();
+		setupBody.repaint();
+	}
+
+	private JCheckBox setupCheck(String name, boolean best)
+	{
+		String id = setupId(name);
+		boolean ticked = id != null ? prefs.wishlist().contains(id) : prefs.itemWish().contains(name);
+		JCheckBox cb = new JCheckBox("<html>" + (best ? "<b>" + esc(name) + "</b>" : esc(name))
+			+ (id != null ? " <font color='#6ec86e'>planned</font>" : "") + "</html>", ticked);
+		cb.setBackground(ColorScheme.DARKER_GRAY_COLOR);
+		cb.setForeground(Color.LIGHT_GRAY);
+		cb.setFont(FontManager.getRunescapeSmallFont());
+		cb.setAlignmentX(Component.LEFT_ALIGNMENT);
+		cb.setToolTipText(id != null ? "The plan includes the time to get it" : "Kept as a gear goal on your wishlist (no drop or price data)");
+		cb.addActionListener(e ->
+		{
+			if (id != null)
+			{
+				toggleWish(id, cb.isSelected());
+			}
+			else
+			{
+				Set<String> w = prefs.itemWish();
+				if (cb.isSelected())
+				{
+					w.add(name);
+				}
+				else
+				{
+					w.remove(name);
+				}
+				prefs.itemWish(w);
+				buildWish();
+			}
+		});
+		return cb;
+	}
+
 	private void toggleWish(String id, boolean on)
 	{
 		Set<String> w = prefs.wishlist();
@@ -1217,6 +1430,22 @@ class MaxPlannerPanel extends PluginPanel
 			for (String id : wish)
 			{
 				wishBox.add(check(actionName(id), true, true, on -> toggleWish(id, on)));
+			}
+		}
+		Set<String> goals = prefs.itemWish();
+		if (!goals.isEmpty())
+		{
+			wishBox.add(heading("Gear goals"));
+			wishBox.add(text("From Gear setups. Not planned: no drop or price data.", MUTED));
+			for (String n : goals)
+			{
+				wishBox.add(check(n, true, true, on ->
+				{
+					Set<String> w = prefs.itemWish();
+					w.remove(n);
+					prefs.itemWish(w);
+					buildWish();
+				}));
 			}
 		}
 		wishBox.add(heading("Add"));
@@ -1627,7 +1856,7 @@ class MaxPlannerPanel extends PluginPanel
 		optionsBox.add(check("Allow tick manipulation (click intensive)", s.allowTick, true, on -> saveSetting(x -> x.allowTick = on)));
 		optionsBox.add(check("Allow Wilderness methods (PK risk)", s.allowWildy, true, on -> saveSetting(x -> x.allowWildy = on)));
 		optionsBox.add(check("Let the planner pick quests and unlocks", s.autoQuests, true, on -> saveSetting(x -> x.autoQuests = on)));
-		optionsBox.add(check("Re-plan when I level up", prefs.replanOnLevelUp(), true, prefs::replanOnLevelUp));
+		optionsBox.add(check("Re-plan on every level up (the step you're on always moves on when it's done)", prefs.replanOnLevelUp(), true, prefs::replanOnLevelUp));
 		optionsBox.add(check("Search harder after planning (tries other quests and methods, up to a minute more)", prefs.deepSearch(), true, on ->
 		{
 			prefs.deepSearch(on);

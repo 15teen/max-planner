@@ -87,12 +87,22 @@ public class ParityTest
 						case "helperShare": o.settings.helperShare = x.getValue().getAsDouble(); break;
 						case "afkWeight": o.settings.afkWeight = x.getValue().getAsDouble(); break;
 						case "birdhouses": o.birdhouses = x.getValue().getAsBoolean(); break;
+						case "priceMult":
+							for (Map.Entry<String, JsonElement> pm : x.getValue().getAsJsonObject().entrySet())
+							{
+								o.settings.priceMult.put(pm.getKey(), pm.getValue().getAsDouble());
+							}
+							break;
 					}
 				}
 			}
 			o.chainSearch = s.has("chainSearch") && s.get("chainSearch").getAsBoolean();
 			long t = System.currentTimeMillis();
 			Model.Plan p = Planner.planRoute(o);
+			if (s.has("learn"))
+			{
+				p = Planner.learnPrices(o, p, s.get("learn").getAsInt());
+			}
 			String name = s.get("name").getAsString();
 			System.out.println(name + ": java " + p.totalHours + " h, website " + s.get("totalHours").getAsDouble() + " h, " + (System.currentTimeMillis() - t) + " ms");
 			assertEquals(name + " chosen", new HashSet<>(list(s, "chosen")), new HashSet<>(p.chosen));
@@ -107,6 +117,7 @@ public class ParityTest
 				assertEquals(name + " milestone hours " + i, m.get("hours").getAsDouble(), p.milestones.get(i).hours, 0.05);
 			}
 			assertEquals(name + " bird house runs", s.get("birdhouseRuns").getAsLong(), p.birdhouseRuns);
+			assertEquals(name + " herb runs", s.get("herbRuns").getAsLong(), p.herbRuns);
 			for (Map.Entry<String, JsonElement> a : s.getAsJsonObject("gatherXp").entrySet())
 			{
 				assertEquals(name + " gather xp " + a.getKey(), a.getValue().getAsDouble(), p.gatherXp.getOrDefault(a.getKey(), 0.0), 1);
