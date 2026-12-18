@@ -21174,24 +21174,2860 @@
  ],
  "bossSetups": [
   {
-   "id": "vorkath",
-   "name": "Vorkath",
-   "src": "https://oldschool.runescape.wiki/w/Vorkath/Strategies",
+   "id": "obor",
+   "name": "Obor",
+   "src": "https://oldschool.runescape.wiki/w/Obor",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Body": [
+       "Rune chainbody"
+      ],
+      "Weapon": [
+       "Abyssal whip",
+       "Dragon scimitar",
+       "Rune scimitar"
+      ]
+     }
+    },
+    {
+     "style": "Ranged",
+     "slots": {
+      "Weapon": [
+       "Toxic blowpipe"
+      ]
+     }
+    }
+   ],
+   "tier": "early"
+  },
+  {
+   "id": "bryophyta",
+   "name": "Bryophyta",
+   "src": "https://oldschool.runescape.wiki/w/Bryophyta",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Rune full helm"
+      ],
+      "Body": [
+       "Green d'hide body"
+      ],
+      "Weapon": [
+       "Dragon claws",
+       "Voidwaker",
+       "Crystal halberd",
+       "Rune scimitar"
+      ],
+      "Shield": [
+       "Rune kiteshield"
+      ]
+     }
+    },
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Coif"
+      ],
+      "Neck": [
+       "Amulet of power"
+      ],
+      "Body": [
+       "Green d'hide body"
+      ],
+      "Weapon": [
+       "Maple shortbow"
+      ],
+      "Ammo": [
+       "Adamant arrow"
+      ]
+     }
+    }
+   ],
+   "tier": "early"
+  },
+  {
+   "id": "scurrius",
+   "name": "Scurrius",
+   "src": "https://oldschool.runescape.wiki/w/Scurrius/Strategies",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Void melee helm",
+       "Helm of Neitiznot",
+       "Blood Moon helm",
+       "Berserker helm"
+      ],
+      "Neck": [
+       "Amulet of fury",
+       "Amulet of glory",
+       "Amulet of strength"
+      ],
+      "Back": [
+       "Fire cape",
+       "God cloak"
+      ],
+      "Body": [
+       "Void knight top",
+       "Fighter torso",
+       "Proselyte hauberk",
+       "Rune platebody"
+      ],
+      "Legs": [
+       "Void knight robe",
+       "Dragon platelegs",
+       "Proselyte cuisse",
+       "Rune plateskirt"
+      ],
+      "Weapon": [
+       "Bone mace",
+       "Abyssal tentacle",
+       "Abyssal whip",
+       "Zombie axe"
+      ],
+      "Shield": [
+       "Dragon defender",
+       "Rune defender",
+       "Toktz-ket-xil"
+      ],
+      "Ammo": [
+       "Rada's blessing 3",
+       "God blessing"
+      ],
+      "Hands": [
+       "Void knight gloves",
+       "Barrows gloves",
+       "Rune gloves",
+       "Regen bracelet"
+      ],
+      "Feet": [
+       "Dragon boots",
+       "Rune boots",
+       "Spiked manacles",
+       "Climbing boots"
+      ],
+      "Ring": [
+       "Berserker ring (i)",
+       "Lightbearer"
+      ]
+     }
+    },
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Void ranger helm",
+       "Blessed coif",
+       "Archer helm",
+       "Snakeskin bandana"
+      ],
+      "Neck": [
+       "Amulet of fury",
+       "Necklace of Fangs",
+       "Amulet of glory",
+       "Amulet of power"
+      ],
+      "Back": [
+       "Ava's accumulator",
+       "Ava's attractor"
+      ],
+      "Body": [
+       "Void knight top",
+       "Blessed body",
+       "Black d'hide body",
+       "Red d'hide body"
+      ],
+      "Legs": [
+       "Void knight robe",
+       "Blessed chaps",
+       "Black d'hide chaps",
+       "Red d'hide chaps"
+      ],
+      "Weapon": [
+       "Bone shortbow",
+       "Hunters' sunlight crossbow",
+       "Magic shortbow (i)",
+       "Magic shortbow"
+      ],
+      "Shield": [
+       "Antler guard",
+       "Book of law",
+       "Unholy book"
+      ],
+      "Ammo": [
+       "Amethyst arrow",
+       "Moonlight antler bolts",
+       "Rune arrow",
+       "Adamant arrow"
+      ],
+      "Hands": [
+       "Void knight gloves",
+       "Blessed vambraces",
+       "Black d'hide vambraces",
+       "Red d'hide vambraces"
+      ],
+      "Feet": [
+       "Blessed boots",
+       "Mixed hide boots",
+       "Snakeskin boots"
+      ],
+      "Ring": [
+       "Lightbearer",
+       "Archers ring (i)"
+      ]
+     }
+    }
+   ],
+   "tier": "early"
+  },
+  {
+   "id": "giant_mole",
+   "name": "Giant Mole",
+   "src": "https://oldschool.runescape.wiki/w/Giant_Mole/Strategies",
    "setups": [
     {
      "style": "Ranged",
      "slots": {
       "Head": [
+       "Slayer helmet (i)",
        "Masori mask (f)",
-       "Masori mask",
-       "Serpentine helm",
+       "Void ranger helm",
        "Crystal helm",
-       "Karil's coif",
+       "Robin Hood hat",
+       "Blessed coif"
+      ],
+      "Neck": [
+       "Necklace of rupture",
+       "Necklace of anguish",
+       "Bonecrusher necklace",
+       "Amulet of fury",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Dizana's quiver",
+       "Ava's assembler",
+       "Max cape",
+       "Ranging cape(t)"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Elite void top",
+       "Crystal body",
+       "Blessed body",
+       "Black d'hide body"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Elite void robe",
+       "Crystal legs",
+       "Blessed chaps",
+       "Black d'hide chaps"
+      ],
+      "Weapon": [
+       "Ascension crossbows",
+       "Twisted bow",
+       "Bow of Faerdhinen",
+       "Crystal bow",
+       "Zaryte crossbow",
+       "Armadyl crossbow"
+      ],
+      "Ammo": [
+       "Seeking dragon arrow",
+       "Diamond dragon bolts (e)",
+       "Ruby dragon bolts (e)",
+       "Dragon arrow",
+       "Diamond bolts (e)",
+       "Ruby bolts (e)"
+      ],
+      "Hands": [
+       "Zaryte vambraces",
+       "Void knight gloves",
+       "Barrows gloves",
+       "Blessed vambraces",
+       "Black d'hide vambraces"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Pegasian boots",
+       "Ranger boots",
+       "Devout boots",
+       "Blessed boots",
+       "Aranea boots"
+      ],
+      "Ring": [
+       "Venator ring",
+       "Lightbearer",
+       "Ring of the gods (i)",
+       "Archers ring (i)",
+       "Ring of shadows",
+       "Brimstone ring"
+      ]
+     }
+    },
+    {
+     "style": "Magic",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Ancestral hat",
+       "Virtus mask",
+       "Ahrim's hood",
+       "Bloodbark helm",
+       "Mystic hat"
+      ],
+      "Neck": [
+       "Occult necklace",
+       "Bonecrusher necklace",
+       "Elemental amulet",
+       "Amulet of earth",
+       "Amulet of fury",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Imbued god cape",
+       "God cape",
+       "Ardougne cloak 4",
+       "Ardougne cloak 3"
+      ],
+      "Body": [
+       "Ancestral robe top",
+       "Virtus robe top",
+       "Ahrim's robetop",
+       "Bloodbark body",
+       "Mystic robe top"
+      ],
+      "Legs": [
+       "Ancestral robe bottom",
+       "Virtus robe bottom",
+       "Ahrim's robeskirt",
+       "Bloodbark legs",
+       "Mystic robe bottom"
+      ],
+      "Weapon": [
+       "Tumeken's shadow",
+       "Harmonised Nightmare staff",
+       "Kodai wand",
+       "Mystic smoke staff",
+       "Twinflame staff",
+       "Sanguinesti staff"
+      ],
+      "Shield": [
+       "Tome of Earth",
+       "Elidinis' ward (f)",
+       "Elidinis' ward",
+       "Arcane spirit shield",
+       "Malediction ward",
+       "Ancient wyvern shield"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing",
+       "Rada's blessing 3",
+       "Rada's blessing 2"
+      ],
+      "Hands": [
+       "Confliction gauntlets",
+       "Tormented bracelet",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Eternal boots",
+       "Infinity boots",
+       "Aranea boots",
+       "Devout boots"
+      ],
+      "Ring": [
+       "Magus ring",
+       "Lightbearer",
+       "Seers ring (i)",
+       "Ring of the gods (i)",
+       "Ring of endurance"
+      ]
+     }
+    }
+   ],
+   "tier": "early"
+  },
+  {
+   "id": "barrows",
+   "name": "Barrows",
+   "src": "https://oldschool.runescape.wiki/w/Barrows/Strategies",
+   "setups": [
+    {
+     "style": "Magic (low level)",
+     "slots": {
+      "Head": [
+       "Barrows helm",
+       "Helm of Neitiznot",
+       "Berserker helm",
+       "Rune full helm"
+      ],
+      "Neck": [
+       "Amulet of air",
+       "Occult necklace",
+       "Amulet of fury",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Imbued god cape",
+       "God cape",
+       "Fire cape",
+       "Ardougne cloak 4"
+      ],
+      "Body": [
+       "Mystic robe top",
+       "Dragon chainbody",
+       "Rune platebody",
+       "Black d'hide body"
+      ],
+      "Legs": [
+       "Mystic robe bottom",
+       "Black d'hide chaps",
+       "Dragon platelegs",
+       "Rune platelegs"
+      ],
+      "Weapon": [
+       "Twinflame staff",
+       "Smoke battlestaff",
+       "Ahrim's staff",
+       "Ancient sceptre",
+       "Staff of air",
+       "Iban's staff (u)"
+      ],
+      "Shield": [
+       "Ghommal's hilt 2",
+       "Dragon defender",
+       "Rune defender",
+       "Rune kiteshield"
+      ],
+      "Hands": [
+       "Barrows gloves",
+       "Rune gloves",
+       "Combat bracelet"
+      ],
+      "Feet": [
+       "Dragon boots",
+       "Rune boots",
+       "Climbing boots"
+      ],
+      "Ring": [
+       "Berserker ring (i)",
+       "Ring of dueling"
+      ]
+     }
+    }
+   ],
+   "tier": "early"
+  },
+  {
+   "id": "basilisk_knights",
+   "name": "Basilisk knights",
+   "src": "https://oldschool.runescape.wiki/w/Basilisk_Knight/Strategies",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Black mask (i)"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of torture",
+       "Amulet of fury",
+       "Amulet of strength"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape",
+       "Mythical cape"
+      ],
+      "Body": [
+       "Inquisitor's hauberk",
+       "Torva platebody",
+       "Bandos chestplate",
+       "Oathplate chest"
+      ],
+      "Legs": [
+       "Inquisitor's plateskirt",
+       "Torva platelegs",
+       "Bandos tassets",
+       "Oathplate legs"
+      ],
+      "Weapon": [
+       "Inquisitor's mace",
+       "Ursine chainmace",
+       "Osmumten's fang",
+       "Zamorakian hasta"
+      ],
+      "Shield": [
+       "V's shield",
+       "Mirror shield"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Primordial boots",
+       "Dragon boots"
+      ],
+      "Ring": [
+       "Ultor ring",
+       "Berserker ring (i)",
+       "Lightbearer"
+      ]
+     }
+    },
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Black mask (i)"
+      ],
+      "Neck": [
+       "Necklace of rupture",
+       "Necklace of anguish",
+       "Necklace of Fangs",
+       "Dragonbone necklace"
+      ],
+      "Back": [
+       "Dizana's quiver",
+       "Ava's assembler",
+       "Ranging cape"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Armadyl chestplate",
+       "Crystal body",
+       "Hueycoatl hide body"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Armadyl chainskirt",
+       "Crystal legs",
+       "Hueycoatl hide chaps"
+      ],
+      "Weapon": [
+       "Dragon knife",
+       "Dragon dart",
+       "Hunters' sunlight crossbow",
+       "Toktz-xil-ul"
+      ],
+      "Shield": [
+       "V's shield",
+       "Mirror shield"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "Moonlight antler bolts",
+       "Diamond dragon bolts (e)"
+      ],
+      "Hands": [
+       "Zaryte vambraces",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Pegasian boots",
+       "Ranger boots",
+       "Blessed boots"
+      ],
+      "Ring": [
+       "Venator ring",
+       "Archers ring (i)",
+       "Lightbearer",
+       "Ring of shadows"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "vyrewatch",
+   "name": "Vyrewatch Sentinels",
+   "src": "https://oldschool.runescape.wiki/w/Vyrewatch_Sentinel",
+   "note": "Only these weapons can hurt Sentinels; the wiki has no full setup.",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Weapon": [
+       "Sunspear",
+       "Hallowed flail",
+       "Blisterwood sickle",
+       "Ivandis flail"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "sarachnis",
+   "name": "Sarachnis",
+   "src": "https://oldschool.runescape.wiki/w/Sarachnis/Strategies",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Inquisitor's great helm",
+       "Torva full helm",
+       "Neitiznot faceguard",
+       "Oathplate helm",
+       "Serpentine helm"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of blood fury",
+       "Amulet of torture",
+       "Amulet of fury"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape",
+       "Mythical cape"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Blood Moon chestplate",
+       "Eclipse Moon chestplate",
+       "Karil's leathertop"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Blood Moon tassets",
+       "Eclipse Moon tassets",
+       "Blue Moon tassets",
+       "Karil's leatherskirt"
+      ],
+      "Weapon": [
+       "Obligator",
+       "Scythe of Vitur",
+       "Inquisitor's mace",
+       "Soulreaper axe",
+       "Dual macuahuitl",
+       "Abyssal bludgeon"
+      ],
+      "Shield": [
+       "Rondache",
+       "Avernic defender",
+       "Dragon defender"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "Rada's blessing 3",
+       "Rada's blessing 2",
+       "God blessing"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Aranea boots"
+      ],
+      "Ring": [
+       "Ultor ring",
+       "Bellator ring",
+       "Berserker ring (i)",
+       "Ring of suffering (ri)"
+      ]
+     }
+    },
+    {
+     "style": "Magic",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Ancestral hat",
+       "Virtus mask"
+      ],
+      "Neck": [
+       "Occult necklace"
+      ],
+      "Back": [
+       "Imbued god cape"
+      ],
+      "Body": [
+       "Ancestral robe top",
+       "Virtus robe top"
+      ],
+      "Legs": [
+       "Ancestral robe bottom",
+       "Virtus robe bottom"
+      ],
+      "Weapon": [
+       "Tumeken's shadow"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "Rada's blessing 3",
+       "Rada's blessing 2",
+       "God blessing"
+      ],
+      "Hands": [
+       "Confliction gauntlets",
+       "Tormented bracelet"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Eternal boots",
+       "Aranea boots"
+      ],
+      "Ring": [
+       "Magus ring",
+       "Seers ring (i)",
+       "Ring of suffering (ri)"
+      ]
+     }
+    }
+   ],
+   "tier": "early"
+  },
+  {
+   "id": "wintertodt",
+   "name": "Wintertodt",
+   "src": "https://oldschool.runescape.wiki/w/Wintertodt/Strategies",
+   "setups": [
+    {
+     "style": "Skilling (solo)",
+     "slots": {
+      "Head": [
+       "Pyromancer hood",
+       "Graceful hood",
+       "Warm clothing"
+      ],
+      "Back": [
+       "Max cape",
+       "Hitpoints cape",
+       "Graceful cape"
+      ],
+      "Body": [
+       "Pyromancer garb",
+       "Graceful top",
+       "Warm clothing"
+      ],
+      "Legs": [
+       "Pyromancer robe",
+       "Graceful legs",
+       "Warm clothing"
+      ],
+      "Weapon": [
+       "Infernal axe",
+       "Dragon axe",
+       "Bruma torch"
+      ],
+      "Shield": [
+       "Bruma torch (off-hand)",
+       "Imcando hammer (off-hand)"
+      ],
+      "Hands": [
+       "Regen bracelet",
+       "Graceful gloves",
+       "Warm clothing"
+      ],
+      "Feet": [
+       "Pyromancer boots",
+       "Graceful boots",
+       "Boots of lightness"
+      ],
+      "Ring": [
+       "Explorer's ring",
+       "Ring of endurance",
+       "Ring of life"
+      ]
+     }
+    }
+   ],
+   "tier": "early"
+  },
+  {
+   "id": "tempoross",
+   "name": "Tempoross",
+   "src": "https://oldschool.runescape.wiki/w/Tempoross/Strategies",
+   "setups": [
+    {
+     "style": "Skilling",
+     "slots": {
+      "Head": [
+       "Spirit angler headband",
+       "Angler hat"
+      ],
+      "Body": [
+       "Spirit angler top",
+       "Angler top"
+      ],
+      "Legs": [
+       "Spirit angler waders",
+       "Angler waders"
+      ],
+      "Weapon": [
+       "Crystal harpoon",
+       "Infernal harpoon",
+       "Dragon harpoon",
+       "Barb-tail harpoon"
+      ],
+      "Shield": [
+       "Imcando hammer (off-hand)",
+       "Tome of water",
+       "Tome of fire"
+      ],
+      "Feet": [
+       "Spirit angler boots",
+       "Angler boots"
+      ],
+      "Ring": [
+       "Lightbearer",
+       "Elven signet",
+       "Celestial signet"
+      ]
+     }
+    }
+   ],
+   "tier": "early"
+  },
+  {
+   "id": "hespori",
+   "name": "Hespori",
+   "src": "https://oldschool.runescape.wiki/w/Hespori",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Weapon": [
+       "Dragon scimitar",
+       "Dragon dagger"
+      ]
+     }
+    },
+    {
+     "style": "Ranged",
+     "slots": {
+      "Weapon": [
+       "Toxic blowpipe"
+      ]
+     }
+    }
+   ],
+   "tier": "early"
+  },
+  {
+   "id": "chaos_fanatic",
+   "name": "Chaos Fanatic",
+   "src": "https://oldschool.runescape.wiki/w/Chaos_Fanatic/Strategies",
+   "setups": [
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
        "Blessed coif",
+       "Archer helm",
+       "Karil's coif"
+      ],
+      "Neck": [
+       "Necklace of rupture",
+       "Necklace of anguish",
+       "Amulet of glory",
+       "Necklace of Fangs"
+      ],
+      "Back": [
+       "Ava's accumulator",
+       "Mixed hide cape",
+       "Ranging cape(t)"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Crystal body",
+       "Blessed body",
+       "Black d'hide body"
+      ],
+      "Legs": [
+       "Black d'hide chaps",
+       "Masori chaps",
+       "Crystal legs"
+      ],
+      "Weapon": [
+       "Webweaver bow",
+       "Craw's bow",
+       "Twisted bow",
+       "Bow of Faerdhinen"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing",
+       "Dragon arrow",
+       "Amethyst arrow"
+      ],
+      "Hands": [
+       "Barrows gloves",
+       "Blessed vambraces",
+       "Black d'hide vambraces",
+       "Rune gloves"
+      ],
+      "Feet": [
+       "Mixed hide boots",
+       "Snakeskin boots",
+       "Bloodbark boots"
+      ],
+      "Ring": [
+       "Ring of shadows",
+       "Explorer's ring 4"
+      ]
+     }
+    }
+   ],
+   "tier": "early"
+  },
+  {
+   "id": "crazy_arch",
+   "name": "Crazy archaeologist",
+   "src": "https://oldschool.runescape.wiki/w/Crazy_archaeologist/Strategies",
+   "setups": [
+    {
+     "style": "Magic",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Bloodbark helm",
+       "Mitre",
+       "Mystic hat"
+      ],
+      "Neck": [
+       "Occult necklace",
+       "Amulet of fury",
+       "Amulet of glory",
+       "Amulet of magic"
+      ],
+      "Back": [
+       "Imbued god cape",
+       "God cape",
+       "Ardougne cloak 4",
+       "Ardougne cloak 3"
+      ],
+      "Body": [
+       "Bloodbark body",
+       "Mystic robe top",
+       "Xerician top",
+       "Zamorak monk top"
+      ],
+      "Legs": [
+       "Bloodbark legs",
+       "Mystic robe bottom",
+       "Xerician robe",
+       "Zamorak monk bottom"
+      ],
+      "Weapon": [
+       "Accursed sceptre",
+       "Thammaron's sceptre",
+       "Eye of Ayak",
+       "Sanguinesti staff"
+      ],
+      "Shield": [
+       "Elidinis' ward (f)",
+       "Elidinis' ward",
+       "Mage's book",
+       "Malediction ward"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing"
+      ],
+      "Hands": [
+       "Confliction gauntlets",
+       "Tormented bracelet",
+       "Barrows gloves",
+       "Rune gloves"
+      ],
+      "Feet": [
+       "Mystic boots",
+       "Ghostly boots",
+       "Splitbark boots",
+       "Moonclan boots"
+      ],
+      "Ring": [
+       "Ring of shadows",
+       "Explorer's ring 4",
+       "Beacon ring",
+       "Ring of wealth (i)"
+      ]
+     }
+    }
+   ],
+   "tier": "early"
+  },
+  {
+   "id": "fight_caves",
+   "name": "TzTok-Jad (Fight Caves)",
+   "src": "https://oldschool.runescape.wiki/w/TzHaar_Fight_Cave/Strategies",
+   "setups": [
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Masori mask (f)",
+       "Crystal helm",
+       "Hueycoatl hide coif"
+      ],
+      "Neck": [
+       "Necklace of rupture",
+       "Necklace of anguish",
+       "Dragonbone necklace",
+       "Amulet of fury"
+      ],
+      "Back": [
+       "Dizana's quiver",
+       "Ava's assembler",
+       "Ranging cape(t)"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Masori body",
+       "Crystal body",
+       "Hueycoatl hide body"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Masori chaps",
+       "Crystal legs",
+       "Hueycoatl hide chaps"
+      ],
+      "Weapon": [
+       "Ascension crossbows",
+       "Twisted bow",
+       "Toxic blowpipe",
+       "Bow of Faerdhinen"
+      ],
+      "Shield": [
+       "Twisted buckler",
+       "Dragonfire ward",
+       "Odium ward",
+       "Crystal shield"
+      ],
+      "Ammo": [
+       "Diamond ascension bolts (e)",
+       "Seeking dragon arrow",
+       "Dragon dart"
+      ],
+      "Hands": [
+       "Zaryte vambraces",
+       "Barrows gloves",
+       "Blessed vambraces",
+       "Regen bracelet"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Pegasian boots",
+       "Blessed boots",
+       "Aranea boots"
+      ],
+      "Ring": [
+       "Venator ring",
+       "Lightbearer",
+       "Ring of the gods (i)",
+       "Ring of suffering (i)"
+      ]
+     }
+    },
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Torva full helm",
+       "Neitiznot faceguard",
+       "Helm of Neitiznot"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of torture",
+       "Amulet of blood fury",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape",
+       "Obsidian cape"
+      ],
+      "Body": [
+       "Torva platebody",
+       "Oathplate chest",
+       "Bandos chestplate",
+       "Torag's platebody"
+      ],
+      "Legs": [
+       "Torva platelegs",
+       "Oathplate legs",
+       "Bandos tassets",
+       "Verac's plateskirt"
+      ],
+      "Weapon": [
+       "Scythe of Vitur",
+       "Soulreaper axe",
+       "Blade of Saeldor",
+       "Ghrazi rapier"
+      ],
+      "Shield": [
+       "Avernic defender",
+       "Dragon defender",
+       "Dragonfire shield",
+       "Crystal shield"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Barrows gloves",
+       "Regen bracelet"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Primordial boots",
+       "Echo boots",
+       "Dragon boots"
+      ],
+      "Ring": [
+       "Lightbearer",
+       "Ultor ring",
+       "Berserker ring (i)",
+       "Brimstone ring"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "kbd",
+   "name": "King Black Dragon",
+   "src": "https://oldschool.runescape.wiki/w/King_Black_Dragon/Strategies",
+   "setups": [
+    {
+     "style": "Melee (budget)",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Helm of Neitiznot",
+       "Berserker helm"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of torture",
+       "Amulet of fury",
+       "Amulet of glory",
+       "Amulet of power"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape",
+       "Ardougne cloak",
+       "Mythical cape",
+       "Cape of accomplishment"
+      ],
+      "Body": [
+       "Mixed hide top",
+       "Proselyte hauberk",
+       "Initiate hauberk",
+       "Monk's robe top"
+      ],
+      "Legs": [
+       "Mixed hide legs",
+       "Proselyte cuisse",
+       "Initiate cuisse",
+       "Monk's robe"
+      ],
+      "Weapon": [
+       "Dragon hunter lance",
+       "Osmumten's fang",
+       "Ghrazi rapier",
+       "Noxious halberd",
+       "Zamorakian hasta",
+       "Abyssal dagger (p++)"
+      ],
+      "Shield": [
+       "Avernic defender",
+       "Dragon defender",
+       "Dragonfire shield",
+       "Antler guard",
+       "Anti-dragon shield"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "Rada's blessing 3",
+       "Rada's blessing 2",
+       "God blessing"
+      ],
+      "Hands": [
+       "Barrows gloves",
+       "Dragon gloves",
+       "Rune gloves",
+       "Adamant gloves",
+       "Combat bracelet"
+      ],
+      "Feet": [
+       "Dragon boots",
+       "Rune boots",
+       "Climbing boots",
+       "Mixed hide boots",
+       "Fremennik sea boots 4"
+      ],
+      "Ring": [
+       "Ultor ring",
+       "Ring of shadows",
+       "Treasonous ring (i)",
+       "Berserker ring (i)",
+       "Brimstone ring"
+      ]
+     }
+    },
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Torva full helm",
+       "Serpentine helm",
+       "Neitiznot faceguard",
+       "Helm of Neitiznot",
+       "Berserker helm"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of torture",
+       "Amulet of fury",
+       "Amulet of glory",
+       "Amulet of power"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape",
+       "Ardougne cloak",
+       "Mythical cape",
+       "Cape of accomplishment"
+      ],
+      "Body": [
+       "Torva platebody",
+       "Bandos chestplate",
+       "Fighter torso",
+       "Blood Moon chestplate",
+       "Mixed hide top",
+       "Proselyte hauberk"
+      ],
+      "Legs": [
+       "Torva platelegs",
+       "Bandos tassets",
+       "Blood Moon tassets",
+       "Mixed hide legs",
+       "Proselyte cuisse",
+       "Proselyte tasset"
+      ],
+      "Weapon": [
+       "Dragon hunter lance",
+       "Osmumten's fang",
+       "Ghrazi rapier",
+       "Zamorakian hasta",
+       "Abyssal dagger (p++)"
+      ],
+      "Shield": [
+       "Avernic defender",
+       "Dragonfire shield",
+       "Dragon defender",
+       "Anti-dragon shield"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "Rada's blessing 3"
+      ]
+     }
+    }
+   ],
+   "tier": "early"
+  },
+  {
+   "id": "scorpia",
+   "name": "Scorpia",
+   "src": "https://oldschool.runescape.wiki/w/Scorpia/Strategies",
+   "setups": [
+    {
+     "style": "Magic",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Bloodbark helm",
+       "Mitre",
+       "Farseer helm"
+      ],
+      "Neck": [
+       "Occult necklace",
+       "God stole",
+       "Amulet of glory",
+       "Amulet of power"
+      ],
+      "Back": [
+       "Imbued god cape",
+       "Ardougne cloak",
+       "God cape",
+       "Vestment cloak"
+      ],
+      "Body": [
+       "Bloodbark body",
+       "Monk's robe top",
+       "Zamorak monk top",
+       "Mystic robe top"
+      ],
+      "Legs": [
+       "Bloodbark legs",
+       "Monk's robe",
+       "Zamorak monk bottom",
+       "Mystic robe bottom"
+      ],
+      "Weapon": [
+       "Accursed sceptre",
+       "Thammaron's sceptre",
+       "Eye of Ayak",
+       "Sanguinesti staff"
+      ],
+      "Shield": [
+       "Rondache",
+       "Elidinis' ward (f)",
+       "Elidinis' ward",
+       "Malediction ward"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing"
+      ],
+      "Hands": [
+       "Confliction gauntlets",
+       "Tormented bracelet",
+       "Barrows gloves",
+       "Dragon gloves"
+      ],
+      "Feet": [
+       "Bloodbark boots",
+       "Mystic boots",
+       "Ghostly boots",
+       "Splitbark boots"
+      ],
+      "Ring": [
+       "Ring of shadows",
+       "Explorer's ring 4",
+       "Beacon ring",
+       "Ring of recoil"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "chaos_ele",
+   "name": "Chaos Elemental",
+   "src": "https://oldschool.runescape.wiki/w/Chaos_Elemental/Strategies",
+   "setups": [
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Blessed coif",
+       "Karil's coif",
        "Archer helm"
       ],
       "Neck": [
-       "Salve amulet(ei)"
+       "Necklace of rupture",
+       "Necklace of anguish",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Dizana's quiver",
+       "Ava's assembler",
+       "Ava's accumulator",
+       "Ranging cape(t)"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Crystal body",
+       "Blessed body",
+       "Black d'hide body"
+      ],
+      "Legs": [
+       "Blessed chaps",
+       "Crystal legs",
+       "Black d'hide chaps"
+      ],
+      "Weapon": [
+       "Webweaver bow",
+       "Craw's bow",
+       "Twisted bow",
+       "Bow of Faerdhinen"
+      ],
+      "Shield": [
+       "Book of law",
+       "Unholy book",
+       "Black d'hide shield",
+       "Book of balance"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "Rada's blessing 3",
+       "Dragon arrow",
+       "Diamond bolts (e)"
+      ],
+      "Hands": [
+       "Barrows gloves",
+       "Blessed vambraces",
+       "Black d'hide vambraces"
+      ],
+      "Feet": [
+       "Mixed hide boots",
+       "Snakeskin boots",
+       "Fremennik sea boots 4"
+      ],
+      "Ring": [
+       "Ring of suffering (i)",
+       "Ring of shadows",
+       "Ring of wealth (i)",
+       "Explorer's ring 4"
+      ]
+     }
+    },
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Helm of Neitiznot",
+       "Verac's helm"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of torture",
+       "Amulet of fury",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Mythical cape",
+       "Fire cape",
+       "Ardougne cloak 4"
+      ],
+      "Body": [
+       "Black d'hide body",
+       "Proselyte hauberk",
+       "Verac's brassard"
+      ],
+      "Legs": [
+       "Black d'hide chaps",
+       "Proselyte cuisse",
+       "Verac's plateskirt"
+      ],
+      "Weapon": [
+       "Ursine chainmace",
+       "Viggora's chainmace",
+       "Osmumten's fang",
+       "Noxious halberd"
+      ],
+      "Shield": [
+       "Avernic defender",
+       "Dragon defender",
+       "Dragonfire shield",
+       "Rune defender"
+      ],
+      "Hands": [
+       "Barrows gloves",
+       "Rune gloves",
+       "Combat bracelet"
+      ],
+      "Feet": [
+       "Dragon boots",
+       "Rune boots",
+       "Climbing boots"
+      ],
+      "Ring": [
+       "Ultor ring",
+       "Ring of suffering (i)",
+       "Berserker ring (i)",
+       "Ring of shadows"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "callisto",
+   "name": "Callisto / Artio",
+   "src": "https://oldschool.runescape.wiki/w/Callisto/Strategies",
+   "setups": [
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Crystal helm",
+       "Karil's coif",
+       "Archer helm"
+      ],
+      "Neck": [
+       "Necklace of rupture",
+       "Necklace of anguish",
+       "Amulet of fury",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Ava's assembler",
+       "Ava's accumulator",
+       "Ranging cape",
+       "Ava's attractor"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Crystal body",
+       "Masori body",
+       "Black d'hide body"
+      ],
+      "Legs": [
+       "Black d'hide chaps",
+       "Crystal legs",
+       "Red d'hide chaps"
+      ],
+      "Weapon": [
+       "Webweaver bow",
+       "Craw's bow",
+       "Bow of Faerdhinen",
+       "Zaryte crossbow"
+      ],
+      "Shield": [
+       "Twisted buckler",
+       "Dragonfire ward",
+       "Odium ward",
+       "Book of law"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing",
+       "Ruby dragon bolts (e)",
+       "Amethyst arrow"
+      ],
+      "Hands": [
+       "Barrows gloves",
+       "Black d'hide vambraces",
+       "Red d'hide vambraces"
+      ],
+      "Feet": [
+       "Blessed boots",
+       "Mixed hide boots",
+       "Snakeskin boots"
+      ],
+      "Ring": [
+       "Ring of shadows",
+       "Ring of wealth (i)"
+      ]
+     }
+    },
+    {
+     "style": "Magic",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Bloodbark helm",
+       "Ahrim's hood",
+       "Mystic hat"
+      ],
+      "Neck": [
+       "Occult necklace",
+       "Amulet of glory",
+       "Amulet of power"
+      ],
+      "Back": [
+       "Imbued god cape",
+       "God cape",
+       "Ardougne cloak"
+      ],
+      "Body": [
+       "Bloodbark body",
+       "Ahrim's robetop",
+       "Mystic robe top",
+       "Monk's robe top"
+      ],
+      "Legs": [
+       "Bloodbark legs",
+       "Ahrim's robeskirt",
+       "Mystic robe bottom",
+       "Monk's robe"
+      ],
+      "Weapon": [
+       "Accursed sceptre",
+       "Thammaron's sceptre",
+       "Eye of Ayak",
+       "Sanguinesti staff"
+      ],
+      "Shield": [
+       "Elidinis' ward (f)",
+       "Elidinis' ward",
+       "Book of darkness",
+       "Unholy book"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing"
+      ],
+      "Hands": [
+       "Confliction gauntlets",
+       "Tormented bracelet",
+       "Barrows gloves",
+       "Rune gloves"
+      ],
+      "Feet": [
+       "Bloodbark boots",
+       "Mystic boots",
+       "Ghostly boots",
+       "Splitbark boots"
+      ],
+      "Ring": [
+       "Ring of shadows",
+       "Explorer's ring 4"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "venenatis",
+   "name": "Venenatis / Spindel",
+   "src": "https://oldschool.runescape.wiki/w/Venenatis/Strategies",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Helm of Neitiznot",
+       "Zombie helmet",
+       "Dwarven helmet"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of strength",
+       "Amulet of glory",
+       "Amulet of power"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape",
+       "Mythical cape",
+       "Mixed hide cape"
+      ],
+      "Body": [
+       "Fighter torso",
+       "Mixed hide top",
+       "Black d'hide body",
+       "Proselyte hauberk"
+      ],
+      "Legs": [
+       "Black d'hide chaps",
+       "Proselyte cuisse",
+       "Proselyte tasset",
+       "Monk's robe"
+      ],
+      "Weapon": [
+       "Ursine chainmace",
+       "Viggora's chainmace",
+       "Inquisitor's mace",
+       "Elder maul"
+      ],
+      "Shield": [
+       "Avernic defender",
+       "Dragon defender",
+       "Dragonfire shield",
+       "Rune defender"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing"
+      ],
+      "Hands": [
+       "Barrows gloves",
+       "Rune gloves",
+       "Adamant gloves",
+       "Combat bracelet"
+      ],
+      "Feet": [
+       "Dragon boots",
+       "Mixed hide boots",
+       "Rune boots",
+       "Climbing boots"
+      ],
+      "Ring": [
+       "Ultor ring",
+       "Berserker ring (i)",
+       "Ring of shadows",
+       "Tyrannical ring (i)"
+      ]
+     }
+    },
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Blessed coif",
+       "Karil's coif",
+       "Archer helm"
+      ],
+      "Neck": [
+       "Necklace of rupture",
+       "Necklace of anguish",
+       "Dragonbone necklace",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Ava's assembler",
+       "Mixed hide cape",
+       "Ava's accumulator",
+       "Ava's attractor"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Blessed body",
+       "Black d'hide body"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Blessed chaps",
+       "Black d'hide chaps"
+      ],
+      "Weapon": [
+       "Webweaver bow",
+       "Craw's bow",
+       "Zaryte crossbow",
+       "Armadyl crossbow"
+      ],
+      "Shield": [
+       "Twisted buckler",
+       "Dragonfire ward",
+       "Book of law"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing",
+       "Diamond dragon bolts (e)"
+      ],
+      "Hands": [
+       "Barrows gloves",
+       "Blessed vambraces",
+       "Black d'hide vambraces"
+      ],
+      "Feet": [
+       "Blessed boots",
+       "Mixed hide boots",
+       "Snakeskin boots"
+      ],
+      "Ring": [
+       "Ring of shadows",
+       "Ring of wealth (i)"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "vetion",
+   "name": "Vet'ion / Calvar'ion",
+   "src": "https://oldschool.runescape.wiki/w/Vet'ion/Strategies",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Helm of Neitiznot",
+       "Berserker helm",
+       "Dwarven helmet"
+      ],
+      "Neck": [
+       "Salve amulet(e)",
+       "Salve amulet",
+       "Amulet of strength",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Mythical cape",
+       "Fire cape",
+       "Mixed hide cape"
+      ],
+      "Body": [
+       "Fighter torso",
+       "Black d'hide body",
+       "Mixed hide top",
+       "Proselyte hauberk"
+      ],
+      "Legs": [
+       "Black d'hide chaps",
+       "Proselyte cuisse",
+       "Proselyte tasset",
+       "Monk's robe"
+      ],
+      "Weapon": [
+       "Ursine chainmace",
+       "Viggora's chainmace",
+       "Soulreaper axe",
+       "Inquisitor's mace"
+      ],
+      "Shield": [
+       "Avernic defender",
+       "Dragon defender",
+       "Dragonfire shield",
+       "Rune defender"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing"
+      ],
+      "Hands": [
+       "Barrows gloves",
+       "Rune gloves",
+       "Combat bracelet"
+      ],
+      "Feet": [
+       "Dragon boots",
+       "Mixed hide boots",
+       "Rune boots",
+       "Climbing boots"
+      ],
+      "Ring": [
+       "Ultor ring",
+       "Berserker ring (i)",
+       "Ring of shadows",
+       "Ring of wealth (i)"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "kq",
+   "name": "Kalphite Queen",
+   "src": "https://oldschool.runescape.wiki/w/Kalphite_Queen/Strategies",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Inquisitor's great helm",
+       "Torva full helm",
+       "Neitiznot faceguard",
+       "Serpentine helm",
+       "Blood Moon helm"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of torture",
+       "Amulet of fury",
+       "Amulet of blood fury"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Mythical cape",
+       "Fire cape",
+       "Obsidian cape"
+      ],
+      "Body": [
+       "Inquisitor's hauberk",
+       "Torva platebody",
+       "Bandos chestplate",
+       "Fighter torso",
+       "Blood Moon chestplate"
+      ],
+      "Legs": [
+       "Inquisitor's plateskirt",
+       "Torva platelegs",
+       "Bandos tassets",
+       "Blood Moon tassets"
+      ],
+      "Weapon": [
+       "Obligator",
+       "Keris partisan of breaching",
+       "Inquisitor's mace",
+       "Scythe of Vitur",
+       "Soulreaper axe",
+       "Keris partisan"
+      ],
+      "Shield": [
+       "Avernic defender",
+       "Dragon defender"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing",
+       "Rada's blessing 3"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Primordial boots",
+       "Echo boots",
+       "Dragon boots"
+      ],
+      "Ring": [
+       "Ring of suffering (ri)",
+       "Lightbearer",
+       "Ultor ring",
+       "Berserker ring (i)"
+      ]
+     }
+    },
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Masori mask (f)",
+       "Masori mask",
+       "Crystal helm"
+      ],
+      "Neck": [
+       "Necklace of rupture",
+       "Necklace of anguish",
+       "Amulet of fury"
+      ],
+      "Back": [
+       "Dizana's quiver",
+       "Ava's assembler",
+       "Ava's accumulator",
+       "Ranging cape"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Masori body",
+       "Crystal body",
+       "Hueycoatl hide body",
+       "Blessed body"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Masori chaps",
+       "Crystal legs",
+       "Hueycoatl hide chaps",
+       "Blessed chaps"
+      ],
+      "Weapon": [
+       "Ascension crossbows",
+       "Toxic blowpipe",
+       "Twisted bow",
+       "Bow of Faerdhinen",
+       "Dragon crossbow",
+       "Rune crossbow"
+      ],
+      "Ammo": [
+       "Diamond ascension bolts (e)",
+       "Rada's blessing 4",
+       "God blessing",
+       "Dragon arrow",
+       "Amethyst arrow",
+       "Diamond dragon bolts (e)"
+      ],
+      "Hands": [
+       "Zaryte vambraces",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Pegasian boots",
+       "Echo boots",
+       "Aranea boots"
+      ],
+      "Ring": [
+       "Ring of suffering (ri)",
+       "Lightbearer"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "dk_rex",
+   "name": "Dagannoth Rex",
+   "src": "https://oldschool.runescape.wiki/w/Dagannoth_Kings/Strategies",
+   "setups": [
+    {
+     "style": "Tribrid (all three kings)",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Torva full helm",
+       "Neitiznot faceguard",
+       "Crystal helm"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Occult necklace",
+       "Necklace of rupture",
+       "Amulet of blood fury"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Blessed Dizana's quiver",
+       "Fire cape",
+       "Ava's assembler"
+      ],
+      "Body": [
+       "Torva platebody",
+       "Masori body (f)",
+       "Bandos chestplate",
+       "Masori body"
+      ],
+      "Legs": [
+       "Torva platelegs",
+       "Masori chaps (f)",
+       "Masori chaps",
+       "Crystal legs"
+      ],
+      "Weapon": [
+       "Scythe of Vitur",
+       "Eye of Ayak",
+       "Twisted bow",
+       "Obligator"
+      ],
+      "Shield": [
+       "Spectral spirit shield",
+       "Rondache",
+       "Avernic defender",
+       "Dragon defender"
+      ],
+      "Ammo": [
+       "Seeking dragon arrow",
+       "Moonlight antler bolts",
+       "Amethyst arrow",
+       "Rada's blessing 4"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Confliction gauntlets",
+       "Zaryte vambraces",
+       "Tormented bracelet"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Primordial boots",
+       "Echo boots",
+       "Guardian boots"
+      ],
+      "Ring": [
+       "Lightbearer",
+       "Ring of the gods (i)",
+       "Brimstone ring",
+       "Ring of suffering (i)"
+      ]
+     }
+    },
+    {
+     "style": "Magic (Rex only)",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Justiciar faceguard",
+       "Serpentine helm",
+       "Barrows helm"
+      ],
+      "Neck": [
+       "Occult necklace",
+       "Amulet of earth",
+       "Amulet of fury",
+       "Amulet of the damned"
+      ],
+      "Back": [
+       "Imbued god cape",
+       "Infernal cape",
+       "Ardougne cloak"
+      ],
+      "Body": [
+       "Justiciar chestguard",
+       "Torva platebody",
+       "Bandos chestplate",
+       "Barrows body"
+      ],
+      "Legs": [
+       "Justiciar legguards",
+       "Torva platelegs",
+       "Bandos tassets",
+       "Barrows legs"
+      ],
+      "Weapon": [
+       "Eye of Ayak",
+       "Sanguinesti staff",
+       "Trident of the swamp",
+       "Twinflame staff"
+      ],
+      "Shield": [
+       "Elidinis' ward (f)",
+       "Arcane spirit shield",
+       "Elysian spirit shield",
+       "Spectral spirit shield"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing"
+      ],
+      "Hands": [
+       "Confliction gauntlets",
+       "Tormented bracelet",
+       "Regen bracelet",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Echo boots",
+       "Guardian boots",
+       "Eternal boots"
+      ],
+      "Ring": [
+       "Ring of suffering (i)",
+       "Granite ring (i)",
+       "Ring of the gods (i)",
+       "Brimstone ring"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "dk_prime",
+   "name": "Dagannoth Prime",
+   "src": "https://oldschool.runescape.wiki/w/Dagannoth_Kings/Strategies",
+   "setups": [
+    {
+     "style": "Tribrid (all three kings)",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Torva full helm",
+       "Neitiznot faceguard",
+       "Crystal helm"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Occult necklace",
+       "Necklace of rupture",
+       "Amulet of blood fury"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Blessed Dizana's quiver",
+       "Fire cape",
+       "Ava's assembler"
+      ],
+      "Body": [
+       "Torva platebody",
+       "Masori body (f)",
+       "Bandos chestplate",
+       "Masori body"
+      ],
+      "Legs": [
+       "Torva platelegs",
+       "Masori chaps (f)",
+       "Masori chaps",
+       "Crystal legs"
+      ],
+      "Weapon": [
+       "Scythe of Vitur",
+       "Eye of Ayak",
+       "Twisted bow",
+       "Obligator"
+      ],
+      "Shield": [
+       "Spectral spirit shield",
+       "Rondache",
+       "Avernic defender",
+       "Dragon defender"
+      ],
+      "Ammo": [
+       "Seeking dragon arrow",
+       "Moonlight antler bolts",
+       "Amethyst arrow",
+       "Rada's blessing 4"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Confliction gauntlets",
+       "Zaryte vambraces",
+       "Tormented bracelet"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Primordial boots",
+       "Echo boots",
+       "Guardian boots"
+      ],
+      "Ring": [
+       "Lightbearer",
+       "Ring of the gods (i)",
+       "Brimstone ring",
+       "Ring of suffering (i)"
+      ]
+     }
+    },
+    {
+     "style": "Magic (Rex only)",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Justiciar faceguard",
+       "Serpentine helm",
+       "Barrows helm"
+      ],
+      "Neck": [
+       "Occult necklace",
+       "Amulet of earth",
+       "Amulet of fury",
+       "Amulet of the damned"
+      ],
+      "Back": [
+       "Imbued god cape",
+       "Infernal cape",
+       "Ardougne cloak"
+      ],
+      "Body": [
+       "Justiciar chestguard",
+       "Torva platebody",
+       "Bandos chestplate",
+       "Barrows body"
+      ],
+      "Legs": [
+       "Justiciar legguards",
+       "Torva platelegs",
+       "Bandos tassets",
+       "Barrows legs"
+      ],
+      "Weapon": [
+       "Eye of Ayak",
+       "Sanguinesti staff",
+       "Trident of the swamp",
+       "Twinflame staff"
+      ],
+      "Shield": [
+       "Elidinis' ward (f)",
+       "Arcane spirit shield",
+       "Elysian spirit shield",
+       "Spectral spirit shield"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing"
+      ],
+      "Hands": [
+       "Confliction gauntlets",
+       "Tormented bracelet",
+       "Regen bracelet",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Echo boots",
+       "Guardian boots",
+       "Eternal boots"
+      ],
+      "Ring": [
+       "Ring of suffering (i)",
+       "Granite ring (i)",
+       "Ring of the gods (i)",
+       "Brimstone ring"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "dk_supreme",
+   "name": "Dagannoth Supreme",
+   "src": "https://oldschool.runescape.wiki/w/Dagannoth_Kings/Strategies",
+   "setups": [
+    {
+     "style": "Tribrid (all three kings)",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Torva full helm",
+       "Neitiznot faceguard",
+       "Crystal helm"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Occult necklace",
+       "Necklace of rupture",
+       "Amulet of blood fury"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Blessed Dizana's quiver",
+       "Fire cape",
+       "Ava's assembler"
+      ],
+      "Body": [
+       "Torva platebody",
+       "Masori body (f)",
+       "Bandos chestplate",
+       "Masori body"
+      ],
+      "Legs": [
+       "Torva platelegs",
+       "Masori chaps (f)",
+       "Masori chaps",
+       "Crystal legs"
+      ],
+      "Weapon": [
+       "Scythe of Vitur",
+       "Eye of Ayak",
+       "Twisted bow",
+       "Obligator"
+      ],
+      "Shield": [
+       "Spectral spirit shield",
+       "Rondache",
+       "Avernic defender",
+       "Dragon defender"
+      ],
+      "Ammo": [
+       "Seeking dragon arrow",
+       "Moonlight antler bolts",
+       "Amethyst arrow",
+       "Rada's blessing 4"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Confliction gauntlets",
+       "Zaryte vambraces",
+       "Tormented bracelet"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Primordial boots",
+       "Echo boots",
+       "Guardian boots"
+      ],
+      "Ring": [
+       "Lightbearer",
+       "Ring of the gods (i)",
+       "Brimstone ring",
+       "Ring of suffering (i)"
+      ]
+     }
+    },
+    {
+     "style": "Magic (Rex only)",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Justiciar faceguard",
+       "Serpentine helm",
+       "Barrows helm"
+      ],
+      "Neck": [
+       "Occult necklace",
+       "Amulet of earth",
+       "Amulet of fury",
+       "Amulet of the damned"
+      ],
+      "Back": [
+       "Imbued god cape",
+       "Infernal cape",
+       "Ardougne cloak"
+      ],
+      "Body": [
+       "Justiciar chestguard",
+       "Torva platebody",
+       "Bandos chestplate",
+       "Barrows body"
+      ],
+      "Legs": [
+       "Justiciar legguards",
+       "Torva platelegs",
+       "Bandos tassets",
+       "Barrows legs"
+      ],
+      "Weapon": [
+       "Eye of Ayak",
+       "Sanguinesti staff",
+       "Trident of the swamp",
+       "Twinflame staff"
+      ],
+      "Shield": [
+       "Elidinis' ward (f)",
+       "Arcane spirit shield",
+       "Elysian spirit shield",
+       "Spectral spirit shield"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing"
+      ],
+      "Hands": [
+       "Confliction gauntlets",
+       "Tormented bracelet",
+       "Regen bracelet",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Echo boots",
+       "Guardian boots",
+       "Eternal boots"
+      ],
+      "Ring": [
+       "Ring of suffering (i)",
+       "Granite ring (i)",
+       "Ring of the gods (i)",
+       "Brimstone ring"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "kraken",
+   "name": "Kraken",
+   "src": "https://oldschool.runescape.wiki/w/Kraken/Strategies",
+   "setups": [
+    {
+     "style": "Magic",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Black mask (i)"
+      ],
+      "Neck": [
+       "Occult necklace",
+       "Elemental amulet",
+       "Amulet of fury",
+       "Amulet of glory",
+       "Amulet of power"
+      ],
+      "Back": [
+       "Imbued god cape",
+       "God cape",
+       "Infernal cape",
+       "Fire cape",
+       "Ardougne cloak"
+      ],
+      "Body": [
+       "Ancestral robe top",
+       "Virtus robe top",
+       "Masori body (f)",
+       "Hueycoatl hide body",
+       "Karil's leathertop",
+       "Blessed body"
+      ],
+      "Legs": [
+       "Ancestral robe bottom",
+       "Virtus robe bottom",
+       "Masori chaps (f)",
+       "Hueycoatl hide chaps",
+       "Karil's leatherskirt",
+       "Elite void robe"
+      ],
+      "Weapon": [
+       "Eye of Ayak",
+       "Tumeken's shadow",
+       "Zorya's tome",
+       "Harmonised Nightmare staff",
+       "Sanguinesti staff",
+       "Trident of the swamp"
+      ],
+      "Shield": [
+       "Elidinis' ward (f)",
+       "Tome of Earth",
+       "Elidinis' ward",
+       "Arcane spirit shield",
+       "Ancient wyvern shield",
+       "Mage's book"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing",
+       "Rada's blessing 3",
+       "Rada's blessing 2"
+      ],
+      "Hands": [
+       "Confliction gauntlets",
+       "Bracelet of slaughter",
+       "Tormented bracelet",
+       "Regen bracelet",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Eternal boots",
+       "Infinity boots",
+       "Aranea boots",
+       "Boots of Brimstone"
+      ],
+      "Ring": [
+       "Lightbearer",
+       "Magus ring",
+       "Ring of suffering (i)",
+       "Seers ring (i)",
+       "Brimstone ring",
+       "Ring of shadows"
+      ]
+     }
+    },
+    {
+     "style": "Magic (tank)",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Black mask (i)"
+      ],
+      "Neck": [
+       "Occult necklace",
+       "Elemental amulet",
+       "Amulet of fury",
+       "Amulet of glory",
+       "Amulet of power"
+      ],
+      "Back": [
+       "Imbued god cape",
+       "God cape",
+       "Infernal cape",
+       "Fire cape",
+       "Ardougne cloak"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Hueycoatl hide body",
+       "Karil's leathertop",
+       "Blessed body",
+       "Elite void top",
+       "Ahrim's robetop"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Hueycoatl hide chaps",
+       "Karil's leatherskirt",
+       "Elite void robe",
+       "Blessed chaps",
+       "Ahrim's robeskirt"
+      ],
+      "Weapon": [
+       "Eye of Ayak",
+       "Sanguinesti staff",
+       "Trident of the swamp",
+       "Twinflame staff",
+       "Trident of the seas",
+       "Warped sceptre"
+      ],
+      "Shield": [
+       "Rondache"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing",
+       "Rada's blessing 3",
+       "Rada's blessing 2"
+      ],
+      "Hands": [
+       "Confliction gauntlets",
+       "Bracelet of slaughter",
+       "Tormented bracelet",
+       "Regen bracelet",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Eternal boots",
+       "Infinity boots",
+       "Aranea boots",
+       "Boots of Brimstone"
+      ],
+      "Ring": [
+       "Magus ring",
+       "Ring of suffering (i)",
+       "Seers ring (i)",
+       "Lightbearer",
+       "Brimstone ring",
+       "Ring of shadows"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "thermy",
+   "name": "Thermonuclear smoke devil",
+   "src": "https://oldschool.runescape.wiki/w/Thermonuclear_smoke_devil/Strategies",
+   "setups": [
+    {
+     "style": "Magic",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Facemask"
+      ],
+      "Neck": [
+       "Occult necklace",
+       "Elemental amulet",
+       "Amulet of fury",
+       "Amulet of glory",
+       "Amulet of magic"
+      ],
+      "Back": [
+       "Imbued god cape",
+       "God cape",
+       "Ardougne cloak 4",
+       "Ardougne cloak 3",
+       "Ardougne cloak 2"
+      ],
+      "Body": [
+       "Virtus robe top",
+       "Ancestral robe top",
+       "Ahrim's robetop",
+       "Dagon'hai robe top",
+       "Infinity top"
+      ],
+      "Legs": [
+       "Virtus robe bottom",
+       "Ancestral robe bottom",
+       "Ahrim's robeskirt",
+       "Dagon'hai robe bottom",
+       "Infinity bottoms"
+      ],
+      "Weapon": [
+       "Tumeken's shadow",
+       "Eye of Ayak",
+       "Harmonised Nightmare staff",
+       "Sanguinesti staff",
+       "Trident of the swamp",
+       "Kodai wand"
+      ],
+      "Shield": [
+       "Elidinis' ward (f)",
+       "Arcane spirit shield",
+       "Elidinis' ward",
+       "Ancient wyvern shield",
+       "Malediction ward"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing",
+       "Rada's blessing 3",
+       "Rada's blessing 2"
+      ],
+      "Hands": [
+       "Confliction gauntlets",
+       "Tormented bracelet",
+       "Barrows gloves",
+       "Infinity gloves",
+       "Rune gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Eternal boots",
+       "Infinity boots",
+       "Aranea boots",
+       "Wizard boots",
+       "Bloodbark boots"
+      ],
+      "Ring": [
+       "Magus ring",
+       "Ring of suffering (ri)",
+       "Brimstone ring",
+       "Seers ring (i)",
+       "Ring of shadows"
+      ]
+     }
+    },
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Facemask"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of torture",
+       "Amulet of fury",
+       "Amulet of glory",
+       "Amulet of strength"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape",
+       "Mythical cape",
+       "Ardougne cloak 4",
+       "Ardougne cloak 3"
+      ],
+      "Body": [
+       "Torva platebody",
+       "Oathplate chest",
+       "Inquisitor's hauberk",
+       "Blood Moon chestplate",
+       "Bandos chestplate",
+       "Masori body (f)"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Torva platelegs",
+       "Oathplate legs",
+       "Inquisitor's plateskirt",
+       "Blood Moon tassets",
+       "Eclipse Moon tassets"
+      ],
+      "Weapon": [
+       "Scythe of Vitur",
+       "Soulreaper axe",
+       "Osmumten's fang",
+       "Blade of Saeldor",
+       "Noxious halberd",
+       "Inquisitor's mace"
+      ],
+      "Shield": [
+       "Rondache",
+       "Avernic defender",
+       "Dragon defender",
+       "Rune defender"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing",
+       "Rada's blessing 3",
+       "Rada's blessing 2"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Barrows gloves",
+       "Dragon gloves",
+       "Rune gloves",
+       "Regen bracelet"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Primordial boots",
+       "Dragon boots",
+       "Aranea boots",
+       "Spiked manacles",
+       "Guardian boots"
+      ],
+      "Ring": [
+       "Bellator ring",
+       "Ultor ring",
+       "Berserker ring (i)",
+       "Ring of suffering (ri)",
+       "Lightbearer"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "grotesque",
+   "name": "Grotesque Guardians",
+   "src": "https://oldschool.runescape.wiki/w/Grotesque_Guardians/Strategies",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of torture",
+       "Amulet of fury",
+       "Amulet of blood fury"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape"
+      ],
+      "Body": [
+       "Oathplate chest",
+       "Torva platebody",
+       "Inquisitor's hauberk",
+       "Bandos chestplate"
+      ],
+      "Legs": [
+       "Torva platelegs",
+       "Oathplate legs",
+       "Inquisitor's plateskirt",
+       "Bandos tassets"
+      ],
+      "Weapon": [
+       "Scythe of Vitur",
+       "Granite hammer",
+       "Obligator",
+       "Soulreaper axe"
+      ],
+      "Shield": [
+       "Rondache",
+       "Avernic defender",
+       "Dragon defender",
+       "Dragonfire shield"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Barrows gloves",
+       "Dragon gloves",
+       "Rune gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Primordial boots",
+       "Dragon boots",
+       "Aranea boots"
+      ],
+      "Ring": [
+       "Ultor ring",
+       "Bellator ring",
+       "Berserker ring (i)",
+       "Lightbearer"
+      ]
+     }
+    },
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)"
+      ],
+      "Neck": [
+       "Necklace of rupture",
+       "Necklace of anguish",
+       "Necklace of Fangs"
       ],
       "Back": [
        "Dizana's quiver",
@@ -21200,65 +24036,52 @@
       ],
       "Body": [
        "Masori body (f)",
-       "Elite void top",
-       "Masori body",
+       "Eclipse Moon chestplate",
        "Crystal body",
-       "Karil's leathertop",
-       "Blessed body",
-       "Black d'hide body"
+       "Blessed body"
       ],
       "Legs": [
        "Masori chaps (f)",
-       "Elite void robe",
-       "Masori chaps",
+       "Eclipse Moon tassets",
        "Crystal legs",
-       "Karil's leatherskirt",
-       "Blessed chaps",
-       "Black d'hide chaps"
+       "Blessed chaps"
       ],
       "Weapon": [
-       "Ascension crossbows",
-       "Dragon hunter crossbow",
+       "Venator bow",
        "Toxic blowpipe",
        "Bow of Faerdhinen",
-       "Armadyl crossbow",
-       "Dragon crossbow",
-       "Rune crossbow"
+       "Hunters' sunlight crossbow"
       ],
       "Shield": [
        "Twisted buckler",
        "Dragonfire ward",
-       "Anti-dragon shield"
+       "Odium ward"
       ],
       "Ammo": [
+       "Seeking dragon arrow",
        "Diamond ascension bolts (e)",
-       "Ruby dragon bolts (e)",
-       "Diamond dragon bolts (e)",
-       "Ruby bolts (e)",
-       "Diamond bolts (e)"
+       "Rada's blessing 4",
+       "Atlatl dart"
       ],
       "Hands": [
        "Zaryte vambraces",
-       "Void knight gloves",
-       "Barrows gloves"
+       "Barrows gloves",
+       "Dragon gloves",
+       "Rune gloves"
       ],
       "Feet": [
-       "Avernic treads",
+       "Avernic treads (max)",
        "Pegasian boots",
        "Ranger boots",
-       "Blessed boots",
-       "Mixed hide boots"
+       "Aranea boots"
       ],
       "Ring": [
-       "Venator ring",
-       "Lightbearer",
-       "Archers ring (i)",
-       "Ring of suffering (i)",
-       "Ring of shadows"
+       "Venator ring"
       ]
      }
     }
-   ]
+   ],
+   "tier": "mid"
   },
   {
    "id": "zulrah",
@@ -21398,25 +24221,182 @@
       ]
      }
     }
-   ]
+   ],
+   "tier": "mid"
   },
   {
-   "id": "hydra",
-   "name": "Alchemical Hydra",
-   "src": "https://oldschool.runescape.wiki/w/Alchemical_Hydra/Strategies",
+   "id": "vorkath",
+   "name": "Vorkath",
+   "src": "https://oldschool.runescape.wiki/w/Vorkath/Strategies",
    "setups": [
     {
      "style": "Ranged",
      "slots": {
       "Head": [
+       "Masori mask (f)",
+       "Masori mask",
+       "Serpentine helm",
+       "Crystal helm",
+       "Karil's coif",
+       "Blessed coif",
+       "Archer helm"
+      ],
+      "Neck": [
+       "Salve amulet(ei)"
+      ],
+      "Back": [
+       "Dizana's quiver",
+       "Ava's assembler",
+       "Ava's accumulator"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Elite void top",
+       "Masori body",
+       "Crystal body",
+       "Karil's leathertop",
+       "Blessed body",
+       "Black d'hide body"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Elite void robe",
+       "Masori chaps",
+       "Crystal legs",
+       "Karil's leatherskirt",
+       "Blessed chaps",
+       "Black d'hide chaps"
+      ],
+      "Weapon": [
+       "Ascension crossbows",
+       "Dragon hunter crossbow",
+       "Toxic blowpipe",
+       "Bow of Faerdhinen",
+       "Armadyl crossbow",
+       "Dragon crossbow",
+       "Rune crossbow"
+      ],
+      "Shield": [
+       "Twisted buckler",
+       "Dragonfire ward",
+       "Anti-dragon shield"
+      ],
+      "Ammo": [
+       "Diamond ascension bolts (e)",
+       "Ruby dragon bolts (e)",
+       "Diamond dragon bolts (e)",
+       "Ruby bolts (e)",
+       "Diamond bolts (e)"
+      ],
+      "Hands": [
+       "Zaryte vambraces",
+       "Void knight gloves",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads",
+       "Pegasian boots",
+       "Ranger boots",
+       "Blessed boots",
+       "Mixed hide boots"
+      ],
+      "Ring": [
+       "Venator ring",
+       "Lightbearer",
+       "Archers ring (i)",
+       "Ring of suffering (i)",
+       "Ring of shadows"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "skotizo",
+   "name": "Skotizo",
+   "src": "https://oldschool.runescape.wiki/w/Skotizo/Strategies",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
        "Slayer helmet (i)",
-       "Black mask (i)"
+       "Oathplate helm",
+       "Torva full helm",
+       "Neitiznot faceguard"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of torture",
+       "Amulet of fury",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape",
+       "Mythical cape",
+       "Ardougne cloak 4"
+      ],
+      "Body": [
+       "Oathplate chest",
+       "Torva platebody",
+       "Bandos chestplate",
+       "Obsidian platebody"
+      ],
+      "Legs": [
+       "Oathplate legs",
+       "Torva platelegs",
+       "Bandos tassets",
+       "Obsidian platelegs"
+      ],
+      "Weapon": [
+       "Emberlight",
+       "Arclight"
+      ],
+      "Shield": [
+       "Avernic defender",
+       "Dragon defender",
+       "Dragonfire shield",
+       "Rune defender"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Barrows gloves",
+       "Rune gloves",
+       "Regen bracelet"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Primordial boots",
+       "Dragon boots",
+       "Spiked manacles"
+      ],
+      "Ring": [
+       "Ultor ring",
+       "Bellator ring",
+       "Berserker ring (i)",
+       "Brimstone ring"
+      ]
+     }
+    },
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Masori mask (f)",
+       "Armadyl helmet",
+       "Crystal helm"
       ],
       "Neck": [
        "Necklace of rupture",
        "Necklace of anguish",
        "Necklace of Fangs",
-       "Amulet of fury",
        "Amulet of glory"
       ],
       "Back": [
@@ -21426,29 +24406,26 @@
       ],
       "Body": [
        "Masori body (f)",
+       "Armadyl chestplate",
        "Crystal body",
-       "Hueycoatl hide body",
        "Blessed body"
       ],
       "Legs": [
        "Masori chaps (f)",
+       "Armadyl chainskirt",
        "Crystal legs",
-       "Hueycoatl hide chaps",
        "Blessed chaps"
       ],
       "Weapon": [
        "Twisted bow",
-       "Ascension crossbows",
-       "Toxic blowpipe",
-       "Dragon hunter crossbow",
+       "Scorching bow",
        "Bow of Faerdhinen",
-       "Eclipse atlatl"
+       "Hunters' sunlight crossbow"
       ],
-      "Shield": [
-       "Twisted buckler",
-       "Dragonfire ward",
-       "Odium ward",
-       "Antler guard"
+      "Ammo": [
+       "Seeking dragon arrow",
+       "Seeking amethyst arrow",
+       "God blessing"
       ],
       "Hands": [
        "Zaryte vambraces",
@@ -21456,164 +24433,616 @@
        "Black d'hide vambraces"
       ],
       "Feet": [
-       "Avernic treads",
+       "Avernic treads (max)",
        "Pegasian boots",
+       "Ranger boots",
        "Blessed boots"
       ],
       "Ring": [
-       "Lightbearer",
        "Venator ring",
-       "Ring of the gods (i)",
-       "Ring of suffering (i)",
-       "Archers ring (i)"
+       "Archers ring (i)",
+       "Brimstone ring",
+       "Ring of the gods (i)"
       ]
      }
     }
-   ]
+   ],
+   "tier": "mid"
   },
   {
-   "id": "cerberus",
-   "name": "Cerberus",
-   "src": "https://oldschool.runescape.wiki/w/Cerberus/Strategies",
+   "id": "zalcano",
+   "name": "Zalcano",
+   "src": "https://oldschool.runescape.wiki/w/Zalcano/Strategies",
+   "setups": [
+    {
+     "style": "Skilling",
+     "slots": {
+      "Head": [
+       "Graceful hood",
+       "Prospector helmet",
+       "Helm of Neitiznot"
+      ],
+      "Neck": [
+       "Dragonbone necklace",
+       "Bonecrusher necklace",
+       "Holy symbol"
+      ],
+      "Back": [
+       "Max cape",
+       "Mining cape(t)",
+       "Hitpoints cape(t)"
+      ],
+      "Body": [
+       "Varrock armour 4",
+       "Varrock armour 3",
+       "Varrock armour 2",
+       "Graceful top"
+      ],
+      "Legs": [
+       "Graceful legs",
+       "Prospector legs",
+       "Zealot's robe bottom"
+      ],
+      "Weapon": [
+       "Crystal pickaxe",
+       "Dragon pickaxe",
+       "Infernal pickaxe",
+       "Rune pickaxe"
+      ],
+      "Shield": [
+       "Elysian spirit shield",
+       "Antler guard",
+       "Falador shield 4"
+      ],
+      "Hands": [
+       "Regen bracelet",
+       "Graceful gloves",
+       "Holy wraps"
+      ],
+      "Feet": [
+       "Devout boots",
+       "Graceful boots",
+       "Holy sandals",
+       "Boots of lightness"
+      ],
+      "Ring": [
+       "Celestial signet",
+       "Ring of endurance",
+       "Ring of the gods (i)",
+       "Ring of suffering (i)"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "gauntlet",
+   "name": "Corrupted Gauntlet",
+   "src": "https://oldschool.runescape.wiki/w/Corrupted_Gauntlet",
+   "note": "No gear is brought in: everything is crafted inside from resources, in three tiers.",
+   "setups": [
+    {
+     "style": "Crafted inside",
+     "slots": {
+      "Head": [
+       "Corrupted helm (perfected)",
+       "Corrupted helm (attuned)",
+       "Corrupted helm (basic)"
+      ],
+      "Body": [
+       "Corrupted body (perfected)",
+       "Corrupted body (attuned)",
+       "Corrupted body (basic)"
+      ],
+      "Legs": [
+       "Corrupted legs (perfected)",
+       "Corrupted legs (attuned)",
+       "Corrupted legs (basic)"
+      ],
+      "Weapon": [
+       "Corrupted halberd (perfected)",
+       "Corrupted staff (perfected)",
+       "Corrupted bow (perfected)"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "moons",
+   "name": "Moons of Peril",
+   "src": "https://oldschool.runescape.wiki/w/Moons_of_Peril/Strategies",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Torva full helm",
+       "Oathplate helm",
+       "Justiciar faceguard",
+       "Serpentine helm"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of torture",
+       "Amulet of fury",
+       "Amulet of strength"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape",
+       "Mythical cape"
+      ],
+      "Body": [
+       "Torva platebody",
+       "Oathplate chest",
+       "Justiciar chestguard",
+       "Bandos chestplate"
+      ],
+      "Legs": [
+       "Torva platelegs",
+       "Oathplate legs",
+       "Justiciar legguards",
+       "Bandos tassets"
+      ],
+      "Weapon": [
+       "Scythe of Vitur",
+       "Soulreaper axe",
+       "Blade of Saeldor",
+       "Noxious halberd"
+      ],
+      "Shield": [
+       "Rondache",
+       "Avernic defender",
+       "Dragonfire shield",
+       "Dragon defender"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Barrows gloves",
+       "Dragon gloves",
+       "Rune gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Primordial boots",
+       "Echo boots",
+       "Dragon boots"
+      ],
+      "Ring": [
+       "Ultor ring",
+       "Berserker ring (i)",
+       "Ring of suffering (ri)",
+       "Lightbearer"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "hueycoatl",
+   "name": "The Hueycoatl",
+   "src": "https://oldschool.runescape.wiki/w/The_Hueycoatl/Strategies",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Inquisitor's great helm",
+       "Torva full helm",
+       "Neitiznot faceguard",
+       "Serpentine helm"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of torture",
+       "Amulet of fury",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape",
+       "Mythical cape",
+       "Ardougne cloak"
+      ],
+      "Body": [
+       "Inquisitor's hauberk",
+       "Torva platebody",
+       "Bandos chestplate",
+       "Blood Moon chestplate"
+      ],
+      "Legs": [
+       "Inquisitor's plateskirt",
+       "Torva platelegs",
+       "Bandos tassets",
+       "Blood Moon tassets"
+      ],
+      "Weapon": [
+       "Obligator",
+       "Scythe of Vitur",
+       "Dragon hunter lance",
+       "Inquisitor's mace"
+      ],
+      "Shield": [
+       "Avernic defender",
+       "Dragon defender",
+       "Rondache",
+       "Rune defender"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Barrows gloves",
+       "Rune gloves",
+       "Regen bracelet"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Primordial boots",
+       "Dragon boots",
+       "Aranea boots"
+      ],
+      "Ring": [
+       "Ultor ring",
+       "Berserker ring (i)",
+       "Lightbearer",
+       "Ring of shadows"
+      ]
+     }
+    },
+    {
+     "style": "Tail",
+     "slots": {
+      "Weapon": [
+       "Dual macuahuitl",
+       "Glacial temotli",
+       "Torag's hammers"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "royal_titans",
+   "name": "The Royal Titans",
+   "src": "https://oldschool.runescape.wiki/w/Royal_Titans/Strategies",
    "setups": [
     {
      "style": "Melee",
      "slots": {
       "Head": [
        "Slayer helmet (i)",
-       "Black mask (i)"
+       "Blood Moon helm",
+       "Helm of Neitiznot",
+       "Eclipse Moon helm"
+      ],
+      "Neck": [
+       "Amulet of fury",
+       "Amulet of strength",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Fire cape",
+       "Mythical cape"
+      ],
+      "Body": [
+       "Blood Moon chestplate",
+       "Fighter torso",
+       "Eclipse Moon chestplate",
+       "Blue Moon chestplate"
+      ],
+      "Legs": [
+       "Blood Moon tassets",
+       "Eclipse Moon tassets",
+       "Blue Moon tassets"
+      ],
+      "Weapon": [
+       "Dual macuahuitl",
+       "Abyssal tentacle",
+       "Abyssal whip",
+       "Saradomin's blessed sword"
+      ],
+      "Shield": [
+       "Dragon defender",
+       "Antler guard"
+      ],
+      "Hands": [
+       "Barrows gloves",
+       "Combat bracelet"
+      ],
+      "Feet": [
+       "Aranea boots",
+       "Dragon boots",
+       "Climbing boots"
+      ],
+      "Ring": [
+       "Berserker ring (i)",
+       "Lightbearer"
+      ]
+     }
+    },
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Eclipse Moon helm"
+      ],
+      "Neck": [
+       "Amulet of fury",
+       "Necklace of Fangs",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Ava's assembler",
+       "Ava's accumulator"
+      ],
+      "Body": [
+       "Eclipse Moon chestplate",
+       "Hueycoatl hide body",
+       "Blessed body",
+       "Karil's leathertop"
+      ],
+      "Legs": [
+       "Eclipse Moon tassets",
+       "Hueycoatl hide chaps",
+       "Blessed chaps",
+       "Karil's leatherskirt"
+      ],
+      "Weapon": [
+       "Eclipse atlatl",
+       "Toxic blowpipe",
+       "Dragon crossbow",
+       "Rune crossbow"
+      ],
+      "Shield": [
+       "Antler guard"
+      ],
+      "Ammo": [
+       "Atlatl dart",
+       "Ruby dragon bolts (e)",
+       "Ruby bolts (e)"
+      ],
+      "Hands": [
+       "Barrows gloves",
+       "Combat bracelet"
+      ],
+      "Feet": [
+       "Aranea boots",
+       "Dragon boots",
+       "Climbing boots"
+      ],
+      "Ring": [
+       "Berserker ring (i)",
+       "Lightbearer"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "amoxliatl",
+   "name": "Amoxliatl",
+   "src": "https://oldschool.runescape.wiki/w/Amoxliatl/Strategies",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Inquisitor's great helm",
+       "Torva full helm",
+       "Blood Moon helm"
       ],
       "Neck": [
        "Amulet of rancour",
        "Amulet of torture",
-       "Amulet of blood fury",
        "Amulet of fury",
-       "Amulet of glory"
+       "Amulet of strength"
       ],
       "Back": [
        "Infernal cape",
-       "Fire cape"
+       "Fire cape",
+       "Mythical cape",
+       "Ardougne cloak 4"
       ],
       "Body": [
        "Inquisitor's hauberk",
+       "Oathplate chest",
        "Torva platebody",
-       "Bandos chestplate",
-       "Blood Moon chestplate",
-       "Fighter torso",
-       "Barrows body"
+       "Blood Moon chestplate"
       ],
       "Legs": [
-       "Torva platelegs",
        "Inquisitor's plateskirt",
-       "Bandos tassets",
-       "Blood Moon tassets",
-       "Justiciar legguards"
+       "Oathplate legs",
+       "Torva platelegs",
+       "Blood Moon tassets"
       ],
       "Weapon": [
+       "Obligator",
        "Scythe of Vitur",
-       "Emberlight",
-       "Soulreaper axe",
-       "Inquisitor's mace",
-       "Arclight",
-       "Ghrazi rapier",
-       "Osmumten's fang",
-       "Abyssal bludgeon"
+       "Dual macuahuitl",
+       "Inquisitor's mace"
       ],
       "Shield": [
        "Avernic defender",
-       "Spectral spirit shield",
        "Dragon defender",
+       "Rune defender",
        "Dragonfire shield"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing"
       ],
       "Hands": [
        "Ferocious gloves",
-       "Barrows gloves"
+       "Barrows gloves",
+       "Dragon gloves",
+       "Rune gloves"
       ],
       "Feet": [
-       "Avernic treads",
+       "Avernic treads (max)",
        "Primordial boots",
-       "Guardian boots",
+       "Aranea boots",
        "Dragon boots"
       ],
       "Ring": [
        "Ultor ring",
        "Berserker ring (i)",
        "Lightbearer",
-       "Ring of suffering (i)"
+       "Tyrannical ring (i)"
       ]
      }
     }
-   ]
+   ],
+   "tier": "mid"
   },
   {
-   "id": "barrows",
-   "name": "Barrows",
-   "src": "https://oldschool.runescape.wiki/w/Barrows/Strategies",
+   "id": "muspah",
+   "name": "Phantom Muspah",
+   "src": "https://oldschool.runescape.wiki/w/Phantom_Muspah/Strategies",
    "setups": [
     {
-     "style": "Magic (low level)",
+     "style": "Magic",
      "slots": {
       "Head": [
-       "Barrows helm",
-       "Helm of Neitiznot",
-       "Berserker helm",
-       "Rune full helm"
+       "Slayer helmet (i)",
+       "Ancestral hat",
+       "Virtus mask",
+       "Ahrim's hood"
       ],
       "Neck": [
-       "Amulet of air",
        "Occult necklace",
+       "Elemental amulet",
        "Amulet of fury",
        "Amulet of glory"
       ],
       "Back": [
-       "Imbued god cape",
-       "God cape",
-       "Fire cape",
-       "Ardougne cloak 4"
+       "Imbued god cape"
       ],
       "Body": [
-       "Mystic robe top",
-       "Dragon chainbody",
-       "Rune platebody",
-       "Black d'hide body"
+       "Ancestral robe top",
+       "Virtus robe top",
+       "Ahrim's robetop"
       ],
       "Legs": [
-       "Mystic robe bottom",
-       "Black d'hide chaps",
-       "Dragon platelegs",
-       "Rune platelegs"
+       "Ancestral robe bottom",
+       "Virtus robe bottom",
+       "Ahrim's robeskirt"
       ],
       "Weapon": [
-       "Twinflame staff",
-       "Smoke battlestaff",
-       "Ahrim's staff",
-       "Ancient sceptre",
-       "Staff of air",
-       "Iban's staff (u)"
+       "Tumeken's shadow",
+       "Harmonised Nightmare staff",
+       "Eye of Ayak",
+       "Sanguinesti staff"
       ],
       "Shield": [
-       "Ghommal's hilt 2",
-       "Dragon defender",
-       "Rune defender",
-       "Rune kiteshield"
+       "Elidinis' ward (f)",
+       "Arcane spirit shield",
+       "Ancient wyvern shield",
+       "Mage's book"
       ],
       "Hands": [
-       "Barrows gloves",
-       "Rune gloves",
-       "Combat bracelet"
+       "Confliction gauntlets",
+       "Tormented bracelet",
+       "Barrows gloves"
       ],
       "Feet": [
-       "Dragon boots",
-       "Rune boots",
-       "Climbing boots"
+       "Avernic treads (max)",
+       "Eternal boots",
+       "Aranea boots",
+       "Infinity boots"
       ],
       "Ring": [
-       "Berserker ring (i)",
-       "Ring of dueling"
+       "Lightbearer",
+       "Magus ring",
+       "Ring of suffering (i)",
+       "Ring of shadows"
+      ]
+     }
+    },
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Masori mask (f)",
+       "Crystal helm",
+       "Blessed coif"
+      ],
+      "Neck": [
+       "Necklace of rupture",
+       "Necklace of anguish",
+       "Amulet of fury",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Dizana's quiver",
+       "Ava's assembler",
+       "Ava's accumulator",
+       "Ranging cape"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Crystal body",
+       "Blessed body",
+       "Karil's leathertop"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Crystal legs",
+       "Blessed chaps",
+       "Karil's leatherskirt"
+      ],
+      "Weapon": [
+       "Twisted bow",
+       "Ascension crossbows",
+       "Bow of Faerdhinen",
+       "Toxic blowpipe"
+      ],
+      "Shield": [
+       "Twisted buckler",
+       "Dragonfire ward",
+       "Odium ward"
+      ],
+      "Ammo": [
+       "Seeking dragon arrow",
+       "Sapphire dragon bolts (e)",
+       "Amethyst arrow",
+       "Diamond dragon bolts (e)"
+      ],
+      "Hands": [
+       "Zaryte vambraces",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Pegasian boots",
+       "Ranger boots",
+       "Blessed boots"
+      ],
+      "Ring": [
+       "Lightbearer",
+       "Venator ring",
+       "Archers ring (i)",
+       "Ring of suffering (ri)"
       ]
      }
     }
-   ]
+   ],
+   "tier": "mid"
   },
   {
    "id": "graardor",
@@ -21689,7 +25118,2273 @@
       ]
      }
     }
-   ]
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "kreearra",
+   "name": "Kree'arra",
+   "src": "https://oldschool.runescape.wiki/w/Kree'arra/Strategies",
+   "setups": [
+    {
+     "style": "Magic",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Ancestral hat",
+       "Virtus mask"
+      ],
+      "Neck": [
+       "Occult necklace"
+      ],
+      "Back": [
+       "Imbued zamorak cape"
+      ],
+      "Body": [
+       "Ancestral robe top",
+       "Virtus robe top"
+      ],
+      "Legs": [
+       "Ancestral robe bottom",
+       "Virtus robe bottom"
+      ],
+      "Weapon": [
+       "Tumeken's shadow"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "Honourable blessing"
+      ],
+      "Hands": [
+       "Confliction gauntlets",
+       "Tormented bracelet"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Eternal boots"
+      ],
+      "Ring": [
+       "Magus ring",
+       "Lightbearer",
+       "Ring of suffering (ri)",
+       "Seers ring (i)"
+      ]
+     }
+    },
+    {
+     "style": "Ranged (chinchompas)",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Justiciar faceguard",
+       "Verac's helm",
+       "Armadyl helmet"
+      ],
+      "Neck": [
+       "Necklace of rupture",
+       "Necklace of anguish",
+       "Amulet of fury",
+       "Dragonbone necklace"
+      ],
+      "Back": [
+       "Dizana's quiver",
+       "Ranging cape(t)",
+       "Ava's assembler"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Armadyl chestplate",
+       "Karil's leathertop",
+       "Armadyl d'hide body"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Armadyl chainskirt",
+       "Karil's leatherskirt",
+       "Armadyl chaps"
+      ],
+      "Weapon": [
+       "Black chinchompa",
+       "Red chinchompa"
+      ],
+      "Shield": [
+       "Elysian spirit shield",
+       "Dragonfire ward",
+       "Twisted buckler",
+       "Dragonfire shield"
+      ],
+      "Hands": [
+       "Zaryte vambraces",
+       "Barrows gloves",
+       "Armadyl bracers",
+       "Zamorak bracers"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Armadyl d'hide boots",
+       "Pegasian boots",
+       "Echo boots"
+      ],
+      "Ring": [
+       "Ring of suffering (ri)",
+       "Lightbearer",
+       "Venator ring"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "zilyana",
+   "name": "Commander Zilyana",
+   "src": "https://oldschool.runescape.wiki/w/Commander_Zilyana/Strategies",
+   "setups": [
+    {
+     "style": "Magic",
+     "slots": {
+      "Head": [
+       "Ancestral hat",
+       "Slayer helmet (i)",
+       "Virtus mask"
+      ],
+      "Neck": [
+       "Occult necklace"
+      ],
+      "Back": [
+       "Imbued saradomin cape"
+      ],
+      "Body": [
+       "Ancestral robe top",
+       "Virtus robe top"
+      ],
+      "Legs": [
+       "Ancestral robe bottom",
+       "Virtus robe bottom"
+      ],
+      "Weapon": [
+       "Tumeken's shadow",
+       "Eye of Ayak"
+      ],
+      "Shield": [
+       "Elidinis' ward (f)",
+       "Arcane spirit shield",
+       "Elidinis' ward",
+       "Ancient wyvern shield"
+      ],
+      "Ammo": [
+       "Unholy blessing"
+      ],
+      "Hands": [
+       "Confliction gauntlets",
+       "Tormented bracelet"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Eternal boots",
+       "Infinity boots",
+       "Aranea boots"
+      ],
+      "Ring": [
+       "Magus ring",
+       "Lightbearer"
+      ]
+     }
+    },
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Masori mask (f)",
+       "Slayer helmet (i)",
+       "Crystal helm",
+       "Justiciar faceguard"
+      ],
+      "Neck": [
+       "Necklace of rupture",
+       "Necklace of anguish",
+       "Amulet of fury"
+      ],
+      "Back": [
+       "Dizana's quiver",
+       "Ava's assembler",
+       "Ranging cape(t)"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Crystal body",
+       "Saradomin d'hide body",
+       "Zamorak d'hide body"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Crystal legs",
+       "Saradomin chaps",
+       "Zamorak chaps"
+      ],
+      "Weapon": [
+       "Twisted bow",
+       "Ascension crossbows",
+       "Bow of Faerdhinen",
+       "Zaryte crossbow"
+      ],
+      "Shield": [
+       "Twisted buckler",
+       "Dragonfire ward",
+       "Odium ward",
+       "Crystal shield"
+      ],
+      "Ammo": [
+       "Seeking dragon arrow",
+       "Diamond ascension bolts (e)",
+       "Diamond dragon bolts (e)",
+       "Moonlight antler bolts"
+      ],
+      "Hands": [
+       "Zaryte vambraces",
+       "Barrows gloves",
+       "Saradomin bracers",
+       "Zamorak bracers"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Pegasian boots",
+       "Saradomin d'hide boots",
+       "Zamorak d'hide boots"
+      ],
+      "Ring": [
+       "Venator ring",
+       "Ring of suffering (ri)",
+       "Ring of the gods (i)",
+       "Explorer's ring 4"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "kril",
+   "name": "K'ril Tsutsaroth",
+   "src": "https://oldschool.runescape.wiki/w/K'ril_Tsutsaroth/Strategies",
+   "setups": [
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Masori mask (f)",
+       "Armadyl helmet",
+       "Crystal helm"
+      ],
+      "Neck": [
+       "Necklace of rupture",
+       "Necklace of anguish",
+       "Amulet of fury",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Dizana's quiver",
+       "Ava's assembler",
+       "Ava's accumulator"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Armadyl chestplate",
+       "Crystal body",
+       "Karil's leathertop"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Armadyl chainskirt",
+       "Crystal legs",
+       "Karil's leatherskirt"
+      ],
+      "Weapon": [
+       "Scorching bow",
+       "Twisted bow",
+       "Bow of Faerdhinen"
+      ],
+      "Ammo": [
+       "Seeking dragon arrow",
+       "Seeking amethyst arrow",
+       "Dragon arrow",
+       "Amethyst arrow"
+      ],
+      "Hands": [
+       "Zaryte vambraces",
+       "Barrows gloves",
+       "Zamorak bracers",
+       "Void knight gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Pegasian boots",
+       "Echo boots",
+       "Ranger boots"
+      ],
+      "Ring": [
+       "Lightbearer",
+       "Venator ring",
+       "Archers ring (i)",
+       "Ring of suffering (ri)"
+      ]
+     }
+    },
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Torva full helm",
+       "Neitiznot faceguard",
+       "Serpentine helm"
+      ],
+      "Neck": [
+       "Amulet of blood fury",
+       "Amulet of rancour",
+       "Amulet of torture",
+       "Amulet of fury"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Blood Moon chestplate",
+       "Karil's leathertop",
+       "Crystal body"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Crystal legs",
+       "Blood Moon tassets",
+       "Karil's leatherskirt"
+      ],
+      "Weapon": [
+       "Emberlight",
+       "Osmumten's fang",
+       "Arclight"
+      ],
+      "Shield": [
+       "Avernic defender",
+       "Spectral spirit shield",
+       "Elysian spirit shield",
+       "Dragon defender"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "Unholy blessing"
+      ],
+      "Hands": [
+       "Barrows gloves",
+       "Ferocious gloves",
+       "Rune gloves",
+       "Regen bracelet"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Primordial boots",
+       "Echo boots",
+       "Guardian boots"
+      ],
+      "Ring": [
+       "Lightbearer",
+       "Bellator ring",
+       "Ultor ring",
+       "Ring of suffering (ri)"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "cerberus",
+   "name": "Cerberus",
+   "src": "https://oldschool.runescape.wiki/w/Cerberus/Strategies",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Black mask (i)"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of torture",
+       "Amulet of blood fury",
+       "Amulet of fury",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape"
+      ],
+      "Body": [
+       "Inquisitor's hauberk",
+       "Torva platebody",
+       "Bandos chestplate",
+       "Blood Moon chestplate",
+       "Fighter torso",
+       "Barrows body"
+      ],
+      "Legs": [
+       "Torva platelegs",
+       "Inquisitor's plateskirt",
+       "Bandos tassets",
+       "Blood Moon tassets",
+       "Justiciar legguards"
+      ],
+      "Weapon": [
+       "Scythe of Vitur",
+       "Emberlight",
+       "Soulreaper axe",
+       "Inquisitor's mace",
+       "Arclight",
+       "Ghrazi rapier",
+       "Osmumten's fang",
+       "Abyssal bludgeon"
+      ],
+      "Shield": [
+       "Avernic defender",
+       "Spectral spirit shield",
+       "Dragon defender",
+       "Dragonfire shield"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads",
+       "Primordial boots",
+       "Guardian boots",
+       "Dragon boots"
+      ],
+      "Ring": [
+       "Ultor ring",
+       "Berserker ring (i)",
+       "Lightbearer",
+       "Ring of suffering (i)"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "sire",
+   "name": "Abyssal Sire",
+   "src": "https://oldschool.runescape.wiki/w/Abyssal_Sire/Strategies",
+   "setups": [
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Black mask (i)"
+      ],
+      "Neck": [
+       "Necklace of rupture",
+       "Amulet of fury",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Dizana's quiver",
+       "Ava's assembler"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Crystal body",
+       "Hueycoatl hide body",
+       "Black d'hide body"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Crystal legs",
+       "Hueycoatl hide chaps",
+       "Black d'hide chaps"
+      ],
+      "Weapon": [
+       "Scorching bow",
+       "Bow of Faerdhinen",
+       "Toxic blowpipe",
+       "Webweaver bow"
+      ],
+      "Ammo": [
+       "Seeking dragon arrow",
+       "Seeking amethyst arrow",
+       "Amethyst arrow"
+      ],
+      "Hands": [
+       "Zaryte vambraces",
+       "Barrows gloves",
+       "Blessed vambraces",
+       "Black d'hide vambraces"
+      ]
+     }
+    },
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Black mask (i)"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of torture",
+       "Amulet of fury",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape",
+       "Ardougne cloak 4"
+      ],
+      "Body": [
+       "Torva platebody",
+       "Bandos chestplate",
+       "Oathplate chest",
+       "Justiciar chestguard"
+      ],
+      "Legs": [
+       "Torva platelegs",
+       "Bandos tassets",
+       "Oathplate legs",
+       "Justiciar legguards"
+      ],
+      "Weapon": [
+       "Emberlight",
+       "Osmumten's fang"
+      ],
+      "Shield": [
+       "Avernic defender",
+       "Dragon defender",
+       "Dragonfire shield",
+       "Rune defender"
+      ]
+     }
+    }
+   ],
+   "tier": "mid"
+  },
+  {
+   "id": "hydra",
+   "name": "Alchemical Hydra",
+   "src": "https://oldschool.runescape.wiki/w/Alchemical_Hydra/Strategies",
+   "setups": [
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Black mask (i)"
+      ],
+      "Neck": [
+       "Necklace of rupture",
+       "Necklace of anguish",
+       "Necklace of Fangs",
+       "Amulet of fury",
+       "Amulet of glory"
+      ],
+      "Back": [
+       "Dizana's quiver",
+       "Ava's assembler",
+       "Ava's accumulator"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Crystal body",
+       "Hueycoatl hide body",
+       "Blessed body"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Crystal legs",
+       "Hueycoatl hide chaps",
+       "Blessed chaps"
+      ],
+      "Weapon": [
+       "Twisted bow",
+       "Ascension crossbows",
+       "Toxic blowpipe",
+       "Dragon hunter crossbow",
+       "Bow of Faerdhinen",
+       "Eclipse atlatl"
+      ],
+      "Shield": [
+       "Twisted buckler",
+       "Dragonfire ward",
+       "Odium ward",
+       "Antler guard"
+      ],
+      "Hands": [
+       "Zaryte vambraces",
+       "Barrows gloves",
+       "Black d'hide vambraces"
+      ],
+      "Feet": [
+       "Avernic treads",
+       "Pegasian boots",
+       "Blessed boots"
+      ],
+      "Ring": [
+       "Lightbearer",
+       "Venator ring",
+       "Ring of the gods (i)",
+       "Ring of suffering (i)",
+       "Archers ring (i)"
+      ]
+     }
+    }
+   ],
+   "tier": "end"
+  },
+  {
+   "id": "duke",
+   "name": "Duke Sucellus",
+   "src": "https://oldschool.runescape.wiki/w/Duke_Sucellus/Strategies",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Oathplate helm",
+       "Serpentine helm",
+       "Torva full helm"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of torture",
+       "Amulet of blood fury",
+       "Amulet of fury"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape",
+       "Mythical cape",
+       "Mixed hide cape"
+      ],
+      "Body": [
+       "Oathplate chest",
+       "Torva platebody",
+       "Bandos chestplate",
+       "Fighter torso"
+      ],
+      "Legs": [
+       "Oathplate legs",
+       "Torva platelegs",
+       "Bandos tassets",
+       "Blood Moon tassets"
+      ],
+      "Weapon": [
+       "Scythe of Vitur",
+       "Emberlight",
+       "Soulreaper axe",
+       "Noxious halberd"
+      ],
+      "Shield": [
+       "Avernic defender",
+       "Dragon defender",
+       "Rondache"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing",
+       "Rada's blessing 3"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Barrows gloves",
+       "Void knight gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Primordial boots",
+       "Echo boots",
+       "Dragon boots"
+      ],
+      "Ring": [
+       "Bellator ring",
+       "Lightbearer",
+       "Ultor ring",
+       "Berserker ring (i)"
+      ]
+     }
+    }
+   ],
+   "tier": "end"
+  },
+  {
+   "id": "vardorvis",
+   "name": "Vardorvis",
+   "src": "https://oldschool.runescape.wiki/w/Vardorvis/Strategies",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Oathplate helm",
+       "Torva full helm",
+       "Neitiznot faceguard"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of blood fury",
+       "Amulet of torture",
+       "Amulet of fury"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape",
+       "Mythical cape",
+       "Mixed hide cape"
+      ],
+      "Body": [
+       "Oathplate chest",
+       "Torva platebody",
+       "Bandos chestplate",
+       "Barrows body"
+      ],
+      "Legs": [
+       "Oathplate legs",
+       "Torva platelegs",
+       "Bandos tassets",
+       "Barrows legs"
+      ],
+      "Weapon": [
+       "Soulreaper axe",
+       "Scythe of Vitur",
+       "Blade of Saeldor",
+       "Noxious halberd"
+      ],
+      "Shield": [
+       "Rondache",
+       "Avernic defender",
+       "Dragon defender"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing",
+       "Rada's blessing 3",
+       "Rada's blessing 2"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Echo boots",
+       "Primordial boots",
+       "Dragon boots"
+      ],
+      "Ring": [
+       "Bellator ring",
+       "Ultor ring",
+       "Berserker ring (i)",
+       "Ring of suffering (ri)"
+      ]
+     }
+    }
+   ],
+   "tier": "end"
+  },
+  {
+   "id": "leviathan",
+   "name": "The Leviathan",
+   "src": "https://oldschool.runescape.wiki/w/The_Leviathan/Strategies",
+   "setups": [
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Masori mask (f)",
+       "Masori mask",
+       "Crystal helm"
+      ],
+      "Neck": [
+       "Necklace of rupture",
+       "Necklace of anguish",
+       "Necklace of Fangs",
+       "Dragonbone necklace"
+      ],
+      "Back": [
+       "Dizana's quiver",
+       "Ava's assembler",
+       "Ava's accumulator",
+       "Ranging cape(t)"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Masori body",
+       "Crystal body",
+       "Elite void top"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Masori chaps",
+       "Crystal legs",
+       "Elite void robe"
+      ],
+      "Weapon": [
+       "Ascension crossbows",
+       "Zaryte crossbow",
+       "Toxic blowpipe",
+       "Armadyl crossbow"
+      ],
+      "Shield": [
+       "Twisted buckler",
+       "Dragonfire ward",
+       "Odium ward",
+       "Antler guard"
+      ],
+      "Ammo": [
+       "Diamond ascension bolts (e)",
+       "Ruby dragon bolts (e)",
+       "Ruby bolts (e)",
+       "Seeking dragon arrow"
+      ],
+      "Hands": [
+       "Zaryte vambraces",
+       "Barrows gloves",
+       "Void knight gloves",
+       "Hueycoatl hide vambraces"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Pegasian boots",
+       "Devout boots",
+       "Ranger boots"
+      ],
+      "Ring": [
+       "Venator ring",
+       "Lightbearer",
+       "Archers ring (i)",
+       "Ring of the gods (i)"
+      ]
+     }
+    },
+    {
+     "style": "Magic",
+     "slots": {
+      "Head": [
+       "Ancestral hat",
+       "Slayer helmet (i)",
+       "Virtus mask",
+       "Ahrim's hood"
+      ],
+      "Neck": [
+       "Occult necklace"
+      ],
+      "Back": [
+       "Imbued god cape"
+      ],
+      "Body": [
+       "Ancestral robe top",
+       "Virtus robe top",
+       "Ahrim's robetop"
+      ],
+      "Legs": [
+       "Ancestral robe bottom",
+       "Virtus robe bottom",
+       "Ahrim's robeskirt"
+      ],
+      "Weapon": [
+       "Tumeken's shadow"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing"
+      ],
+      "Hands": [
+       "Confliction gauntlets",
+       "Tormented bracelet"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Eternal boots"
+      ],
+      "Ring": [
+       "Magus ring",
+       "Lightbearer"
+      ]
+     }
+    }
+   ],
+   "tier": "end"
+  },
+  {
+   "id": "whisperer",
+   "name": "The Whisperer",
+   "src": "https://oldschool.runescape.wiki/w/The_Whisperer/Strategies",
+   "setups": [
+    {
+     "style": "Magic",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)",
+       "Virtus mask",
+       "Ahrim's hood",
+       "Void mage helm"
+      ],
+      "Neck": [
+       "Occult necklace",
+       "Elemental amulet"
+      ],
+      "Back": [
+       "Imbued god cape"
+      ],
+      "Body": [
+       "Ancestral robe top",
+       "Virtus robe top",
+       "Ahrim's robetop",
+       "Elite void top"
+      ],
+      "Legs": [
+       "Ancestral robe bottom",
+       "Virtus robe bottom",
+       "Ahrim's robeskirt",
+       "Elite void robe"
+      ],
+      "Weapon": [
+       "Tumeken's shadow",
+       "Harmonised Nightmare staff",
+       "Zorya's tome",
+       "Purging staff"
+      ],
+      "Shield": [
+       "Tome of Earth",
+       "Elidinis' ward (f)",
+       "Arcane spirit shield",
+       "Ancient wyvern shield"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing",
+       "Rada's blessing 3"
+      ],
+      "Hands": [
+       "Confliction gauntlets",
+       "Tormented bracelet",
+       "Void knight gloves",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Eternal boots",
+       "Infinity boots"
+      ],
+      "Ring": [
+       "Magus ring",
+       "Lightbearer",
+       "Ring of the gods (i)",
+       "Seers ring (i)"
+      ]
+     }
+    }
+   ],
+   "tier": "end"
+  },
+  {
+   "id": "nightmare",
+   "name": "Phosani's Nightmare",
+   "src": "https://oldschool.runescape.wiki/w/Phosani's_Nightmare/Strategies",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Inquisitor's great helm",
+       "Torva full helm",
+       "Neitiznot faceguard",
+       "Zombie helmet"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of torture",
+       "Amulet of blood fury",
+       "Amulet of fury"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape",
+       "Mythical cape"
+      ],
+      "Body": [
+       "Inquisitor's hauberk",
+       "Torva platebody",
+       "Bandos chestplate",
+       "Blood Moon chestplate"
+      ],
+      "Legs": [
+       "Inquisitor's plateskirt",
+       "Torva platelegs",
+       "Bandos tassets",
+       "Blood Moon tassets"
+      ],
+      "Weapon": [
+       "Obligator",
+       "Scythe of Vitur",
+       "Inquisitor's mace",
+       "Soulreaper axe"
+      ],
+      "Shield": [
+       "Avernic defender",
+       "Dragon defender"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "Rada's blessing 3",
+       "God blessing"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Primordial boots",
+       "Dragon boots"
+      ],
+      "Ring": [
+       "Ultor ring",
+       "Lightbearer",
+       "Berserker ring (i)",
+       "Brimstone ring"
+      ]
+     }
+    },
+    {
+     "style": "Magic",
+     "slots": {
+      "Head": [
+       "Ancestral hat",
+       "Virtus mask"
+      ],
+      "Neck": [
+       "Occult necklace",
+       "Elemental amulet"
+      ],
+      "Back": [
+       "Imbued god cape"
+      ],
+      "Body": [
+       "Ancestral robe top",
+       "Virtus robe top"
+      ],
+      "Legs": [
+       "Ancestral robe bottom",
+       "Virtus robe bottom"
+      ],
+      "Weapon": [
+       "Tumeken's shadow",
+       "Eye of Ayak",
+       "Harmonised Nightmare staff",
+       "Sanguinesti staff"
+      ],
+      "Shield": [
+       "Tome of fire",
+       "Elidinis' ward (f)",
+       "Arcane spirit shield",
+       "Elidinis' ward"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "Rada's blessing 3",
+       "God blessing"
+      ],
+      "Hands": [
+       "Confliction gauntlets",
+       "Tormented bracelet"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Eternal boots"
+      ],
+      "Ring": [
+       "Magus ring",
+       "Lightbearer",
+       "Seers ring (i)"
+      ]
+     }
+    }
+   ],
+   "tier": "end"
+  },
+  {
+   "id": "corp",
+   "name": "Corporeal Beast",
+   "src": "https://oldschool.runescape.wiki/w/Corporeal_Beast/Strategies",
+   "setups": [
+    {
+     "style": "Melee (stat draining)",
+     "slots": {
+      "Head": [
+       "Torva full helm",
+       "Inquisitor's great helm",
+       "Neitiznot faceguard",
+       "Serpentine helm"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of torture",
+       "Amulet of fury"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape",
+       "Mythical cape"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Blood Moon chestplate",
+       "Karil's leathertop",
+       "Elite void top"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Blood Moon tassets",
+       "Karil's leatherskirt",
+       "Elite void robe"
+      ],
+      "Weapon": [
+       "Noxious halberd",
+       "Zamorakian spear",
+       "Osmumten's fang"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Primordial boots",
+       "Dragon boots",
+       "Echo boots"
+      ]
+     }
+    },
+    {
+     "style": "Melee (quick kills)",
+     "slots": {
+      "Head": [
+       "Torva full helm",
+       "Inquisitor's great helm",
+       "Neitiznot faceguard"
+      ],
+      "Neck": [
+       "Amulet of blood fury",
+       "Amulet of rancour",
+       "Amulet of torture"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Mythical cape",
+       "Fire cape"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Inquisitor's hauberk",
+       "Eclipse Moon chestplate",
+       "Blood Moon chestplate"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Inquisitor's plateskirt",
+       "Eclipse Moon tassets",
+       "Blood Moon tassets"
+      ],
+      "Weapon": [
+       "Osmumten's fang",
+       "Noxious halberd"
+      ],
+      "Shield": [
+       "Avernic defender",
+       "Elysian spirit shield",
+       "Rondache",
+       "Dragonfire shield"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Barrows gloves"
+      ]
+     }
+    }
+   ],
+   "tier": "end"
+  },
+  {
+   "id": "nex",
+   "name": "Nex",
+   "src": "https://oldschool.runescape.wiki/w/Nex/Strategies",
+   "setups": [
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Masori mask (f)",
+       "Armadyl helmet",
+       "Slayer helmet (i)",
+       "Karil's coif"
+      ],
+      "Neck": [
+       "Necklace of rupture",
+       "Necklace of anguish",
+       "Amulet of fury"
+      ],
+      "Back": [
+       "Blessed Dizana's quiver",
+       "Ava's assembler",
+       "Ranging cape(t)"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Armadyl chestplate",
+       "Karil's leathertop",
+       "Ancient d'hide body"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Armadyl chainskirt",
+       "Karil's leatherskirt",
+       "Ancient chaps"
+      ],
+      "Weapon": [
+       "Zaryte crossbow",
+       "Twisted bow",
+       "Armadyl crossbow",
+       "Dragon hunter crossbow"
+      ],
+      "Shield": [
+       "Twisted buckler",
+       "Dragonfire ward",
+       "Odium ward"
+      ],
+      "Ammo": [
+       "Ruby dragon bolts (e)",
+       "Diamond ascension bolts (e)",
+       "Seeking dragon arrow",
+       "Ruby bolts (e)"
+      ],
+      "Hands": [
+       "Zaryte vambraces",
+       "Barrows gloves",
+       "Ancient bracers"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Pegasian boots",
+       "Ancient d'hide boots"
+      ],
+      "Ring": [
+       "Lightbearer",
+       "Venator ring",
+       "Archers ring (i)",
+       "Ring of shadows"
+      ]
+     }
+    },
+    {
+     "style": "Melee (hybrid)",
+     "slots": {
+      "Head": [
+       "Torva full helm",
+       "Inquisitor's great helm",
+       "Neitiznot faceguard",
+       "Serpentine helm"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of blood fury",
+       "Amulet of torture"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape"
+      ],
+      "Body": [
+       "Inquisitor's hauberk",
+       "Masori body (f)",
+       "Torva platebody",
+       "Bandos chestplate"
+      ],
+      "Legs": [
+       "Inquisitor's plateskirt",
+       "Masori chaps (f)",
+       "Torva platelegs",
+       "Bandos tassets"
+      ],
+      "Weapon": [
+       "Obligator",
+       "Inquisitor's mace",
+       "Osmumten's fang"
+      ],
+      "Shield": [
+       "Avernic defender",
+       "Rondache",
+       "Dragon defender"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Primordial boots"
+      ]
+     }
+    }
+   ],
+   "tier": "end"
+  },
+  {
+   "id": "araxxor",
+   "name": "Araxxor",
+   "src": "https://oldschool.runescape.wiki/w/Araxxor/Strategies",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of torture",
+       "Amulet of blood fury",
+       "Amulet of fury"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape",
+       "Mythical cape"
+      ],
+      "Body": [
+       "Inquisitor's hauberk",
+       "Torva platebody",
+       "Bandos chestplate",
+       "Sunfire fanatic cuirass"
+      ],
+      "Legs": [
+       "Inquisitor's plateskirt",
+       "Torva platelegs",
+       "Bandos tassets",
+       "Barrows legs"
+      ],
+      "Weapon": [
+       "Obligator",
+       "Scythe of Vitur",
+       "Inquisitor's mace",
+       "Soulreaper axe"
+      ],
+      "Shield": [
+       "Rondache",
+       "Avernic defender",
+       "Dragon defender"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Primordial boots",
+       "Dragon boots",
+       "Aranea boots"
+      ],
+      "Ring": [
+       "Ultor ring",
+       "Berserker ring (i)"
+      ]
+     }
+    },
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Slayer helmet (i)"
+      ],
+      "Neck": [
+       "Necklace of rupture",
+       "Necklace of anguish",
+       "Amulet of fury"
+      ],
+      "Back": [
+       "Dizana's quiver",
+       "Ava's assembler",
+       "Ranging cape(t)"
+      ],
+      "Body": [
+       "Masori body (f)"
+      ],
+      "Legs": [
+       "Masori chaps (f)"
+      ],
+      "Weapon": [
+       "Twisted bow"
+      ],
+      "Ammo": [
+       "Seeking dragon arrow",
+       "Dragon arrow",
+       "Amethyst arrow"
+      ],
+      "Hands": [
+       "Zaryte vambraces",
+       "Barrows gloves",
+       "Blessed vambraces"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Pegasian boots",
+       "Aranea boots",
+       "Ranger boots"
+      ],
+      "Ring": [
+       "Lightbearer",
+       "Ring of the gods (i)",
+       "Archers ring (i)"
+      ]
+     }
+    }
+   ],
+   "tier": "end"
+  },
+  {
+   "id": "colosseum",
+   "name": "Sol Heredit (Fortis Colosseum)",
+   "src": "https://oldschool.runescape.wiki/w/Fortis_Colosseum/Strategies",
+   "setups": [
+    {
+     "style": "Ranged (with melee tank pieces)",
+     "slots": {
+      "Head": [
+       "Torva full helm",
+       "Masori mask (f)",
+       "Oathplate helm",
+       "Crystal helm"
+      ],
+      "Neck": [
+       "Amulet of blood fury",
+       "Amulet of rancour",
+       "Necklace of rupture",
+       "Amulet of torture"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Dizana's quiver",
+       "Fire cape",
+       "Ava's assembler"
+      ],
+      "Body": [
+       "Torva platebody",
+       "Masori body (f)",
+       "Oathplate chest",
+       "Bandos chestplate"
+      ],
+      "Legs": [
+       "Torva platelegs",
+       "Masori chaps (f)",
+       "Oathplate legs",
+       "Bandos tassets"
+      ],
+      "Weapon": [
+       "Twisted bow",
+       "Venator bow",
+       "Bow of Faerdhinen",
+       "Toxic blowpipe"
+      ],
+      "Shield": [
+       "Elysian spirit shield",
+       "Avernic defender",
+       "Crystal shield",
+       "Dragon defender"
+      ],
+      "Ammo": [
+       "Seeking dragon arrow",
+       "Dragon arrow"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Zaryte vambraces",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Primordial boots",
+       "Aranea boots",
+       "Echo boots"
+      ],
+      "Ring": [
+       "Ultor ring",
+       "Lightbearer",
+       "Bellator ring",
+       "Berserker ring (i)"
+      ]
+     }
+    },
+    {
+     "style": "Magic",
+     "slots": {
+      "Head": [
+       "Torva full helm",
+       "Ancestral hat",
+       "Oathplate helm",
+       "Virtus mask"
+      ],
+      "Neck": [
+       "Amulet of blood fury",
+       "Amulet of rancour",
+       "Occult necklace",
+       "Amulet of torture"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Imbued god cape",
+       "Fire cape"
+      ],
+      "Body": [
+       "Torva platebody",
+       "Ancestral robe top",
+       "Oathplate chest",
+       "Bandos chestplate"
+      ],
+      "Legs": [
+       "Torva platelegs",
+       "Ancestral robe bottom",
+       "Oathplate legs",
+       "Bandos tassets"
+      ],
+      "Weapon": [
+       "Tumeken's shadow",
+       "Scythe of Vitur",
+       "Venator bow",
+       "Soulreaper axe"
+      ],
+      "Shield": [
+       "Elysian spirit shield",
+       "Avernic defender",
+       "Crystal shield",
+       "Dragon defender"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Confliction gauntlets",
+       "Barrows gloves",
+       "Tormented bracelet"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Eternal boots",
+       "Primordial boots",
+       "Aranea boots"
+      ],
+      "Ring": [
+       "Ultor ring",
+       "Magus ring",
+       "Bellator ring",
+       "Lightbearer"
+      ]
+     }
+    }
+   ],
+   "tier": "end"
+  },
+  {
+   "id": "yama",
+   "name": "Yama",
+   "src": "https://oldschool.runescape.wiki/w/Yama/Strategies",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Torva full helm",
+       "Oathplate helm",
+       "Neitiznot faceguard",
+       "Serpentine helm"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of torture",
+       "Amulet of blood fury",
+       "Amulet of strength"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape"
+      ],
+      "Body": [
+       "Torva platebody",
+       "Oathplate chest",
+       "Bandos chestplate",
+       "Blood Moon chestplate"
+      ],
+      "Legs": [
+       "Torva platelegs",
+       "Oathplate legs",
+       "Bandos tassets",
+       "Blood Moon tassets"
+      ],
+      "Weapon": [
+       "Emberlight",
+       "Arclight",
+       "Scythe of Vitur"
+      ],
+      "Shield": [
+       "Avernic defender",
+       "Dragon defender"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Primordial boots",
+       "Dragon boots",
+       "Echo boots"
+      ],
+      "Ring": [
+       "Ultor ring",
+       "Bellator ring",
+       "Berserker ring (i)",
+       "Lightbearer"
+      ]
+     }
+    },
+    {
+     "style": "Magic",
+     "slots": {
+      "Head": [
+       "Ancestral hat",
+       "Virtus mask",
+       "Blue Moon helm",
+       "Void mage helm"
+      ],
+      "Neck": [
+       "Occult necklace"
+      ],
+      "Back": [
+       "Imbued god cape",
+       "God cape"
+      ],
+      "Body": [
+       "Ancestral robe top",
+       "Virtus robe top",
+       "Blue Moon chestplate",
+       "Elite void top"
+      ],
+      "Legs": [
+       "Ancestral robe bottom",
+       "Virtus robe bottom",
+       "Blue Moon tassets",
+       "Elite void robe"
+      ],
+      "Weapon": [
+       "Tumeken's shadow",
+       "Purging staff"
+      ],
+      "Shield": [
+       "Elidinis' ward (f)",
+       "Arcane spirit shield",
+       "Ancient wyvern shield",
+       "Book of the dead"
+      ],
+      "Ammo": [
+       "Rada's blessing 4",
+       "God blessing"
+      ],
+      "Hands": [
+       "Confliction gauntlets",
+       "Tormented bracelet",
+       "Void knight gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Eternal boots",
+       "Aranea boots",
+       "Bloodbark boots"
+      ],
+      "Ring": [
+       "Magus ring",
+       "Lightbearer",
+       "Ring of suffering (ri)",
+       "Seers ring (i)"
+      ]
+     }
+    }
+   ],
+   "tier": "end"
+  },
+  {
+   "id": "doom",
+   "name": "Doom of Mokhaiotl",
+   "src": "https://oldschool.runescape.wiki/w/Doom_of_Mokhaiotl/Strategies",
+   "setups": [
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Masori mask (f)",
+       "Void ranger helm",
+       "Masori mask"
+      ],
+      "Neck": [
+       "Necklace of rupture",
+       "Necklace of anguish",
+       "Necklace of Fangs"
+      ],
+      "Back": [
+       "Dizana's quiver",
+       "Ava's assembler"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Elite void top",
+       "Masori body"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Elite void robe",
+       "Masori chaps"
+      ],
+      "Weapon": [
+       "Twisted bow",
+       "Scorching bow",
+       "Ascension crossbows",
+       "Noxious halberd"
+      ],
+      "Ammo": [
+       "Seeking dragon arrow",
+       "Diamond ascension bolts (e)",
+       "Seeking amethyst arrow"
+      ],
+      "Hands": [
+       "Zaryte vambraces",
+       "Void knight gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Pegasian boots",
+       "Aranea boots"
+      ],
+      "Ring": [
+       "Lightbearer",
+       "Venator ring",
+       "Ring of suffering (i)"
+      ]
+     }
+    }
+   ],
+   "tier": "end"
+  },
+  {
+   "id": "inferno",
+   "name": "TzKal-Zuk (Inferno)",
+   "src": "https://oldschool.runescape.wiki/w/Inferno/Strategies",
+   "note": "Ranged and Magic are worn together and switched (the wiki lists pairs like Masori body (f) + Virtus robe top).",
+   "setups": [
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Justiciar faceguard",
+       "Masori mask (f)",
+       "Crystal helm",
+       "Verac's helm"
+      ],
+      "Neck": [
+       "Necklace of rupture",
+       "Necklace of anguish",
+       "Amulet of fury"
+      ],
+      "Back": [
+       "Dizana's quiver",
+       "Ava's assembler",
+       "Ranging cape(t)"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Crystal body",
+       "Hueycoatl hide body",
+       "Blessed body"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Crystal legs",
+       "Hueycoatl hide chaps",
+       "Blessed chaps"
+      ],
+      "Weapon": [
+       "Twisted bow",
+       "Bow of Faerdhinen",
+       "Armadyl crossbow",
+       "Toxic blowpipe"
+      ],
+      "Shield": [
+       "Elysian spirit shield",
+       "Rondache",
+       "Crystal shield"
+      ],
+      "Ammo": [
+       "Seeking dragon arrow",
+       "Dragon arrow",
+       "Ruby dragon bolts (e)"
+      ],
+      "Hands": [
+       "Zaryte vambraces",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Echo boots",
+       "Pegasian boots",
+       "Blessed boots"
+      ],
+      "Ring": [
+       "Ring of suffering (ri)",
+       "Lightbearer",
+       "Ring of the gods (i)"
+      ]
+     }
+    },
+    {
+     "style": "Magic (switch)",
+     "slots": {
+      "Head": [
+       "Ancestral hat",
+       "Virtus mask"
+      ],
+      "Neck": [
+       "Occult necklace"
+      ],
+      "Back": [
+       "Imbued god cape"
+      ],
+      "Body": [
+       "Ancestral robe top",
+       "Virtus robe top"
+      ],
+      "Legs": [
+       "Ancestral robe bottom",
+       "Virtus robe bottom"
+      ],
+      "Weapon": [
+       "Tumeken's shadow",
+       "Eye of Ayak",
+       "Eldritch nightmare staff",
+       "Sanguinesti staff"
+      ],
+      "Shield": [
+       "Elidinis' ward (f)",
+       "Arcane spirit shield"
+      ],
+      "Hands": [
+       "Confliction gauntlets",
+       "Tormented bracelet"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Echo boots"
+      ],
+      "Ring": [
+       "Magus ring",
+       "Ring of suffering (ri)"
+      ]
+     }
+    }
+   ],
+   "tier": "end"
+  },
+  {
+   "id": "cox",
+   "name": "Chambers of Xeric",
+   "src": "https://oldschool.runescape.wiki/w/Chambers_of_Xeric/Strategies",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Torva full helm",
+       "Oathplate helm",
+       "Neitiznot faceguard",
+       "Inquisitor's great helm"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of torture",
+       "Amulet of blood fury",
+       "Amulet of fury"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape"
+      ],
+      "Body": [
+       "Torva platebody",
+       "Oathplate chest",
+       "Inquisitor's hauberk",
+       "Bandos chestplate"
+      ],
+      "Legs": [
+       "Torva platelegs",
+       "Oathplate legs",
+       "Inquisitor's plateskirt",
+       "Bandos tassets"
+      ],
+      "Weapon": [
+       "Scythe of Vitur",
+       "Dragon hunter lance",
+       "Ghrazi rapier",
+       "Blade of Saeldor"
+      ],
+      "Shield": [
+       "Avernic defender",
+       "Dragon defender"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Primordial boots",
+       "Aranea boots",
+       "Dragon boots"
+      ],
+      "Ring": [
+       "Lightbearer",
+       "Ultor ring",
+       "Berserker ring (i)",
+       "Brimstone ring"
+      ]
+     }
+    },
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Masori mask (f)",
+       "Masori mask",
+       "Armadyl helmet",
+       "Crystal helm"
+      ],
+      "Neck": [
+       "Necklace of rupture",
+       "Necklace of anguish",
+       "Amulet of fury"
+      ],
+      "Back": [
+       "Dizana's quiver",
+       "Ava's assembler",
+       "Ava's accumulator"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Masori body",
+       "Armadyl chestplate",
+       "Crystal body"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Masori chaps",
+       "Armadyl chainskirt",
+       "Crystal legs"
+      ],
+      "Weapon": [
+       "Twisted bow",
+       "Ascension crossbows",
+       "Dragon hunter crossbow",
+       "Zaryte crossbow"
+      ],
+      "Shield": [
+       "Twisted buckler",
+       "Dragonfire ward",
+       "Odium ward"
+      ],
+      "Ammo": [
+       "Seeking dragon arrow",
+       "Ruby dragon bolts (e)",
+       "Diamond ascension bolts (e)",
+       "Dragon arrow"
+      ],
+      "Hands": [
+       "Zaryte vambraces",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Pegasian boots"
+      ],
+      "Ring": [
+       "Venator ring"
+      ]
+     }
+    }
+   ],
+   "tier": "end"
+  },
+  {
+   "id": "tob",
+   "name": "Theatre of Blood",
+   "src": "https://oldschool.runescape.wiki/w/Theatre_of_Blood/Strategies",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Torva full helm",
+       "Oathplate helm",
+       "Neitiznot faceguard",
+       "Serpentine helm"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of torture",
+       "Amulet of blood fury",
+       "Amulet of fury"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape"
+      ],
+      "Body": [
+       "Torva platebody",
+       "Oathplate chest",
+       "Bandos chestplate",
+       "Blood Moon chestplate"
+      ],
+      "Legs": [
+       "Torva platelegs",
+       "Oathplate legs",
+       "Bandos tassets",
+       "Blood Moon tassets"
+      ],
+      "Weapon": [
+       "Scythe of Vitur",
+       "Soulreaper axe",
+       "Blade of Saeldor",
+       "Osmumten's fang"
+      ],
+      "Shield": [
+       "Avernic defender",
+       "Dragon defender"
+      ],
+      "Ammo": [
+       "Rada's blessing 4"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Primordial boots",
+       "Aranea boots",
+       "Dragon boots"
+      ],
+      "Ring": [
+       "Ultor ring",
+       "Bellator ring",
+       "Berserker ring (i)"
+      ]
+     }
+    },
+    {
+     "style": "Magic",
+     "slots": {
+      "Head": [
+       "Void mage helm",
+       "Ancestral hat"
+      ],
+      "Neck": [
+       "Occult necklace"
+      ],
+      "Back": [
+       "Imbued god cape"
+      ],
+      "Body": [
+       "Ancestral robe top",
+       "Virtus robe top",
+       "Elite void top"
+      ],
+      "Legs": [
+       "Ancestral robe bottom",
+       "Virtus robe bottom",
+       "Elite void robe"
+      ],
+      "Weapon": [
+       "Zorya's tome",
+       "Eye of Ayak",
+       "Kodai wand",
+       "Nightmare staff"
+      ],
+      "Shield": [
+       "Elidinis' ward (f)",
+       "Elidinis' ward",
+       "Book of darkness"
+      ],
+      "Hands": [
+       "Confliction gauntlets",
+       "Tormented bracelet",
+       "Void knight gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Eternal boots"
+      ]
+     }
+    }
+   ],
+   "tier": "end"
+  },
+  {
+   "id": "toa",
+   "name": "Tombs of Amascut",
+   "src": "https://oldschool.runescape.wiki/w/Tombs_of_Amascut/Strategies",
+   "setups": [
+    {
+     "style": "Melee",
+     "slots": {
+      "Head": [
+       "Torva full helm",
+       "Neitiznot faceguard",
+       "Oathplate helm",
+       "Serpentine helm"
+      ],
+      "Neck": [
+       "Amulet of rancour",
+       "Amulet of torture",
+       "Amulet of blood fury",
+       "Amulet of fury"
+      ],
+      "Back": [
+       "Infernal cape",
+       "Fire cape",
+       "Ardougne cloak"
+      ],
+      "Body": [
+       "Torva platebody",
+       "Bandos chestplate",
+       "Blood Moon chestplate",
+       "Fighter torso"
+      ],
+      "Legs": [
+       "Torva platelegs",
+       "Bandos tassets",
+       "Blood Moon tassets",
+       "Oathplate legs"
+      ],
+      "Weapon": [
+       "Osmumten's fang",
+       "Keris partisan of amascut",
+       "Ghrazi rapier",
+       "Blade of Saeldor"
+      ],
+      "Shield": [
+       "Avernic defender",
+       "Dragon defender"
+      ],
+      "Hands": [
+       "Ferocious gloves",
+       "Barrows gloves"
+      ],
+      "Feet": [
+       "Avernic treads (max)",
+       "Primordial boots",
+       "Dragon boots",
+       "Aranea boots"
+      ],
+      "Ring": [
+       "Lightbearer",
+       "Ultor ring",
+       "Berserker ring (i)"
+      ]
+     }
+    },
+    {
+     "style": "Ranged",
+     "slots": {
+      "Head": [
+       "Masori mask (f)",
+       "Masori mask",
+       "Crystal helm",
+       "Eclipse Moon helm"
+      ],
+      "Neck": [
+       "Necklace of rupture",
+       "Necklace of anguish"
+      ],
+      "Back": [
+       "Dizana's quiver",
+       "Ava's assembler",
+       "Ava's accumulator"
+      ],
+      "Body": [
+       "Masori body (f)",
+       "Masori body",
+       "Crystal body",
+       "Eclipse Moon chestplate"
+      ],
+      "Legs": [
+       "Masori chaps (f)",
+       "Masori chaps",
+       "Crystal legs",
+       "Eclipse Moon tassets"
+      ],
+      "Weapon": [
+       "Twisted bow",
+       "Ascension crossbows",
+       "Zaryte crossbow",
+       "Bow of Faerdhinen"
+      ],
+      "Shield": [
+       "Twisted buckler",
+       "Dragonfire ward",
+       "Odium ward"
+      ],
+      "Ammo": [
+       "Seeking dragon arrow",
+       "Ruby dragon bolts (e)"
+      ],
+      "Hands": [
+       "Zaryte vambraces"
+      ],
+      "Feet": [
+       "Avernic treads (max)"
+      ],
+      "Ring": [
+       "Venator ring",
+       "Lightbearer"
+      ]
+     }
+    }
+   ],
+   "tier": "end"
   }
  ],
  "setupLinks": {
@@ -21852,6 +27547,12 @@
   "Eye of Ayak": [
    "u_doom_eye_of_ayak"
   ],
+  "Avernic treads (max)": [
+   "u_doom_avernic_treads"
+  ],
+  "Ring of suffering (ri)": [
+   "g_suffering"
+  ],
   "Confliction gauntlets": [
    "g_tormented",
    "u_doom_mokhaiotl_cloth"
@@ -21919,5 +27620,5 @@
    "u_barrows_torag_s_platelegs"
   ]
  },
- "exportedAt": "2026-12-17T22:29:25.507Z"
+ "exportedAt": "2026-12-18T16:58:19.655Z"
 }

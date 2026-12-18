@@ -1369,6 +1369,14 @@ class MaxPlannerPanel extends PluginPanel
 		return new String[]{parts.isEmpty() ? "planned" : String.join(" + ", parts), why.toString()};
 	}
 
+	/** Bosses grouped like the unique drops list: early, mid and end game. */
+	private static String bossLabel(JsonObject b)
+	{
+		String t = PlannerData.str(b, "tier");
+		String tier = "early".equals(t) ? "Early game" : "end".equals(t) ? "End game" : "Mid game";
+		return tier + " boss: " + PlannerData.str(b, "name");
+	}
+
 	private void buildSetups()
 	{
 		if (data.slayerSetups.isEmpty() && data.bossSetups.isEmpty())
@@ -1384,7 +1392,7 @@ class MaxPlannerPanel extends PluginPanel
 		}
 		for (JsonObject b : data.bossSetups)
 		{
-			choices.add("Boss: " + PlannerData.str(b, "name"));
+			choices.add(bossLabel(b));
 		}
 		JComboBox<String> pick = new JComboBox<>(choices.toArray(new String[0]));
 		pick.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -1427,8 +1435,12 @@ class MaxPlannerPanel extends PluginPanel
 		}
 		for (JsonObject b : data.bossSetups)
 		{
-			if (c.equals("Boss: " + PlannerData.str(b, "name")))
+			if (c.equals(bossLabel(b)))
 			{
+				if (PlannerData.str(b, "note") != null)
+				{
+					setupBody.add(text(esc(PlannerData.str(b, "note")), MUTED));
+				}
 				for (com.google.gson.JsonElement su : b.getAsJsonArray("setups"))
 				{
 					JsonObject o = su.getAsJsonObject();
